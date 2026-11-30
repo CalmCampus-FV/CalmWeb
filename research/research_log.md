@@ -84,18 +84,18 @@ All below verified via Europe PMC REST record (opened in browser) unless stated.
 
 ## Workplace sources for the companies page (added 30 November 2026)
 
-## S36 Carolan 2017 — J Med Internet Res 19(7):e271, doi:10.2196/jmir.7583, PMID 28747293, PMC5550734, CC BY — verified via Europe PMC REST record (abstract) and full-text XML
+## S38 Carolan 2017 — J Med Internet Res 19(7):e271, doi:10.2196/jmir.7583, PMID 28747293, PMC5550734, CC BY — verified via Europe PMC REST record (abstract) and full-text XML
 - 21 RCTs, Jan 2000 to May 2016; random-effects meta-analysis
 - psychological well-being g=0.37 (95% CI 0.23-0.50); work effectiveness g=0.25 (0.09-0.41)
 - no significant differences CBT vs other, guided vs self-guided, targeted vs universal
 - positive deviance: guided, 6-7 weeks, email/SMS, persuasive technology (self-monitoring, tailoring) may raise engagement
 - Limitations (authors): few studies measured occupational outcomes; considerable heterogeneity; 2/21 blinded participants and personnel; 6/21 low reporting bias; completion/attrition as proxies
-## S37 EU-OSHA OSH Pulse 2022 — Leclerc, De Keulenaer, Belli (Ipsos), ISBN 978-92-9479-785-8, doi:10.2802/478476 — verified in the full report PDF (Eurobarometer-OSH-in-post-pandemic-workplaces_en.pdf, 51 pp.)
+## S39 EU-OSHA OSH Pulse 2022 — Leclerc, De Keulenaer, Belli (Ipsos), ISBN 978-92-9479-785-8, doi:10.2802/478476 — verified in the full report PDF (Eurobarometer-OSH-in-post-pandemic-workplaces_en.pdf, 51 pp.)
 - Telephone (mobile) interviews 25 Apr to 23 May 2022, n=27 250, EU27 + Iceland + Norway, workers aged 16+, weighted
 - C2 (past 12 months, caused or made worse by work): stress, depression or anxiety EU27 27%; BE 30%; NL 28% (country table)
 - 46% exposed to severe time pressure or overload of work (most common risk factor in all countries)
 - E2 (EU27 n=25 683): disclosing a mental health condition would harm my career: 16 strongly agree, 34 agree, 32 disagree, 13 strongly disagree, 4 don't know; comfortable speaking to manager about my mental health: 18 / 40 / 25 / 12 / 5
-## S38 WHO guidelines on mental health at work 2022 — ISBN 9789240053052, 134 pp., https://www.who.int/publications/i/item/9789240053052 — verified on the WHO publication page and the WHO/ILO news release of 28 Sep 2022
+## S40 WHO guidelines on mental health at work 2022 — ISBN 9789240053052, 134 pp., https://www.who.int/publications/i/item/9789240053052 — verified on the WHO publication page and the WHO/ILO news release of 28 Sep 2022
 - "An estimated 15% of working-age adults have a mental disorder at any point in time." (overview)
 - "Depression and anxiety are estimated to cost the global economy US $1 trillion each year driven predominantly by lost productivity." (overview)
 - Recommendations cover organizational interventions, manager training and worker training, individual interventions, return to work, and gaining employment
