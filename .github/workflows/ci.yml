@@ -10,5 +10,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Links resolve and nothing loads from third parties
+      - name: Site check (links, no third parties, no inline code, shared header and footer, wording)
         run: python3 scripts/check-site.py
