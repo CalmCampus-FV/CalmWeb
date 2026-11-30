@@ -165,6 +165,8 @@ p { text-wrap: pretty; }
 .panel li svg { width: 22px; height: 22px; color: var(--sage-700); margin-top: 2px; }
 .panel-sage { background: var(--sage-200); }
 .pilot-foot { margin-top: 24px; font-size: 15px; color: var(--neutral-800); max-width: 70ch; }
+.pilot-foot-dark { margin-top: 32px; color: var(--sage-200); }
+.pilot-foot-dark a { color: var(--cream); }
 
 /* Roadmap */
 .road { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
