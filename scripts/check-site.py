@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Site checks, run by CI and by hand:  python3 scripts/check-site.py
 
-1. Every local href/src in docs/**/*.html points at a file that exists
-   (root-relative paths resolve against docs/).
+1. Every local href/src in site/**/*.html points at a file that exists
+   (root-relative paths resolve against site/).
 2. No third-party scripts, styles, fonts, frames or images in any page or stylesheet: the
    site and the forms load nothing from other hosts. Plain links (<a href>) are fine.
 """
 import pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
-docs = root / "docs"
+docs = root / "site"
 pages = sorted(docs.rglob("*.html"))
 bad = []
 
