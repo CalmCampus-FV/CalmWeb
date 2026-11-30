@@ -56,7 +56,7 @@ Vercel hosts the site (project `calmweb`). [`vercel.json`](vercel.json) serves `
 
 The forms Worker and admin are deployed from CalmForms, see its FORMS.md.
 
-Domains: calmcampus.app is attached to the Vercel project; `docs/CNAME` and `docs/.nojekyll` are left from GitHub Pages and go once DNS points at Vercel. cc.braunf.com is kept as a fallback by Cloudflare redirect rules in the braunf.com zone: `/f/*` and `/forms/*` go to form.calmcampus.app, everything else except `/api/*` goes to calmcampus.app, path and query string preserved. Keep `docs/quivr`, `docs/demo`, `docs/epfl`, `docs/unil`, `docs/f` and `docs/forms` here so every link already sent still resolves at the same path.
+Domains: calmcampus.app is attached to the Vercel project (www.calmcampus.app redirects to it), DNS in Cloudflare. cc.braunf.com is kept as a fallback by Cloudflare redirect rules in the braunf.com zone: `/f/*` and `/forms/*` go to form.calmcampus.app, everything else except `/api/*` goes to calmcampus.app, path and query string preserved. Keep `docs/quivr`, `docs/demo`, `docs/epfl`, `docs/unil`, `docs/f` and `docs/forms` here so every link already sent still resolves at the same path.
 
 ## Checks
 
