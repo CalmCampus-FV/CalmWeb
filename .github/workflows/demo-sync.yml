@@ -1,6 +1,6 @@
 name: Source sync
 
-# Frozen copies served at cc.braunf.com, each with its source in another repo (both public,
+# Frozen copies served at calmcampus.app, each with its source in another repo (both public,
 # so no secret is needed). This fails when a copy drifts from its source:
 #   docs/quivr, docs/demo, docs/epfl, docs/unil  <- CalmCampus-FV/CalmUni published/<demo>/  (scripts/sync-demos.sh)
 #   docs/f, docs/forms                           <- CalmCampus-FV/CalmForms docs/f, docs/forms (scripts/sync-forms.sh)
