@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-CalmWeb: the website of CalmCampus (the iOS app lives in `CalmCampus-FV/CalmApp`, university demos in `CalmCampus-FV/CalmUni`, company demos in `CalmCampus-FV/CalmBiz`, the research and design archive in `CalmCampus-FV/CalmCampus`): marketing site (hub, universities, companies, app), impact report and the evidence dossier backing their claims. Live at calmcampus.app; cc.braunf.com redirects there (path preserved) as a fallback.
+CalmWeb: the website of CalmCampus (the iOS app lives in `CalmCampus-FV/CalmApp`, university demos in `CalmCampus-FV/CalmUni`, company demos (CalmTeams by CalmCampus) in `CalmCampus-FV/CalmBiz`, the research and design archive in `CalmCampus-FV/CalmCampus`): marketing site (hub, universities, companies (CalmTeams by CalmCampus), app), impact report and the evidence dossier backing their claims. Live at calmcampus.app; cc.braunf.com redirects there (path preserved) as a fallback.
 
 ## Layout
 
