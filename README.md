@@ -5,7 +5,7 @@
 ![Stack: plain HTML/CSS/JS](https://img.shields.io/badge/stack-plain%20HTML%2FCSS%2FJS-blue.svg)
 ![No trackers](https://img.shields.io/badge/trackers-none-brightgreen.svg)
 
-**The website of CalmCampus**, a privacy-first wellness companion for university students: the marketing site (hub, universities, companies, app), the impact report and the evidence dossier behind their claims. Live at [**calmcampus.app**](https://calmcampus.app/) (cc.braunf.com redirects there, path preserved).
+**The website of CalmCampus**, a privacy-first wellness companion for university students: the marketing site (hub, universities, companies (CalmTeams by CalmCampus), app), the impact report and the evidence dossier behind their claims. Live at [**calmcampus.app**](https://calmcampus.app/) (cc.braunf.com redirects there, path preserved).
 
 <p align="center">
   <img src="docs/assets/og-image.png" width="600" alt="CalmCampus: A weekly check-in that stays on your phone">
@@ -15,7 +15,7 @@
 
 | Path | What it is |
 |---|---|
-| [`docs/`](docs/) | The site. Plain HTML/CSS/JS, no build step: `index.html` (hub), `universities/`, `companies/` and `app/` (one `index.html` each), `report.html` (impact report), shared `tokens.css`, and frozen copies of the public form pages (`f/`, `forms/`; source: [CalmForms](https://github.com/CalmCampus-FV/CalmForms), sync with `bash scripts/sync-forms.sh`, never edit here) |
+| [`docs/`](docs/) | The site. Plain HTML/CSS/JS, no build step: `index.html` (hub), `universities/`, `companies/` (CalmTeams by CalmCampus) and `app/` (one `index.html` each), `report.html` (impact report), shared `tokens.css`, and frozen copies of the public form pages (`f/`, `forms/`; source: [CalmForms](https://github.com/CalmCampus-FV/CalmForms), sync with `bash scripts/sync-forms.sh`, never edit here) |
 | [`docs/quivr/`](docs/quivr/), [`docs/demo/`](docs/demo/), [`docs/epfl/`](docs/epfl/), [`docs/unil/`](docs/unil/) | The university demos, live at [/quivr/](https://calmcampus.app/quivr/), [/demo/](https://calmcampus.app/demo/) (the general preview, "Try the demo" on the home page), [/epfl/](https://calmcampus.app/epfl/) and [/unil/](https://calmcampus.app/unil/) (their main address is now [uni.calmcampus.app](https://uni.calmcampus.app/)). **Published copies only: the source is [CalmUni](https://github.com/CalmCampus-FV/CalmUni)** (`web/` and `published/<demo>/`). Change them there, then run `bash scripts/sync-demos.sh` here. Never edit them in this repo, and never move or rename them: these links have been sent to universities |
 | [`scripts/`](scripts/) | The site check and the two sync scripts (`sync-demos.sh`, `sync-forms.sh`) |
 | [`research/`](research/) | Evidence dossier (PDF), source index (`index.csv`, one row per cited paper), notes and research log |

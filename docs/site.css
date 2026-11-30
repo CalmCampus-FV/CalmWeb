@@ -312,6 +312,19 @@ p { text-wrap: pretty; }
 /* Link to the web demo under the app steps */
 .demo-note { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; font-size: 15px; color: var(--neutral-800); }
 
+/* ── For companies page only (body.page-companies) ───────────────────────── */
+.page-companies .hero-visual { margin: 0; }
+.page-companies .cc-caption { margin-top: 14px; text-align: center; font-size: 14px; color: var(--neutral-800); }
+.page-companies #why .evidence { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-bottom: 0; }
+.page-companies .cc-how { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: start; }
+.page-companies .cc-side { display: flex; flex-direction: column; gap: 24px; }
+.page-companies .cc-side .panel h3 { font-size: 26px; }
+.page-companies .cc-dark-foot { margin-top: 32px; font-size: 15px; color: var(--sage-200); max-width: 70ch; }
+.page-companies .contact-card a { color: var(--terracotta-700); }
+@media (max-width: 920px) {
+  .page-companies .cc-how { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
+
 /* ── Universities page (scoped: body.page-universities) ───────────────────── */
 .page-universities main :focus-visible { outline-color: var(--terracotta-700); }
 .page-universities .contact :focus-visible { outline-color: var(--cream); }
