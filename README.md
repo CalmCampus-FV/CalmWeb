@@ -24,7 +24,7 @@ Related repositories: the forms platform is [CalmForms](https://github.com/CalmC
 
 ## Demos from CalmUni
 
-calmcampus.app is this repo's GitHub Pages site, and the links already sent on cc.braunf.com redirect here with the same path, so the demo copies must stay here to keep those links working. [CalmUni](https://github.com/CalmCampus-FV/CalmUni) is where they are built and kept (`published/<demo>/`). To publish a change:
+calmcampus.app is served from this repo, and the links already sent on cc.braunf.com redirect here with the same path, so the demo copies must stay here to keep those links working. [CalmUni](https://github.com/CalmCampus-FV/CalmUni) is where they are built and kept (`published/<demo>/`). To publish a change:
 
 ```bash
 bash scripts/sync-demos.sh        # copies every published/<demo>/ from CalmUni main into docs/<demo>/
@@ -49,11 +49,14 @@ python3 -m http.server 3400 --directory docs
 
 ## Deployment
 
-GitHub Pages serves `main` from `/docs`, with the domain set in [`docs/CNAME`](docs/CNAME). Pushing to `main` publishes the site and the public form pages.
+Vercel hosts the site (project `calmweb`). [`vercel.json`](vercel.json) serves `docs/` with no build step, keeps the URLs GitHub Pages used (trailing slashes, `/report.html`) and sets the response headers.
+
+- `main` is production: merging into it publishes calmcampus.app.
+- `dev` is the preview branch: pushing to it builds a preview deploy (as does any other branch or PR), so changes can be checked before they are merged into `main`.
 
 The forms Worker and admin are deployed from CalmForms, see its FORMS.md.
 
-Domains: `docs/CNAME` is `calmcampus.app` (a Pages site has one custom domain). cc.braunf.com is kept as a fallback by Cloudflare redirect rules in the braunf.com zone: `/f/*` and `/forms/*` go to form.calmcampus.app, everything else except `/api/*` goes to calmcampus.app, path and query string preserved. Keep `docs/quivr`, `docs/demo`, `docs/epfl`, `docs/unil`, `docs/f` and `docs/forms` here so every link already sent still resolves at the same path.
+Domains: calmcampus.app is attached to the Vercel project; `docs/CNAME` and `docs/.nojekyll` are left from GitHub Pages and go once DNS points at Vercel. cc.braunf.com is kept as a fallback by Cloudflare redirect rules in the braunf.com zone: `/f/*` and `/forms/*` go to form.calmcampus.app, everything else except `/api/*` goes to calmcampus.app, path and query string preserved. Keep `docs/quivr`, `docs/demo`, `docs/epfl`, `docs/unil`, `docs/f` and `docs/forms` here so every link already sent still resolves at the same path.
 
 ## Checks
 
