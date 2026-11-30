@@ -6,7 +6,7 @@ name: Source sync
 #   docs/f, docs/forms                           <- CalmCampus-FV/CalmForms docs/f, docs/forms (scripts/sync-forms.sh)
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   schedule:
     - cron: "17 6 * * *"
