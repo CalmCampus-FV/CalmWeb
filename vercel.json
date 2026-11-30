@@ -8,8 +8,8 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/report/", "destination": "/report.html", "permanent": true },
-    { "source": "/:demo(quivr|demo|epfl|unil)/:path*", "destination": "https://uni.calmcampus.app/:demo/:path*", "permanent": true },
-    { "source": "/:form(f|forms)/:path*", "destination": "https://form.calmcampus.app/:form/:path*", "permanent": true }
+    { "source": "/(quivr|demo|epfl|unil)(/.*)?", "destination": "https://uni.calmcampus.app/$1$2", "permanent": true },
+    { "source": "/(f|forms)(/.*)?", "destination": "https://form.calmcampus.app/$1$2", "permanent": true }
   ],
   "headers": [
     {
