@@ -1,0 +1,216 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/pages/universities.css";
+import Icon from "../../components/Icon.astro";
+import Cite from "../../components/Cite.astro";
+import strings from "../../i18n/universities";
+import common from "../../i18n/common";
+import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
+
+export const getStaticPaths = () => langPaths(strings);
+const { lang } = Astro.props as { lang: Locale };
+const t = strings[lang]!;
+const c = common[lang] ?? common.en;
+const site = "https://calmcampus.app";
+
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: t.title,
+  description: t.description,
+  url: site + href(lang, "/universities/"),
+  inLanguage: lang,
+  isPartOf: { "@id": `${site}/#website` },
+};
+---
+<Base lang={lang} path="/universities/" languages={languagesOf(strings)} page="universities" title={t.title} description={t.description} ogDescription={t.ogDescription} jsonld={jsonld}>
+  <section class="hero">
+    <div class="circle circle-sage c1" aria-hidden="true"></div>
+    <div class="circle circle-terra c2" aria-hidden="true"></div>
+    <div class="circle circle-ring c3" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-tags">
+          <span class="tag tag-sage">{t.hero.tags[0]}</span>
+          <span class="tag tag-terra">{t.hero.tags[1]}</span>
+        </div>
+        <h1>{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">{t.hero.ctaCall} <Icon name="arrow" /></a>
+          <a href="#previews" class="btn btn-secondary">{t.hero.ctaPreview}</a>
+        </div>
+        <p class="hero-note"><Icon name="lock" /> {t.hero.note}</p>
+      </div>
+      <div class="hero-visual" role="img" aria-label={t.hero.phone.label}>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top">
+              <img src="/assets/brand/first-sprout-mark-color.svg" alt="" width="22" height="22">
+              <span class="phone-step">{t.hero.phone.step}</span>
+            </div>
+            <div class="phone-progress"><i></i><i class="done"></i><i></i><i></i></div>
+            <div class="phone-q">{t.hero.phone.question}</div>
+            <div class="phone-scale"><span>{t.hero.phone.yes}</span><span>{t.hero.phone.no}</span></div>
+            <div class="phone-skip">{t.hero.phone.skip}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.why.label}</div>
+        <h2>{t.why.title}</h2>
+        <p class="lead">{t.why.lead}</p>
+        <Cite id={t.why.cite.source} label={t.why.cite.label} lang={lang} class="why-cite" />
+      </div>
+      <div class="cards">
+        {t.why.cards.map((card) => (
+          <div class="card">
+            <div class:list={["icon", { terra: card.terra }]}><Icon name={card.icon} /></div>
+            <h3>{card.title}</h3>
+            <p>{card.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="privacy">
+    <div class="circle circle-ring c1" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.privacy.label}</div>
+        <h2>{t.privacy.title}</h2>
+        <p class="lead">{t.privacy.lead}</p>
+      </div>
+      <div class="privacy-grid">
+        {t.privacy.items.map((item) => (
+          <div class="privacy-item"><Icon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="previews">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.previews.label}</div>
+        <h2>{t.previews.title}</h2>
+        <p class="lead">{t.previews.lead}</p>
+      </div>
+      <div class="preview-main">
+        <div>
+          <h3>{t.previews.main.title}</h3>
+          <p>{t.previews.main.text}</p>
+        </div>
+        <a href={t.previews.main.url} class="btn btn-primary">{t.previews.main.cta} <Icon name="arrow" /></a>
+      </div>
+      <h3 class="sub">{t.previews.institutionsTitle}</h3>
+      <p class="preview-note">{t.previews.institutionsNote}</p>
+      <ul class="preview-list">
+        {t.previews.institutions.map((inst) => (
+          <li class="card">
+            <h4>{inst.name}</h4>
+            <p>{inst.text}</p>
+            {inst.wrap ? <div><Fragment set:html={localize(inst.links, lang)} /></div> : <Fragment set:html={localize(inst.links, lang)} />}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-sand" id="research">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.research.label}</div>
+        <h2>{t.research.title}</h2>
+        <p class="lead">{t.research.lead}</p>
+        <a href="/evidence-dossier.pdf" class="btn btn-primary dossier-btn" target="_blank" rel="noopener">{t.research.dossier}<span class="sr"> {c.opensInNewTab}</span> <Icon name="arrow" /></a>
+        <p class="dossier-meta">{t.research.dossierMeta}</p>
+      </div>
+
+      {t.research.groups.map((group) => (
+        <Fragment>
+          <h3 class="sub">{group.title}</h3>
+          <div class="evidence">
+            {group.items.map((ev) => (
+              <article class="ev">
+                <div class:list={["ev-stat", { "ev-word": ev.word }]}>{ev.stat}</div>
+                <p>{ev.text}</p>
+                <Cite id={ev.source} label={ev.label} lang={lang} />
+              </article>
+            ))}
+          </div>
+        </Fragment>
+      ))}
+
+      <div class="pilot-grid claims">
+        <div class="panel">
+          <h3>{t.research.claims.title}</h3>
+          <ul>
+            {t.research.claims.items.map((item) => (
+              <li><Icon name="check" /><span>{item}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="panel research-plan">
+          <h3>{t.research.plan.title}</h3>
+          <p class="plan-note">{t.research.plan.note}</p>
+          <ul>
+            {t.research.plan.items.map((item) => (
+              <li><Icon name="check" /><span set:html={localize(item, lang)} /></li>
+            ))}
+          </ul>
+          <p class="plan-note">{t.research.plan.closing}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="working-with-universities">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.working.label}</div>
+        <h2>{t.working.title}</h2>
+        <p class="lead">{t.working.lead}</p>
+      </div>
+      <div class="pilot-grid pilot-plan">
+        <ol class="steps">
+          {t.working.steps.map((step) => (
+            <li><div><h3>{step.title}</h3><p>{step.text}</p></div></li>
+          ))}
+        </ol>
+        <div class="panel panel-sage">
+          <h3>{t.working.gets.title}</h3>
+          <ul>
+            {t.working.gets.items.map((item) => (
+              <li><Icon name={item.icon} /><span set:html={localize(item.text, lang)} /></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="circle c1" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="label">{t.contact.label}</div>
+      <h2>{t.contact.title}</h2>
+      <p class="lead">{t.contact.lead}</p>
+      <div class="contact-cards">
+        {t.contact.cards.map((card) => (
+          <div class="contact-card">
+            <h3>{card.title}</h3>
+            <p>{card.text}</p>
+          </div>
+        ))}
+      </div>
+      <a href="mailto:contact@calmcampus.app" class="btn btn-cream"><Icon name="mail" /> contact@calmcampus.app</a>
+    </div>
+  </section>
+</Base>
