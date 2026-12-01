@@ -4,7 +4,6 @@ body.page-hub .people {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  max-width: 880px;
 }
 
 body.page-hub .person {
@@ -125,5 +124,36 @@ body.page-hub .person-link svg {
     width: 80px;
     height: 80px;
     font-size: 30px;
+  }
+}
+
+/* The report intro holds its button, so no extra space below it. */
+body.page-hub #report .section-head {
+  margin-bottom: 0;
+}
+body.page-hub #report .section-head > .btn {
+  margin-top: 28px;
+}
+
+/* Desktop: the monogram sits to the left of the name, role, study and link. */
+@media (min-width: 1080px) {
+  body.page-hub .person {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: start;
+    padding: 40px;
+  }
+  body.page-hub .person > * {
+    grid-column: 2;
+  }
+  body.page-hub .person-mark {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    margin: 0;
+  }
+  body.page-hub .person-link {
+    justify-self: start;
+    margin-top: 8px;
   }
 }
