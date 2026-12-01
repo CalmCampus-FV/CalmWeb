@@ -3,9 +3,9 @@
 // Paragraphs that cite research are arrays: text pieces, and { cite, label } where cite is the
 // row id in research/index.csv (the link URL comes from the index) and label is the link text.
 export default {
-  title: "The CalmCampus app",
+  title: "The CalmCampus app: a private weekly check-in for students",
   description:
-    "The CalmCampus iPhone app: a weekly check-in of four skippable yes or no questions, with a pointer to student support. Answers stay on the phone. Coming soon, not available yet.",
+    "The CalmCampus iPhone app: four skippable yes or no questions once a week, and a pointer to student support. Answers stay on the phone. Not available yet.",
   ogDescription: "A weekly check-in of four skippable yes or no questions. Answers stay on your phone. Coming soon.",
   hero: {
     tags: ["The app", "Coming soon, not available yet"],
@@ -53,7 +53,7 @@ export default {
       },
       {
         title: "Find support if you want it",
-        text: "The Support tab lists student services for KU Leuven, KU Leuven Kulak, UGent, UAntwerpen, VUB and UHasselt, plus helplines for anyone in Belgium. You can open it any time, without doing a check-in first.",
+        text: "In the Support tab, pick your institution to see its student services: KU Leuven, KU Leuven Kulak, UGent, UAntwerpen, VUB or UHasselt. Helplines for anyone in Belgium are always there. You can open it any time, without doing a check-in first.",
       },
       {
         title: "Look back at your weeks",
@@ -66,7 +66,7 @@ export default {
       /** data-label of the second and third column, shown on phones. */
       cellLabels: ["Message", "Suggests"],
       rows: [
-        { yes: "None", message: "Steady", suggests: "Support is there whenever you want it." },
+        { yes: "None", message: "Steady", suggests: "If something changes, support is there whenever you want it." },
         {
           yes: "One",
           message: "Worth a pause",
@@ -184,9 +184,9 @@ export default {
       {
         q: "What about iPhone backups?",
         a: [
-          "Like other apps, CalmCampus keeps its data in your iPhone's app storage. If you back up your iPhone to iCloud or to a computer, Apple includes app data in that backup (",
+          "Like other apps, CalmCampus keeps its data in your iPhone's app storage. If you use iCloud Backup, Apple includes app data in that backup (",
           { cite: 37, label: "Apple Support" },
-          "). That backup belongs to your Apple account. CalmCampus never receives a copy. Deleting your data in the app removes it from the phone.",
+          "). That backup belongs to your Apple account, and CalmCampus never receives a copy. Deleting your data in the app removes it from the phone.",
         ],
       },
       {
@@ -224,7 +224,7 @@ export default {
       {
         q: "I work at a company. Is the app for me?",
         a: [
-          'The app is written for students, and there is no workplace version yet. See <a href="/companies/">For companies</a> for what we are exploring with employers.',
+          'The app is written for students, and there is no workplace version yet. See <a href="/companies/">CalmTeams by CalmCampus</a> for what we are exploring with employers.',
         ],
       },
       {

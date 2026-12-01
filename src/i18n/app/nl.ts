@@ -6,9 +6,9 @@
 import type en from "./en";
 
 const nl: typeof en = {
-  title: "De CalmCampus-app",
+  title: "De CalmCampus-app: een wekelijkse check-in voor studenten, privé op je telefoon",
   description:
-    "De CalmCampus-app voor iPhone: een wekelijkse check-in met vier ja-of-neevragen die je kunt overslaan, en een wegwijzer naar studentenondersteuning. Antwoorden blijven op de telefoon. Komt binnenkort, nog niet beschikbaar.",
+    "De CalmCampus-app voor iPhone: elke week vier ja-of-neevragen die je kunt overslaan, en een wegwijzer naar ondersteuning. Antwoorden blijven op de telefoon. Nog niet beschikbaar.",
   ogDescription:
     "Een wekelijkse check-in met vier ja-of-neevragen die je kunt overslaan. Je antwoorden blijven op je telefoon. Komt binnenkort.",
   hero: {
@@ -57,7 +57,7 @@ const nl: typeof en = {
       },
       {
         title: "Vind ondersteuning als je dat wilt",
-        text: "Het tabblad Ondersteuning toont de studentendiensten van KU Leuven, KU Leuven Kulak, UGent, UAntwerpen, VUB en UHasselt, plus hulplijnen voor iedereen in België. Je kunt het altijd openen, ook zonder eerst een check-in te doen.",
+        text: "Kies in het tabblad Ondersteuning je instelling om de studentendiensten te zien: KU Leuven, KU Leuven Kulak, UGent, UAntwerpen, VUB of UHasselt. Hulplijnen voor iedereen in België staan er altijd. Je kunt het altijd openen, ook zonder eerst een check-in te doen.",
       },
       {
         title: "Kijk terug op je weken",
@@ -70,7 +70,11 @@ const nl: typeof en = {
       /** data-label of the second and third column, shown on phones. */
       cellLabels: ["Bericht", "Voorstel"],
       rows: [
-        { yes: "Geen", message: "Stabiel", suggests: "Ondersteuning is er wanneer je ze wilt." },
+        {
+          yes: "Geen",
+          message: "Stabiel",
+          suggests: "Als er iets verandert, is er ondersteuning wanneer je die wilt.",
+        },
         {
           yes: "Eén",
           message: "Even stilstaan",
@@ -84,7 +88,7 @@ const nl: typeof en = {
         {
           yes: "Drie of vier",
           message: "Zorg goed voor jezelf",
-          suggests: "Een arts of je studentenondersteuning kan samen met jou naar het geheel kijken.",
+          suggests: "Een huisarts of je studentenondersteuning kan samen met jou naar het geheel kijken.",
         },
       ],
       foot: "Een overgeslagen vraag telt nooit als ja. Sla je alle vier over, dan zegt de app dat dat prima is en toont ze toch waar je terechtkunt.",
@@ -156,11 +160,11 @@ const nl: typeof en = {
     },
   },
   availability: {
-    label: "De app downloaden",
+    label: "Beschikbaarheid",
     title: "Nog niet beschikbaar.",
     when: {
-      title: "Wanneer kan ik hem krijgen?",
-      text: 'De app komt naar iPhone, eerst via TestFlight en later in de App Store. Hij is nog niet beschikbaar, en we hebben nog geen datum. Wil je weten wanneer je hem kunt proberen? Schrijf naar <a href="mailto:contact@calmcampus.app">contact@calmcampus.app</a>.',
+      title: "Wanneer kan ik de app krijgen?",
+      text: 'De app komt naar iPhone, eerst via TestFlight en later in de App Store. Ze is nog niet beschikbaar, en we hebben nog geen datum. Wil je weten wanneer je de app kunt proberen? Schrijf naar <a href="mailto:contact@calmcampus.app">contact@calmcampus.app</a>.',
     },
     demo: {
       title: "Wil je een kijkje nemen in je browser?",
@@ -188,9 +192,9 @@ const nl: typeof en = {
       {
         q: "En de back-ups van mijn iPhone?",
         a: [
-          "Zoals andere apps bewaart CalmCampus zijn gegevens in de appopslag van je iPhone. Als je een back-up van je iPhone maakt in iCloud of op een computer, neemt Apple appgegevens op in die back-up (",
+          "Zoals andere apps bewaart CalmCampus zijn gegevens in de appopslag van je iPhone. Als je iCloud-reservekopie gebruikt, neemt Apple appgegevens op in die back-up (",
           { cite: 37, label: "Apple Support" },
-          "). Die back-up hoort bij je Apple-account. CalmCampus krijgt nooit een kopie. Als je je gegevens in de app wist, verdwijnen ze van de telefoon.",
+          "). Die back-up hoort bij je Apple-account, en CalmCampus krijgt nooit een kopie. Als je je gegevens in de app wist, verdwijnen ze van de telefoon.",
         ],
       },
       {
@@ -228,7 +232,7 @@ const nl: typeof en = {
       {
         q: "Ik werk in een bedrijf. Is de app iets voor mij?",
         a: [
-          'De app is geschreven voor studenten, en er is nog geen versie voor de werkvloer. Op <a href="/companies/">Voor bedrijven</a> lees je wat we samen met werkgevers verkennen.',
+          'De app is geschreven voor studenten, en er is nog geen versie voor de werkvloer. Op <a href="/companies/">CalmTeams by CalmCampus</a> lees je wat we samen met werkgevers verkennen.',
         ],
       },
       {
@@ -242,7 +246,7 @@ const nl: typeof en = {
   contact: {
     label: "Contact",
     title: "Vragen over de app?",
-    lead: "Schrijf ons over de app of je privacy, of om te horen wanneer je hem kunt proberen. We beantwoorden elk bericht. Stuur ons alsjeblieft niets over je gezondheid: we zijn geen hulpdienst.",
+    lead: "Schrijf ons over de app of je privacy, of om te horen wanneer je de app kunt proberen. We beantwoorden elk bericht. Stuur ons alsjeblieft niets over je gezondheid: we zijn geen hulpdienst.",
   },
 };
 

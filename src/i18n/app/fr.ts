@@ -3,9 +3,9 @@
 import type en from "./en";
 
 const fr: typeof en = {
-  title: "L’app CalmCampus",
+  title: "L’app CalmCampus : un bilan hebdomadaire privé pour les étudiants",
   description:
-    "L’app CalmCampus pour iPhone : un bilan hebdomadaire de quatre questions par oui ou par non, toutes facultatives, avec une orientation vers le soutien aux étudiants. Les réponses restent sur le téléphone. Bientôt disponible, mais pas encore.",
+    "L’app CalmCampus pour iPhone : quatre questions par oui ou par non chaque semaine, toutes facultatives, et une piste vers du soutien. Les réponses restent sur le téléphone. Pas encore disponible.",
   ogDescription:
     "Un bilan hebdomadaire de quatre questions par oui ou par non, toutes facultatives. Les réponses restent sur votre téléphone. Bientôt disponible.",
   hero: {
@@ -17,9 +17,10 @@ const fr: typeof en = {
     note: "Bientôt sur TestFlight et l’App Store. L’app n’est pas encore disponible.",
     phone: {
       label:
-        "Un écran de bilan CalmCampus qui demande : Cette semaine, avez-vous moins bien dormi que d’habitude ? Avec les options Oui, Non et Passer cette question",
+        "Un écran de bilan CalmCampus qui demande : Cette semaine, ton sommeil a-t-il été moins bon que d’habitude ? Avec les options Oui, Non et Passer cette question",
       step: "Question 1 sur 4",
-      question: "Cette semaine, avez-vous moins bien dormi que d’habitude ?",
+      // U+2060 word joiners keep "a-t-il" on one line in the mock phone.
+      question: "Cette semaine, ton sommeil a-⁠t-⁠il été moins bon que d’habitude ?",
       yes: "Oui",
       no: "Non",
       skip: "Passer cette question",
@@ -31,12 +32,12 @@ const fr: typeof en = {
     lead: "C’est la première version, et elle est volontairement simple. Voici tout ce qu’elle fait.",
     phone: {
       label:
-        "Un écran de résultat CalmCampus : Ça vaut la peine d’en parler. Quelques points ressortent. En dessous, un bouton pour voir les options de soutien et la mention Enregistré uniquement sur ce téléphone.",
-      step: "Votre résultat",
-      pill: "Ça vaut la peine d’en parler",
-      question: "Quelques points ressortent",
-      body: "C’est peut-être le bon moment pour en parler à quelqu’un, avant que les choses ne s’accumulent.",
-      button: "Voir les options de soutien",
+        "Un écran de résultat CalmCampus : Une conversation utile. Quelques choses ressortent. En dessous, un bouton Voir les soutiens possibles et la mention Enregistré uniquement sur ce téléphone.",
+      step: "Ton résultat",
+      pill: "Une conversation utile",
+      question: "Quelques choses ressortent",
+      body: "Ce pourrait être un bon moment pour parler à quelqu’un avant que les choses ne s’accumulent.",
+      button: "Voir les soutiens possibles",
       saved: "Enregistré uniquement sur ce téléphone.",
     },
     steps: [
@@ -54,7 +55,7 @@ const fr: typeof en = {
       },
       {
         title: "Trouvez du soutien si vous le souhaitez",
-        text: "L’onglet Soutien liste les services aux étudiants de la KU Leuven, de la KU Leuven Kulak, de l’UGent, de l’UAntwerpen, de la VUB et de l’UHasselt, ainsi que des lignes d’écoute pour toute personne en Belgique. Vous pouvez l’ouvrir à tout moment, sans faire de bilan au préalable.",
+        text: "Dans l’onglet Soutien, choisissez votre établissement pour voir ses services aux étudiants : KU Leuven, KU Leuven Kulak, UGent, UAntwerpen, VUB ou UHasselt. Les lignes d’écoute pour toute personne en Belgique y figurent toujours. Vous pouvez l’ouvrir à tout moment, sans faire de bilan au préalable.",
       },
       {
         title: "Revoyez vos semaines",
@@ -66,16 +67,20 @@ const fr: typeof en = {
       head: ["Réponses « oui »", "Ce que dit l’app", "Ce qu’elle suggère"],
       cellLabels: ["Message", "Suggestion"],
       rows: [
-        { yes: "Aucune", message: "Stable", suggests: "Le soutien est là quand vous le souhaitez." },
-        { yes: "Une", message: "Prenez un moment", suggests: "C’est courant. En parler allège souvent les choses." },
+        {
+          yes: "Aucune",
+          message: "Stable",
+          suggests: "Si quelque chose change, du soutien est là quand vous en avez besoin.",
+        },
+        { yes: "Une", message: "Une pause utile", suggests: "C’est courant. En parler allège souvent les choses." },
         {
           yes: "Deux",
-          message: "Ça vaut la peine d’en parler",
+          message: "Une conversation utile",
           suggests: "Un bon moment pour en parler à quelqu’un, avant que les choses ne s’accumulent.",
         },
         {
           yes: "Trois ou quatre",
-          message: "Prenez soin de vous",
+          message: "Prends soin de toi",
           suggests:
             "Un médecin ou le service d’aide aux étudiants peut faire le point avec vous sur l’ensemble de la situation.",
         },
@@ -181,9 +186,9 @@ const fr: typeof en = {
       {
         q: "Et les sauvegardes de l’iPhone ?",
         a: [
-          "Comme les autres apps, CalmCampus conserve ses données dans l’espace de stockage des apps de votre iPhone. Si vous sauvegardez votre iPhone sur iCloud ou sur un ordinateur, Apple inclut les données des apps dans cette sauvegarde (",
+          "Comme les autres apps, CalmCampus conserve ses données dans l’espace de stockage des apps de votre iPhone. Si vous utilisez la sauvegarde iCloud, Apple inclut les données des apps dans cette sauvegarde (",
           { cite: 37, label: "Apple Support" },
-          "). Cette sauvegarde est liée à votre compte Apple. CalmCampus n’en reçoit jamais de copie. Supprimer vos données dans l’app les efface du téléphone.",
+          "). Cette sauvegarde est liée à votre compte Apple, et CalmCampus n’en reçoit jamais de copie. Supprimer vos données dans l’app les efface du téléphone.",
         ],
       },
       {
@@ -221,7 +226,7 @@ const fr: typeof en = {
       {
         q: "Je travaille dans une entreprise. L’app est-elle pour moi ?",
         a: [
-          'L’app est écrite pour les étudiants, et il n’existe pas encore de version pour le monde du travail. Consultez la page <a href="/companies/">Pour les entreprises</a> pour voir ce que nous explorons avec les employeurs.',
+          'L’app est écrite pour les étudiants, et il n’existe pas encore de version pour le monde du travail. Consultez la page <a href="/companies/">CalmTeams by CalmCampus</a> pour voir ce que nous explorons avec les employeurs.',
         ],
       },
       {
