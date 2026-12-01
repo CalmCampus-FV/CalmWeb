@@ -128,20 +128,26 @@ const jsonld = {
         {t.how.results.title}
       </h3>
       <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
+        <table class="data-table" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
               {t.how.results.head.map((h) => (
-                <th>{h}</th>
+                <th scope="col" role="columnheader">
+                  {h}
+                </th>
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {t.how.results.rows.map((r) => (
-              <tr>
-                <td>{r.yes}</td>
-                <td data-label={t.how.results.cellLabels[0]}>{r.message}</td>
-                <td data-label={t.how.results.cellLabels[1]}>{r.suggests}</td>
+              <tr role="row">
+                <td role="cell">{r.yes}</td>
+                <td role="cell" data-label={t.how.results.cellLabels[0]}>
+                  {r.message}
+                </td>
+                <td role="cell" data-label={t.how.results.cellLabels[1]}>
+                  {r.suggests}
+                </td>
               </tr>
             ))}
           </tbody>
