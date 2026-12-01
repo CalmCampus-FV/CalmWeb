@@ -1,7 +1,9 @@
 ## What and why
 
 ## Checklist
-- [ ] CI passes (local links and assets exist)
+- [ ] `npm run verify` passes (formatting, type check, build, site check, browser tests)
+- [ ] Text changed in `en.ts` is changed in `fr.ts` and `nl.ts` too, with the same meaning
 - [ ] Every new or changed claim has a source in `research/index.csv`
-- [ ] No trackers, third-party scripts or embeds added
-- [ ] Checked at phone and desktop width
+- [ ] Wellness wording, not medical claims; no em dashes
+- [ ] No trackers, third-party scripts, fonts or embeds, and no inline scripts or styles
+- [ ] Checked at phone and desktop width, and with the keyboard
