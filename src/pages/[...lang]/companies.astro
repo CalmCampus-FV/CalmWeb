@@ -1,0 +1,211 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/pages/companies.css";
+import Icon from "../../components/Icon.astro";
+import Cite from "../../components/Cite.astro";
+import strings from "../../i18n/companies";
+import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
+
+export const getStaticPaths = () => langPaths(strings);
+const { lang } = Astro.props as { lang: Locale };
+const t = strings[lang]!;
+const site = "https://calmcampus.app";
+
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: t.title,
+  description: t.description,
+  url: site + href(lang, "/companies/"),
+  inLanguage: lang,
+  isPartOf: { "@id": `${site}/#website` },
+};
+---
+<Base workDisclaimer lang={lang} path="/companies/" languages={languagesOf(strings)} page="companies" title={t.title} description={t.description} ogDescription={t.ogDescription} jsonld={jsonld}>
+  <section class="hero">
+    <div class="circle circle-sage c1" aria-hidden="true"></div>
+    <div class="circle circle-terra c2" aria-hidden="true"></div>
+    <div class="circle circle-ring c3" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-tags">
+          <span class="tag tag-sage">{t.hero.tags[0]}</span>
+          <span class="tag tag-terra">{t.hero.tags[1]}</span>
+        </div>
+        <h1>{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">{t.hero.ctaCall} <Icon name="arrow" /></a>
+          <a href="#pilot" class="btn btn-secondary">{t.hero.ctaPilot}</a>
+        </div>
+        <p class="hero-note"><Icon name="eye-off" /> {t.hero.note}</p>
+      </div>
+      <figure class="hero-visual">
+        <div class="phone" role="img" aria-label={t.hero.phone.label}>
+          <div class="phone-screen">
+            <div class="phone-top">
+              <img src="/assets/brand/first-sprout-mark-color.svg" alt="" width="22" height="22">
+              <span class="phone-step">{t.hero.phone.step}</span>
+            </div>
+            <div class="phone-progress"><i></i><i></i><i></i><i></i></div>
+            <div class="phone-q">{t.hero.phone.question}</div>
+            <div class="phone-scale"><span>{t.hero.phone.yes}</span><span>{t.hero.phone.no}</span></div>
+            <div class="phone-skip">{t.hero.phone.skip}</div>
+          </div>
+        </div>
+        <figcaption class="cc-caption">{t.hero.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-sand" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.why.label}</div>
+        <h2>{t.why.title}</h2>
+        <p class="lead">{t.why.lead}</p>
+      </div>
+      <div class="evidence">
+        {t.why.evidence.map((ev) => (
+          <article class="ev">
+            <div class="ev-stat">{ev.stat}</div>
+            <p>{ev.text}</p>
+            <Cite id={ev.cite.id} label={ev.cite.label} lang={lang} />
+          </article>
+        ))}
+      </div>
+      <p class="pilot-foot">{t.why.foot}</p>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.how.label}</div>
+        <h2>{t.how.title}</h2>
+        <p class="lead">{t.how.lead}</p>
+      </div>
+      <div class="cc-how">
+        <ol class="steps">
+          {t.how.steps.map((s) => <li><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}
+        </ol>
+        <div class="panel panel-sage">
+          <h3>{t.how.panel.title}</h3>
+          <ul>
+            {t.how.panel.items.map((item) => <li><Icon name="check" /><span><Fragment set:html={localize(item, lang)} /></span></li>)}
+          </ul>
+        </div>
+      </div>
+      <p class="pilot-foot"><Fragment set:html={localize(t.how.foot, lang)} /></p>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="privacy">
+    <div class="circle circle-ring c1" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.privacy.label}</div>
+        <h2>{t.privacy.title}</h2>
+        <p class="lead">{t.privacy.lead}</p>
+      </div>
+      <div class="privacy-grid">
+        {t.privacy.items.map((item) => (
+          <div class="privacy-item"><Icon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p></div>
+        ))}
+      </div>
+      <p class="cc-dark-foot">{t.privacy.foot}</p>
+    </div>
+  </section>
+
+  <section class="section section-sand" id="research">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.research.label}</div>
+        <h2>{t.research.title}</h2>
+        <p class="lead">{t.research.lead}</p>
+        <a href="/evidence-dossier.pdf" class="btn btn-primary dossier-btn" target="_blank" rel="noopener">{t.research.dossier} <Icon name="arrow" /></a>
+        <p class="dossier-meta"><Fragment set:html={localize(t.research.dossierMeta, lang)} /></p>
+      </div>
+
+      {[t.research.work, t.research.design].map((group) => (
+        <Fragment>
+          <h3 class="sub">{group.title}</h3>
+          <div class="evidence">
+            {group.evidence.map((ev) => (
+              <article class="ev">
+                <div class="ev-stat ev-word">{ev.stat}</div>
+                <p>{ev.text}</p>
+                <Cite id={ev.cite.id} label={ev.cite.label} lang={lang} />
+              </article>
+            ))}
+          </div>
+        </Fragment>
+      ))}
+
+      <div class="pilot-grid claims">
+        <div class="panel">
+          <h3>{t.research.claims.title}</h3>
+          <ul>
+            {t.research.claims.items.map((item) => <li><Icon name="check" /><span><Fragment set:html={localize(item, lang)} /></span></li>)}
+          </ul>
+        </div>
+        <div class="panel research-plan">
+          <h3>{t.research.plan.title}</h3>
+          <p class="plan-note">{t.research.plan.note}</p>
+          <ul>
+            {t.research.plan.items.map((item) => <li><Icon name="check" /><span><Fragment set:html={localize(item, lang)} /></span></li>)}
+          </ul>
+          <p class="plan-note">{t.research.plan.foot}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pilot">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.pilot.label}</div>
+        <h2>{t.pilot.title}</h2>
+        <p class="lead">{t.pilot.lead}</p>
+      </div>
+      <div class="cc-how">
+        <ol class="steps">
+          {t.pilot.steps.map((s) => <li><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}
+        </ol>
+        <div class="cc-side">
+          <div class="panel panel-sage">
+            <h3>{t.pilot.get.title}</h3>
+            <ul>
+              {t.pilot.get.items.map((item) => <li><Icon name="check" /><span><Fragment set:html={localize(item, lang)} /></span></li>)}
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>{t.pilot.notGet.title}</h3>
+            <ul>
+              {t.pilot.notGet.items.map((item) => <li><Icon name="x" /><span><Fragment set:html={localize(item, lang)} /></span></li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="pilot-foot">{t.pilot.foot}</p>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="circle c1" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="label">{t.contact.label}</div>
+      <h2>{t.contact.title}</h2>
+      <p class="lead">{t.contact.lead}</p>
+      <div class="contact-cards">
+        {t.contact.cards.map((card) => (
+          <div class="contact-card">
+            <h3>{card.title}</h3>
+            <p><Fragment set:html={localize(card.text, lang)} /></p>
+          </div>
+        ))}
+      </div>
+      <a href="mailto:contact@calmcampus.app" class="btn btn-cream"><Icon name="mail" /> contact@calmcampus.app</a>
+    </div>
+  </section>
+</Base>

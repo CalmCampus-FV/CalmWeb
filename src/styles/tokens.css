@@ -3,11 +3,11 @@
 
 @font-face {
   font-family: "Caprasimo"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("assets/fonts/caprasimo-latin.woff2") format("woff2");
+  src: url("/assets/fonts/caprasimo-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Figtree"; font-style: normal; font-weight: 400 700; font-display: swap;
-  src: url("assets/fonts/figtree-latin.woff2") format("woff2");
+  src: url("/assets/fonts/figtree-latin.woff2") format("woff2");
 }
 
 :root {

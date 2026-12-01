@@ -1,0 +1,12 @@
+---
+// A link to a source in research/index.csv. The URL always comes from the index; the label
+// defaults to "Author et al., Journal, year" and can be shortened with label (HTML allowed).
+import { source, defaultLabel } from "../lib/sources";
+import common from "../i18n/common";
+import type { Locale } from "../i18n";
+interface Props { id: number; label?: string; lang: Locale; class?: string }
+const { id, label, lang, class: cls } = Astro.props;
+const s = source(id);
+const t = common[lang] ?? common.en;
+---
+<a class:list={["ev-cite", cls]} href={s.url} target="_blank" rel="noopener" data-source={id}><Fragment set:html={label ?? defaultLabel(s)} /><span class="sr"> {t.opensInNewTab}</span></a>

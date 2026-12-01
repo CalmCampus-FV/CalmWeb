@@ -10,5 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Site check (links, no third parties, no inline code, shared header and footer, wording)
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Type check (pages and every translation have the same strings)
+        run: npx astro check
+      - name: Build
+        run: npx astro build
+      - name: Site check (links, no third parties, no inline code, languages, wording)
         run: python3 scripts/check-site.py

@@ -2,49 +2,56 @@
 
 [![CI](https://github.com/CalmCampus-FV/CalmWeb/actions/workflows/ci.yml/badge.svg)](https://github.com/CalmCampus-FV/CalmWeb/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-![Stack: plain HTML/CSS/JS](https://img.shields.io/badge/stack-plain%20HTML%2FCSS%2FJS-blue.svg)
+![Stack: Astro, static](https://img.shields.io/badge/stack-Astro%20(static)-blue.svg)
+![Languages: EN FR NL](https://img.shields.io/badge/languages-EN%20%C2%B7%20FR%20%C2%B7%20NL-blue.svg)
 ![No trackers](https://img.shields.io/badge/trackers-none-brightgreen.svg)
 
 **The website of CalmCampus**, a privacy-first wellness companion for university students: the marketing site (hub, universities, companies (CalmTeams by CalmCampus), app), the impact report and the evidence dossier behind their claims. Live at [**calmcampus.app**](https://calmcampus.app/).
 
 <p align="center">
-  <img src="site/assets/og-image.png" width="600" alt="CalmCampus: A weekly check-in that stays on your phone">
+  <img src="public/assets/og-image.png" width="600" alt="CalmCampus: A weekly check-in that stays on your phone">
 </p>
 
 ## What's here
 
 | Path | What it is |
 |---|---|
-| [`site/`](site/) | The website, served as is (no build step). `index.html` (hub), `report.html` (impact report), and `universities/`, `companies/` (CalmTeams by CalmCampus) and `app/` with an `index.html` each (plus a `page.css` when the page has its own rules). Shared: `tokens.css` (design tokens, fonts), `site.css` (all shared styles), `site.js` (mobile menu), `assets/` (brand, fonts, `icons.svg`, og image), `evidence-dossier.pdf`, `sitemap.xml`, `robots.txt` |
+| [`src/pages/[...lang]/`](src/pages/%5B...lang%5D/) | One template per page: `index.astro` (hub), `universities.astro`, `companies.astro` (CalmTeams by CalmCampus), `app.astro`, `report.astro` (impact report). Each is built in English at the root and in French and Dutch under `/fr/` and `/nl/` |
+| [`src/i18n/`](src/i18n/) | The text. One folder per page (plus `common/` for the header and footer) with `en.ts`, `fr.ts`, `nl.ts`. `index.ts` has the language helpers |
+| [`src/layouts/`](src/layouts/), [`src/components/`](src/components/) | `Base.astro` (head, header, footer), `Header`, `Footer`, `Icon`, `Cite` (a link to a source in `research/index.csv`) |
+| [`src/styles/`](src/styles/) | `tokens.css` (design tokens, fonts), `site.css` (shared styles), `pages/<page>.css` (one page's own rules) |
+| [`public/`](public/) | Files served as they are: `assets/` (brand, fonts, `icons.svg`, og image), `evidence-dossier.pdf`, `robots.txt` |
 | [`research/`](research/) | The evidence behind the site's claims: source index (`index.csv`, one row per source), `NOTES.md`, `research_log.md`, `download_papers.sh` |
-| [`scripts/check-site.py`](scripts/check-site.py) | The site check CI runs |
-| [`vercel.json`](vercel.json) | Hosting: serves `site/`, redirects, security headers (including the CSP) |
+| [`scripts/check-site.py`](scripts/check-site.py) | The check CI runs on the built site |
+| [`vercel.json`](vercel.json) | Hosting: build, redirects, security headers (including the CSP) |
 
 This repo holds the website only. The rest of CalmCampus lives in its own repos: the iOS app in [CalmApp](https://github.com/CalmCampus-FV/CalmApp), the university demos in [CalmUni](https://github.com/CalmCampus-FV/CalmUni) (uni.calmcampus.app), the company demos in [CalmBiz](https://github.com/CalmCampus-FV/CalmBiz) (biz.calmcampus.app), the forms platform in [CalmForms](https://github.com/CalmCampus-FV/CalmForms) (form.calmcampus.app), and the research and design archive in [CalmCampus](https://github.com/CalmCampus-FV/CalmCampus).
 
 ## How the site is built
 
-Plain HTML, CSS and a few lines of JavaScript, with no build step, framework or dependencies. For a handful of static pages with a strict privacy promise this keeps the site fast, easy to review and free of third-party code. Everything is self-hosted, fonts included.
+[Astro](https://astro.build), building a fully static site: every page becomes a plain HTML file in `dist/`, with one small script (the mobile menu) and no JavaScript framework sent to visitors. Everything is self-hosted, fonts included.
 
-- **Shared parts** live in one file each: `site.css`, `site.js`, `assets/icons.svg` (Lucide icons, used as `<use href="/assets/icons.svg#i-arrow">`).
-- **Page-specific styles** go in that page's `page.css`, every rule scoped to `body.page-<name>`, so work on one page does not touch `site.css`.
-- **Header and footer** are repeated in each page (there is no build step to include them). The site check fails if their links differ between pages, so change them on every page at once.
-- **No inline code.** The Content-Security-Policy in `vercel.json` only allows files from calmcampus.app, so no `<script>` blocks (JSON-LD data excepted), `<style>` blocks or `style=""` attributes.
+- **Shared parts are components.** The header, footer and `<head>` are written once in `src/layouts/Base.astro` and `src/components/`.
+- **Text lives apart from markup.** Each page's template reads its text from `src/i18n/<page>/<lang>.ts`. `en.ts` is the source; TypeScript (`astro check`) fails if a translation misses or adds a string. A page appears in a language as soon as its file for that language exists, and the header shows a language switcher.
+- **Citations come from the research index.** `<Cite id={1} lang={lang} />` links to row 1 of `research/index.csv`; the build fails if the row does not exist.
+- **Page-specific styles** go in `src/styles/pages/<page>.css`, every rule scoped to `body.page-<name>`.
+- **No inline code.** The Content-Security-Policy in `vercel.json` only allows files from calmcampus.app. Astro is set to keep every stylesheet and script in its own file, and the site check fails on any inline `<script>` (JSON-LD data excepted), `<style>` or `style=""`.
 
 ## Run it locally
 
-Nothing to install:
+Needs Node 22.23 or later.
 
 ```bash
-python3 -m http.server 3400 --directory site   # http://localhost:3400
-python3 scripts/check-site.py                  # what CI runs
+npm install
+npm run dev       # http://localhost:3400, reloads on save
+npm run verify    # what CI runs: type check, build, site check
 ```
 
 `research/papers/` (the downloaded PDFs) is gitignored. Run `research/download_papers.sh` to fetch it again.
 
 ## Branches and deployment
 
-Vercel hosts the site (project `calmweb`, no build step).
+Vercel builds and hosts the site (project `calmweb`, `npm run build`, output `dist/`).
 
 - `dev` is the working branch: open pull requests against it. Every push and PR gets a preview deploy; `dev` itself is at `calmweb-git-dev-braunf250.vercel.app` (Vercel login).
 - `main` is production: a PR from `dev` into `main` publishes calmcampus.app.
@@ -55,18 +62,20 @@ Links have been sent out on older addresses. `vercel.json` redirects them, keepi
 
 - `/quivr/`, `/demo/`, `/epfl/`, `/unil/` (for example `/quivr/?lang=en`) go to the same path on uni.calmcampus.app, which CalmUni serves.
 - `/f/` and `/forms/` go to form.calmcampus.app, which CalmForms serves.
-- `/report` goes to `/report.html`.
+- `/report.html` (the impact report's first address) goes to `/report/`.
 
 cc.braunf.com, the old address, redirects to calmcampus.app (and `/f/*`, `/forms/*` to form.calmcampus.app) by Cloudflare rules in the braunf.com zone, path and query string preserved. calmcampus.app and www.calmcampus.app point at Vercel; DNS is in Cloudflare.
 
 ## Checks
 
-`python3 scripts/check-site.py` (run by CI on every PR and on pushes to `dev` and `main`) fails when:
+CI (on every PR and on pushes to `dev` and `main`) runs `astro check`, builds the site and runs `scripts/check-site.py` on the result. They fail when:
 
+- a translation has missing or extra strings (type check);
+- a page cites a source that is not in `research/index.csv`;
 - a local link or icon is missing, or a page, stylesheet or script loads anything from another host;
 - a page has inline code the CSP would block;
-- the header or footer links differ between pages;
-- a page lacks the disclaimer, or uses "early signs", "stop burnout", "detect(s)" or an em dash.
+- a page's `lang` does not match its folder, or a language alternate points nowhere;
+- a page lacks the disclaimer in its language, or uses banned wording ("early signs", "stop burnout", "detect(s)" and their French and Dutch equivalents) or an em dash.
 
 ## Principles
 

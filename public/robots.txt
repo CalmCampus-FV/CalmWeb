@@ -4,4 +4,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://calmcampus.app/sitemap.xml
+Sitemap: https://calmcampus.app/sitemap-index.xml

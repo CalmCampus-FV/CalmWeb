@@ -1,0 +1,21 @@
+---
+import common from "../i18n/common";
+import { href, type Locale } from "../i18n";
+interface Props { lang: Locale; work?: boolean }
+const { lang, work } = Astro.props;
+const t = common[lang]!;
+---
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <img src="/assets/brand/first-sprout-horizontal-color.svg" alt="CalmCampus" width="222" height="34">
+    <nav class="footer-links" aria-label={t.footerLabel}>
+      <a href={href(lang, "/universities/")}>{t.nav.universities}</a>
+      <a href={href(lang, "/companies/")}>{t.nav.companies}</a>
+      <a href={href(lang, "/app/")}>{t.nav.app}</a>
+      <a href="#contact">{t.getInTouch}</a>
+      <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">{t.evidenceDossier}</a>
+      <a href={href(lang, "/report/")}>{t.nav.report}</a>
+    </nav>
+    <p class="footer-copy" data-disclaimer>© 2026 CalmCampus. {work ? t.disclaimerWork : t.disclaimer}</p>
+  </div>
+</footer>
