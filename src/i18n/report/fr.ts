@@ -104,8 +104,8 @@ const fr: typeof en = {
       {
         signal: "Statistiques d’usage ou rapports de plantage",
         why: "Pas nécessaire",
-        where: "Non collectées",
-        status: "Jamais collectées",
+        where: "Pas intégrés à l’app",
+        status: "Non intégrés",
         ok: false,
       },
     ],

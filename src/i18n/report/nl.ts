@@ -99,8 +99,8 @@ const nl: typeof en = {
       {
         signal: "Analytics of crashrapporten",
         why: "Niet nodig",
-        where: "Niet verzameld",
-        status: "Nooit verzameld",
+        where: "Niet ingebouwd in de app",
+        status: "Niet ingebouwd",
         ok: false,
       },
     ],

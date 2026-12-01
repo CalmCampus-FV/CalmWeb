@@ -99,8 +99,8 @@ export default {
       {
         signal: "Analytics or crash telemetry",
         why: "Not needed",
-        where: "Not collected",
-        status: "Never collected",
+        where: "Not built into the app",
+        status: "Not built in",
         ok: false,
       },
     ],
