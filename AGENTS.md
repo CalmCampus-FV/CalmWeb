@@ -11,7 +11,7 @@ Astro, static output (`dist/`), built by Vercel. No client-side framework.
 - `src/layouts/Base.astro` (head, header, footer), `src/components/` (`Header`, `Footer`, `Icon`, `Cite`), `src/lib/sources.ts` (reads `research/index.csv`).
 - `src/styles/`: `tokens.css`, `site.css` (shared), `pages/<page>.css`. `public/`: served as is (`assets/` with brand, fonts, `icons.svg`; `evidence-dossier.pdf`; `robots.txt`). The sitemap is generated.
 - `research/`: `index.csv` (one row per cited source), `NOTES.md`, `research_log.md`, `download_papers.sh` (`papers/` is gitignored). The dossier PDF itself is `public/evidence-dossier.pdf`.
-- `scripts/check-site.py`: checks the built site. `tests/site.spec.ts`: Playwright browser tests (every page and language, 3 widths, CSP, axe accessibility, menu, language switcher). `lighthouserc.json`: Lighthouse thresholds. `.github/dependabot.yml`: weekly update PRs into `dev`. `vercel.json`: build, redirects, headers (CSP).
+- `scripts/check-site.py`: checks the built site. `tests/site.spec.ts`: Playwright browser tests (every page and language, 3 widths, CSP, axe accessibility, menu, language switcher). `lighthouserc.json`: Lighthouse thresholds. `.github/dependabot.yml`: weekly update PRs into `dev`. `scripts/check-sources.py`: checks that every source in `research/index.csv` still resolves (weekly workflow `Sources` opens an issue when one breaks). `vercel.json`: build, redirects, headers (CSP).
 
 ## Commands
 
@@ -25,7 +25,7 @@ npm run lighthouse  # Lighthouse on dist/ (CI also runs it)
 
 ## Branches
 
-Work on a branch off `dev` and open the PR against `dev` (preview deploys at calmweb-git-dev-braunf250.vercel.app). `main` is production (calmcampus.app) and only receives PRs from `dev`. Don't add Co-Authored-By lines to commits.
+Work on a branch off `dev` and open the PR against `dev` (both `dev` and `main` only accept pull requests with a passing `site` CI check) (preview deploys at calmweb-git-dev-braunf250.vercel.app). `main` is production (calmcampus.app) and only receives PRs from `dev`. Don't add Co-Authored-By lines to commits.
 
 ## How to change the site
 
