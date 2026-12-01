@@ -205,6 +205,25 @@ p {
     padding: 12px 0;
   }
 }
+/* Skip link: the first stop for keyboard users, hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+}
+main:focus {
+  outline: none;
+}
 /* The page you are on is marked in the nav. */
 .nav-links a[aria-current="page"] {
   color: var(--terracotta-700);

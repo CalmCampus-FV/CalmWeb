@@ -1,6 +1,7 @@
 // Header, footer and other text shared by every page.
 export default {
   homeLabel: "CalmCampus home",
+  skipToContent: "Skip to content",
   menuOpen: "Open menu",
   menuClose: "Close menu",
   nav: {
