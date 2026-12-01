@@ -64,6 +64,10 @@ p { text-wrap: pretty; }
 .nav-links { display: flex; gap: 28px; list-style: none; margin-left: auto; }
 .nav-links a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; }
 .nav-links a:hover { color: var(--terracotta-700); }
+/* Language switcher: the last item of the nav, "EN FR NL"; the current language is underlined. */
+.nav-lang { display: flex; gap: 10px; padding-left: 20px; border-left: 1px solid var(--divider); }
+.nav-links .nav-lang a { font-size: 13px; letter-spacing: .04em; color: var(--neutral-800); }
+.nav-links .nav-lang a[aria-current] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ── Hero ─────────────────────────────────────────────────────────────────── */
 .hero { position: relative; padding: 56px 0 104px; overflow: hidden; }
@@ -292,6 +296,8 @@ p { text-wrap: pretty; }
   .nav.open .nav-links { display: flex; }
   .nav-links a { display: block; padding: 14px 0; font-size: 17px; border-bottom: 1px solid var(--divider); }
   .nav-links li:last-child a { border-bottom: 0; }
+  .nav-lang { padding: 14px 0 0; border-left: 0; gap: 20px; }
+  .nav-links .nav-lang a { padding: 6px 0; border-bottom: 0; font-size: 15px; }
 }
 @media (max-width: 480px) {
   .nav-inner { height: 64px; padding: 0 16px; }
