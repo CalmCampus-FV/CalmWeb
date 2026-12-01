@@ -6,9 +6,9 @@ import type en from "./en";
 const nl: typeof en = {
   title: "CalmCampus voor universiteiten",
   description:
-    "Voor universiteiten: een korte wekelijkse welzijnscheck-in waarbij de antwoorden op de telefoon blijven, het onderzoek erachter en hoe we graag met studentendiensten zouden samenwerken.",
+    "Een wekelijkse welzijnscheck-in waarbij de antwoorden op de telefoon blijven: het onderzoek erachter, previews om te proberen en wat een pilot zou inhouden.",
   ogDescription:
-    "Een korte wekelijkse check-in waarbij de antwoorden op de telefoon blijven. Onderzoek, privacy en een gesprek van 20 minuten.",
+    "Een wekelijkse check-in waarbij de antwoorden op de telefoon blijven. Previews, onderzoek en wat een pilot met studentendiensten zou inhouden.",
   hero: {
     tags: ["Voor universiteiten", "Gestart op de KU Leuven KICK Challenge 2026"],
     title: "Een korte wekelijkse check-in die de antwoorden van studenten privé houdt.",
@@ -60,7 +60,7 @@ const nl: typeof en = {
       {
         icon: "phone",
         title: "Alleen op het toestel",
-        text: "Antwoorden op de check-in worden op de telefoon van de student bewaard. Er is geen server die ze bijhoudt.",
+        text: "Antwoorden op de check-in worden op de telefoon van de student bewaard. Er is geen server van CalmCampus die een kopie zou kunnen bewaren.",
       },
       {
         icon: "shield",
@@ -74,8 +74,8 @@ const nl: typeof en = {
       },
       {
         icon: "activity",
-        title: "Telefoonsignalen: optioneel",
-        text: "De eerste iPhone-versie gebruikt alleen de antwoorden op de check-in. Signalen zoals slaap, die je in de previews ziet, zijn optioneel, staan standaard uit en verlaten de telefoon nooit.",
+        title: "Geen telefoongegevens in versie 1",
+        text: "De eerste iPhone-versie leest geen gezondheidsgegevens, slaap, stappen of locatie. Signalen zoals slaap komen alleen in de previews voor, als idee om te testen: standaard uit en alleen op de telefoon gelezen.",
       },
     ],
   },
@@ -86,7 +86,7 @@ const nl: typeof en = {
     main: {
       title: "De algemene preview",
       text: "Een check-in voor “je universiteit”, in het Engels of het Frans. Begin hier.",
-      cta: "Open de preview",
+      cta: "Open de algemene preview",
       url: "https://uni.calmcampus.app/demo/",
     },
     institutionsTitle: "Gemaakt voor één instelling, om te bekijken",
@@ -102,14 +102,14 @@ const nl: typeof en = {
       {
         name: "UNIL",
         text: "Een Franstalige mock-up van CalmCampus in de bestaande UNIL Campus-app. Het is niet de officiële app.",
-        links: '<a href="https://uni.calmcampus.app/unil/">Open de UNIL-mock-up</a>',
+        links: '<a href="https://uni.calmcampus.app/unil/" hreflang="fr">Open de UNIL-mock-up</a>',
         wrap: false,
       },
       {
         name: "Quivr",
         text: "De check-in in het Dashboard van de studentenapp Quivr, in het Nederlands. Het is geen functie van Quivr.",
         links:
-          '<a href="https://uni.calmcampus.app/quivr/" hreflang="nl">Open in het Nederlands</a> of <a href="https://uni.calmcampus.app/quivr/?lang=en">in het Engels</a>',
+          '<a href="https://uni.calmcampus.app/quivr/" hreflang="nl">Open de Quivr-preview in het Nederlands</a><a href="https://uni.calmcampus.app/quivr/?lang=en" hreflang="en">Open de Quivr-preview in het Engels</a>',
         wrap: true,
       },
     ],
@@ -117,7 +117,7 @@ const nl: typeof en = {
   research: {
     label: "Onderzoek",
     title: "Gebouwd op onderzoek. Ontworpen om getest te worden.",
-    lead: "We hebben 35 studies en rapporten doorgenomen. De nood is goed gedocumenteerd. Wat nog openligt, is of CalmCampus zelf iemand helpt, en dat willen we graag testen.",
+    lead: "Ons onderzoeksdossier bespreekt 35 studies en rapporten. De nood is goed gedocumenteerd. Wat nog openligt, is of CalmCampus zelf iemand helpt, en dat willen we graag testen.",
     dossier: "Lees het volledige onderzoeksdossier (pdf, Engels)",
     dossierMeta:
       "16 pagina’s voor studentendiensten, ethische commissies en onderzoekers. Elke bron is gelinkt en nagekeken aan de hand van de gegevens van de uitgever of de repository.",

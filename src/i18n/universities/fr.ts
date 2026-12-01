@@ -5,9 +5,9 @@ import type en from "./en";
 const fr: typeof en = {
   title: "CalmCampus pour les universités",
   description:
-    "Pour les universités : un court bilan de bien-être hebdomadaire dont les réponses restent sur le téléphone, la recherche sur laquelle il s’appuie, et la façon dont nous aimerions travailler avec les services aux étudiants.",
+    "Un bilan de bien-être hebdomadaire dont les réponses restent sur le téléphone : la recherche, des aperçus à essayer et ce qu’impliquerait un projet pilote.",
   ogDescription:
-    "Un court bilan hebdomadaire dont les réponses restent sur le téléphone. Recherche, vie privée et un appel de 20 minutes.",
+    "Un bilan hebdomadaire dont les réponses restent sur le téléphone. Aperçus, recherche et ce qu’impliquerait un projet pilote avec les services aux étudiants.",
   hero: {
     tags: ["Pour les universités", "Né au KU Leuven KICK Challenge 2026"],
     title: "Un court bilan hebdomadaire où les réponses des étudiants restent privées.",
@@ -59,7 +59,7 @@ const fr: typeof en = {
       {
         icon: "phone",
         title: "Uniquement sur l’appareil",
-        text: "Les réponses aux bilans sont enregistrées sur le téléphone de l’étudiant. Aucun serveur ne les conserve.",
+        text: "Les réponses aux bilans sont enregistrées sur le téléphone de l’étudiant. Il n’existe aucun serveur CalmCampus qui pourrait en garder une copie.",
       },
       {
         icon: "shield",
@@ -73,8 +73,8 @@ const fr: typeof en = {
       },
       {
         icon: "activity",
-        title: "Données du téléphone : facultatives",
-        text: "La première version pour iPhone n’utilise que les réponses aux bilans. Des données comme le sommeil, visibles dans les aperçus, sont facultatives, désactivées par défaut et ne quittent jamais le téléphone.",
+        title: "Aucune donnée du téléphone dans la version 1",
+        text: "La première version pour iPhone ne lit ni données de santé, ni sommeil, ni pas, ni localisation. Des données comme le sommeil n’apparaissent que dans les aperçus, comme une idée à évaluer : désactivées par défaut et lues uniquement sur le téléphone.",
       },
     ],
   },
@@ -85,7 +85,7 @@ const fr: typeof en = {
     main: {
       title: "L’aperçu général",
       text: "Un bilan pour « votre université », en anglais ou en français. Commencez par là.",
-      cta: "Ouvrir l’aperçu",
+      cta: "Ouvrir l’aperçu général",
       url: "https://uni.calmcampus.app/demo/",
     },
     institutionsTitle: "Préparés pour qu’un établissement précis les examine",
@@ -101,14 +101,14 @@ const fr: typeof en = {
       {
         name: "UNIL",
         text: "Une maquette en français de CalmCampus intégrée à l’app UNIL Campus existante. Ce n’est pas l’app officielle.",
-        links: '<a href="https://uni.calmcampus.app/unil/">Ouvrir la maquette UNIL</a>',
+        links: '<a href="https://uni.calmcampus.app/unil/" hreflang="fr">Ouvrir la maquette UNIL</a>',
         wrap: false,
       },
       {
         name: "Quivr",
         text: "Le bilan intégré au tableau de bord de l’app étudiante Quivr, en néerlandais. Ce n’est pas une fonctionnalité de Quivr.",
         links:
-          '<a href="https://uni.calmcampus.app/quivr/" hreflang="nl">Ouvrir en néerlandais</a> ou <a href="https://uni.calmcampus.app/quivr/?lang=en">en anglais</a>',
+          '<a href="https://uni.calmcampus.app/quivr/" hreflang="nl">Ouvrir l’aperçu Quivr en néerlandais</a><a href="https://uni.calmcampus.app/quivr/?lang=en" hreflang="en">Ouvrir l’aperçu Quivr en anglais</a>',
         wrap: true,
       },
     ],
@@ -116,7 +116,7 @@ const fr: typeof en = {
   research: {
     label: "Recherche",
     title: "Fondé sur la recherche. Conçu pour être évalué.",
-    lead: "Nous avons passé en revue 35 études et rapports. Le besoin est bien documenté. Ce qui reste à savoir, c’est si CalmCampus aide réellement qui que ce soit, et c’est ce que nous aimerions évaluer.",
+    lead: "Notre dossier scientifique passe en revue 35 études et rapports. Le besoin est bien documenté. Ce qui reste à savoir, c’est si CalmCampus aide réellement qui que ce soit, et c’est ce que nous aimerions évaluer.",
     dossier: "Lire le dossier scientifique complet (PDF, en anglais)",
     dossierMeta:
       "16 pages pour les services aux étudiants, les comités d’éthique et les chercheurs. Chaque source est accompagnée d’un lien et vérifiée auprès de son éditeur ou de son dépôt.",
