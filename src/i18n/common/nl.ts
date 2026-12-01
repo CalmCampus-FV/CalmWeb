@@ -1,0 +1,27 @@
+// Header, footer and other text shared by every page.
+import type en from "./en";
+
+const nl: typeof en = {
+  homeLabel: "CalmCampus, startpagina",
+  menuOpen: "Menu openen",
+  menuClose: "Menu sluiten",
+  nav: {
+    universities: "Universiteiten",
+    companies: "Bedrijven",
+    app: "De app",
+    report: "Impactrapport",
+  },
+  getInTouch: "Contact",
+  language: "Taal",
+  footerLabel: "Voettekst",
+  evidenceDossier: "Onderzoeksdossier (Engelstalig)",
+  /** Shown in the footer of every page. It must keep all four points: students, not medical professionals; no diagnosis or treatment; see a doctor or student support; emergency services. */
+  disclaimer:
+    "Wij zijn studenten, geen zorgprofessionals. CalmCampus stelt geen diagnose en behandelt niet. Gaat het niet goed met je, dan raden we je sterk aan om met een arts of je studentenondersteuning te praten. Heb je nu meteen hulp nodig, neem dan contact op met de lokale hulpdiensten.",
+  /** The same, for the companies page: support at work instead of student support. */
+  disclaimerWork:
+    "Wij zijn studenten, geen zorgprofessionals. CalmCampus stelt geen diagnose en behandelt niet. Gaat het niet goed met je, dan raden we je sterk aan om met een arts, je studentenondersteuning of de arbeidsarts te praten. Heb je nu meteen hulp nodig, neem dan contact op met de lokale hulpdiensten.",
+  opensInNewTab: "(opent in een nieuw tabblad)",
+};
+
+export default nl;
