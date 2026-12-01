@@ -1,10 +1,4 @@
 /* The universities page only: loaded after site.css, every rule scoped to body.page-universities. */
-.page-universities main :focus-visible {
-  outline-color: var(--terracotta-700);
-}
-.page-universities .contact :focus-visible {
-  outline-color: var(--cream);
-}
 .page-universities .why-cite {
   display: inline-block;
   margin-top: 14px;
