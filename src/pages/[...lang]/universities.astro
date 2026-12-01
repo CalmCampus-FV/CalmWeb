@@ -149,7 +149,7 @@ const jsonld = {
             <h4>{inst.name}</h4>
             <p>{inst.text}</p>
             {inst.wrap ? (
-              <div>
+              <div class="preview-links">
                 <Fragment set:html={localize(inst.links, lang)} />
               </div>
             ) : (
