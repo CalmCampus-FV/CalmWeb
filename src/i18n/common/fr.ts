@@ -1,0 +1,25 @@
+// Header, footer and other text shared by every page (French).
+import type en from "./en";
+
+const fr: typeof en = {
+  homeLabel: "Accueil CalmCampus",
+  menuOpen: "Ouvrir le menu",
+  menuClose: "Fermer le menu",
+  nav: {
+    universities: "Universités",
+    companies: "Entreprises",
+    app: "L’app",
+    report: "Rapport d’impact",
+  },
+  getInTouch: "Contact",
+  language: "Langue",
+  footerLabel: "Pied de page",
+  evidenceDossier: "Dossier scientifique (en anglais)",
+  disclaimer:
+    "Nous sommes des étudiants, pas des professionnels de la santé. CalmCampus ne diagnostique ni ne traite quoi que ce soit. Si vous traversez une période difficile, nous vous conseillons vivement d’en parler à un médecin ou au service d’aide aux étudiants. Si vous avez besoin d’aide tout de suite, contactez les services d’urgence de votre pays.",
+  disclaimerWork:
+    "Nous sommes des étudiants, pas des professionnels de la santé. CalmCampus ne diagnostique ni ne traite quoi que ce soit. Si vous traversez une période difficile, nous vous conseillons vivement d’en parler à un médecin, au service d’aide aux étudiants ou à la médecine du travail. Si vous avez besoin d’aide tout de suite, contactez les services d’urgence de votre pays.",
+  opensInNewTab: "(s’ouvre dans un nouvel onglet)",
+};
+
+export default fr;
