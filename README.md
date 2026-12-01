@@ -22,8 +22,11 @@
 | [`src/styles/`](src/styles/) | `tokens.css` (design tokens, fonts), `site.css` (shared styles), `pages/<page>.css` (one page's own rules) |
 | [`public/`](public/) | Files served as they are: `assets/` (brand, fonts, `icons.svg`, og image), `evidence-dossier.pdf`, `robots.txt` |
 | [`research/`](research/) | The evidence behind the site's claims: source index (`index.csv`, one row per source), `NOTES.md`, `research_log.md`, `download_papers.sh` |
-| [`scripts/check-site.py`](scripts/check-site.py) | The check CI runs on the built site |
+| [`scripts/`](scripts/) | `check-site.py` (the check CI runs on the built site) and `check-sources.py` (the weekly check that every source still resolves) |
+| [`tests/`](tests/) | Playwright browser tests with axe accessibility checks (`site.spec.ts`) |
+| [`.github/`](.github/) | CI and the weekly source check (`workflows/`), Dependabot, issue and pull request templates |
 | [`vercel.json`](vercel.json) | Hosting: build, redirects, security headers (including the CSP) |
+| `astro.config.mjs`, `lighthouserc.json`, `playwright.config.ts` | Build, Lighthouse and browser test settings |
 
 This repo holds the website only. The rest of CalmCampus lives in its own repos: the iOS app in [CalmApp](https://github.com/CalmCampus-FV/CalmApp), the university demos in [CalmUni](https://github.com/CalmCampus-FV/CalmUni) (uni.calmcampus.app), the company demos in [CalmBiz](https://github.com/CalmCampus-FV/CalmBiz) (biz.calmcampus.app), the forms platform in [CalmForms](https://github.com/CalmCampus-FV/CalmForms) (form.calmcampus.app), and the research and design archive in [CalmCampus](https://github.com/CalmCampus-FV/CalmCampus).
 
@@ -95,8 +98,8 @@ Corrections to a claim or source are especially welcome, see [CONTRIBUTING.md](C
 
 ## Team
 
-- **Florian Braùn**: Engineering Technology
-- **Hélène David**: Economics and Business
+- **Florian Braùn**, co-founder, product and engineering (Engineering Technology): [braunf.com](https://braunf.com)
+- **Hélène David**, co-founder, business and partnerships (Economics and Business): [helene-david.com](https://helene-david.com)
 
 ## License
 

@@ -3,6 +3,9 @@ contact_links:
   - name: Security issue
     url: https://github.com/CalmCampus-FV/CalmWeb/security/advisories/new
     about: Report privately, not as a public issue.
-  - name: App issue (iOS, model)
-    url: https://github.com/CalmCampus-FV/CalmCampus/issues/new/choose
-    about: Problems with the CalmCampus app belong in the app repo.
+  - name: App issue (iPhone app)
+    url: https://github.com/CalmCampus-FV/CalmApp/issues/new/choose
+    about: Problems with the CalmCampus app belong in the CalmApp repo.
+  - name: University demo issue (uni.calmcampus.app)
+    url: https://github.com/CalmCampus-FV/CalmUni/issues/new/choose
+    about: Problems with the university demos, including the old /quivr/, /demo/, /epfl/ and /unil/ links, belong in the CalmUni repo.
