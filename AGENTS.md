@@ -24,7 +24,7 @@ Work on a branch off `dev` and open the PR against `dev` (preview deploys at cal
 - Page-specific CSS goes in that page's `page.css`, every rule scoped to `body.page-<name>`. Only change `site.css` for things shared by several pages.
 - The header and footer are repeated in every page. Change them on all pages together; the check fails if their links differ.
 - No inline code: no `<script>` blocks (JSON-LD excepted), `<style>` blocks, `style=""` or `on*=""` attributes. The CSP (`vercel.json`) blocks them in production.
-- Old addresses that were sent out must keep working: `/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/` redirect to uni.calmcampus.app, `/f/` and `/forms/` to form.calmcampus.app, `/report` to `/report.html`. Don't remove those redirects, and don't create pages at those paths.
+- Old addresses that were sent out must keep working: `/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/` redirect to uni.calmcampus.app, `/f/` and `/forms/` to form.calmcampus.app, `/report` and `/report.html` to `/report/`. Don't remove those redirects, and don't create pages at those paths.
 
 ## Principles
 

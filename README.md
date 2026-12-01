@@ -55,7 +55,7 @@ Links have been sent out on older addresses. `vercel.json` redirects them, keepi
 
 - `/quivr/`, `/demo/`, `/epfl/`, `/unil/` (for example `/quivr/?lang=en`) go to the same path on uni.calmcampus.app, which CalmUni serves.
 - `/f/` and `/forms/` go to form.calmcampus.app, which CalmForms serves.
-- `/report` goes to `/report.html`.
+- `/report` and `/report.html` go to `/report/`.
 
 cc.braunf.com, the old address, redirects to calmcampus.app (and `/f/*`, `/forms/*` to form.calmcampus.app) by Cloudflare rules in the braunf.com zone, path and query string preserved. calmcampus.app and www.calmcampus.app point at Vercel; DNS is in Cloudflare.
 
