@@ -8,9 +8,9 @@ const who = { id: 40, label: "World Health Organization, <em>Guidelines on menta
 export default {
   title: "CalmTeams by CalmCampus",
   description:
-    "For HR, people and wellbeing leads: a private weekly check-in where answers stay on the employee's phone and the employer sees nothing. The research, the privacy design and what a first pilot could look like. No workplace version exists yet.",
+    "For HR and wellbeing leads: could a private weekly check-in help staff? Answers stay on the phone, the employer sees nothing. No workplace version exists yet.",
   ogDescription:
-    "A private weekly check-in for staff, where the employer sees nothing. The research, the privacy design and what a first pilot could look like. No workplace version exists yet.",
+    "Could a private weekly check-in help your staff? The research, the privacy design and what a first pilot could look like. No workplace version exists yet.",
   hero: {
     tags: ["CalmTeams by CalmCampus", "Early conversations, no workplace version yet"],
     title: "Could a short weekly check-in help your staff?",
@@ -64,7 +64,7 @@ export default {
     steps: [
       {
         title: "A short check-in",
-        text: "Four yes or no questions about the past week, such as sleep, energy and contact with others. It takes less than a minute, and every question can be skipped.",
+        text: "Four yes or no questions about the past week, such as sleep, getting started on things and avoiding people or plans. It takes less than a minute, and every question can be skipped.",
       },
       {
         title: "One next step",
@@ -83,7 +83,8 @@ export default {
         "<strong>Same privacy.</strong> The privacy design below would not change for an employer.",
       ],
     },
-    foot: 'The app is for iPhone, in English, French and Dutch. It is not on the App Store yet. You can try the student check-in in a <a href="https://uni.calmcampus.app/demo/">browser demo</a>, which may differ from the app.',
+    foot: "The app is for iPhone, in English, French and Dutch. It is not on the App Store yet. The browser demo of the student check-in may differ from the app.",
+    demo: "Try the student check-in in your browser",
   },
   privacy: {
     label: "Privacy",
@@ -111,6 +112,10 @@ export default {
         text: "One button removes every answer and setting from the phone, at any time.",
       },
     ],
+    backup: {
+      text: "One honest caveat: if someone backs up their iPhone, Apple includes app data in that backup. CalmCampus never receives a copy.",
+      cite: { id: 37, label: "Apple Support" },
+    },
     foot: "The trade-off is real: you could not measure use or results from the app itself. A pilot would learn in other ways, described below.",
   },
   research: {
@@ -119,13 +124,13 @@ export default {
     lead: "Digital wellbeing programmes can help people at work a little. Most apps lose their users quickly, and many share data they should not. CalmCampus is designed around those findings, but it has not been tested itself.",
     dossier: "Read the evidence dossier (PDF)",
     dossierMeta:
-      'The dossier covers our 35 student and app sources. The workplace sources on this page are in our <a href="https://github.com/CalmCampus-FV/CalmWeb/blob/main/research/index.csv" target="_blank" rel="noopener">source index</a> and will be added to its next version.',
+      "The dossier covers our 35 student and app sources. The workplace sources on this page are linked from each card below and will be added to its next version.",
     work: {
       title: "What digital support at work can do",
       evidence: [
         {
           stat: "g = 0.37",
-          text: "Across 21 trials, online psychological programmes delivered at work improved wellbeing (g = 0.37) and work effectiveness (g = 0.25). These were full programmes, often with guidance. CalmCampus is far lighter, so these results do not carry over to it.",
+          text: "Across 21 trials, online psychological programmes delivered at work improved wellbeing (g = 0.37) and work effectiveness (g = 0.25). These were full psychological programmes. CalmCampus is far lighter, so these results do not carry over to it.",
           cite: { id: 38, label: "Carolan et al., <em>J. Medical Internet Research</em>, 2017" },
         },
         {
@@ -145,11 +150,11 @@ export default {
         },
         {
           stat: "3.3%",
-          text: "of mental health app users were still active after 30 days in real-world data. That is why the check-in is weekly and takes less than a minute, and why keeping people engaged is the first thing we would want to measure.",
+          text: "Across 93 mental health apps, a median of 3.3% of users were still active after 30 days. That is why the check-in is weekly and takes less than a minute, and why keeping people engaged is the first thing we would want to measure.",
           cite: { id: 31, label: "Baumel et al., <em>J. Medical Internet Research</em>, 2019" },
         },
         {
-          stat: "Working conditions first",
+          stat: "Working conditions",
           text: "WHO recommends that employers act on working conditions directly, through organisational changes and training for managers and workers. An app does not replace any of that.",
           cite: who,
         },
@@ -196,7 +201,7 @@ export default {
       },
       {
         title: "Voluntary use",
-        text: "Staff who want to try it install it. Nobody is asked whether they did, or how it went.",
+        text: "Staff who want to try it install it on their own phone. Nobody is asked whether they did, or how it went.",
       },
       {
         title: "Learn without seeing answers",
@@ -206,7 +211,7 @@ export default {
     get: {
       title: "What you would get",
       items: [
-        "A check-in that points staff to the support you already pay for.",
+        "A check-in that points staff to the support you already offer.",
         "Honest feedback from the staff who chose to answer the questionnaire.",
         "A say in whether a staff version gets built, and how.",
       ],
@@ -235,7 +240,8 @@ export default {
       },
       {
         title: "Privacy and employee representatives",
-        text: 'Want to look at the privacy design before anything else? Ask us anything. The <a href="https://github.com/CalmCampus-FV/CalmApp" target="_blank" rel="noopener">app\'s code is public</a>.',
+        text: "Want to look at the privacy design before anything else? Ask us anything. The app's code is public.",
+        link: { href: "https://github.com/CalmCampus-FV/CalmApp", label: "Read the app's code on GitHub" },
       },
     ],
   },
