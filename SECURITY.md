@@ -10,7 +10,7 @@ Include what you found, how to reproduce it, and the impact. You can expect an i
 
 ## Scope
 
-In scope: the site (`src/`, `public/`, `vercel.json`) (for example injected scripts, trackers, unsafe links, or anything that could collect visitor data) and the deployment setup. For the app, see the [CalmApp](https://github.com/CalmCampus-FV/CalmApp) repo; for the university demos served under `/quivr/`, `/demo/`, `/epfl/` and `/unil/`, the [CalmUni](https://github.com/CalmCampus-FV/CalmUni) repo.
+In scope: the site (`src/`, `public/`, `vercel.json`) (for example injected scripts, trackers, unsafe links, or anything that could collect visitor data) and the deployment setup. For the app, see the [CalmApp](https://github.com/CalmCampus-FV/CalmApp) repo. The old `/quivr/`, `/demo/`, `/epfl/` and `/unil/` addresses only redirect to uni.calmcampus.app, which the [CalmUni](https://github.com/CalmCampus-FV/CalmUni) repo serves; `/f/` and `/forms/` redirect to form.calmcampus.app ([CalmForms](https://github.com/CalmCampus-FV/CalmForms)).
 
 Only the version on `main` (what is live at calmcampus.app) is supported.
 
