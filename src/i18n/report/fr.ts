@@ -9,7 +9,7 @@ const fr: typeof en = {
   ogDescription:
     "Les principes sur lesquels repose CalmCampus, et ce que nous aimerions évaluer. Il n’y a pas encore de résultats.",
   hero: {
-    tags: ["Rapport d’impact", "Mis à jour en novembre 2026"],
+    tags: ["Rapport d’impact", "Mis à jour en décembre 2026"],
     title: "Nos engagements pour le bien-être.",
     lead: "La technologie doit être au service de la personne qui l’utilise, et non l’exploiter. Voici les principes sur lesquels repose CalmCampus, les données qu’utilise la première version et ce que nous aimerions évaluer. Il n’y a pas encore de résultats.",
   },
@@ -74,7 +74,7 @@ const fr: typeof en = {
     rows: [
       {
         signal: "Réponses aux bilans",
-        why: "Vos oui ou non aux questions de la semaine",
+        why: "Pour afficher votre résultat de la semaine et vos semaines passées",
         where: "Enregistrées sur votre téléphone",
         status: "Sur votre téléphone",
         ok: true,

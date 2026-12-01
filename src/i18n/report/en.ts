@@ -7,7 +7,7 @@ export default {
   ogTitle: "CalmCampus impact report",
   ogDescription: "The principles CalmCampus is built on, and what we would like to test. There are no results yet.",
   hero: {
-    tags: ["Impact report", "Updated November 2026"],
+    tags: ["Impact report", "Updated December 2026"],
     title: "Our commitments to wellbeing.",
     lead: "Technology should work for the person using it, not extract from them. These are the principles CalmCampus is built on, what data the first version uses, and what we would like to test. There are no results yet.",
   },
@@ -69,7 +69,7 @@ export default {
     rows: [
       {
         signal: "Check-in answers",
-        why: "Your yes or no answers to the weekly questions",
+        why: "To show your result for the week and your past weeks",
         where: "Saved on your phone",
         status: "On your phone",
         ok: true,
