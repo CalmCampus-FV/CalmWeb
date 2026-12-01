@@ -1,0 +1,244 @@
+// The companies page (calmcampus.app/fr/companies/), titled "CalmTeams by CalmCampus", in French.
+// Same shape as en.ts. Citation labels stay as in English (they are bibliographic).
+import type en from "./en";
+
+const osha = { id: 39, label: "EU-OSHA, OSH Pulse (Flash Eurobarometer), 2022" };
+const who = { id: 40, label: "World Health Organization, <em>Guidelines on mental health at work</em>, 2022" };
+
+const fr: typeof en = {
+  title: "CalmTeams by CalmCampus",
+  description:
+    "Pour les responsables RH, du personnel et du bien-être : un bilan hebdomadaire privé dont les réponses restent sur le téléphone de l’employé, sans que l’employeur ne voie rien. La recherche, la protection de la vie privée et ce à quoi pourrait ressembler un premier projet pilote. Il n’existe pas encore de version pour le monde du travail.",
+  ogDescription:
+    "Un bilan hebdomadaire privé pour le personnel, dont l’employeur ne voit rien. La recherche, la protection de la vie privée et ce à quoi pourrait ressembler un premier projet pilote. Il n’existe pas encore de version pour le monde du travail.",
+  hero: {
+    tags: ["CalmTeams by CalmCampus", "Premiers échanges, pas encore de version pour le travail"],
+    title: "Un court bilan hebdomadaire pourrait-il aider votre personnel ?",
+    lead: "CalmCampus est un bilan de bien-être hebdomadaire qui prend moins d’une minute, et chaque réponse reste sur le téléphone. Nous l’avons conçu pour les étudiants. Avec des responsables RH, du personnel et du bien-être, nous aimerions savoir si une version pour le personnel vaut la peine d’être développée.",
+    ctaCall: "Réserver un appel de 20 minutes",
+    ctaPilot: "À quoi pourrait ressembler un pilote",
+    note: "Pas de tableau de bord pour l’employeur. Vous ne verriez les réponses de personne, pas même des moyennes.",
+    phone: {
+      label:
+        "Un écran de bilan de l’app étudiante CalmCampus qui demande : Cette semaine, avez-vous moins bien dormi que d’habitude ? Avec les options Oui, Non et Passer cette question",
+      step: "Question 1 sur 4",
+      question: "Cette semaine, avez-vous moins bien dormi que d’habitude ?",
+      yes: "Oui",
+      no: "Non",
+      skip: "Passer cette question",
+    },
+    caption: "Une question de l’app étudiante, telle qu’elle existe aujourd’hui.",
+  },
+  why: {
+    label: "Le problème",
+    title: "La pression au travail est fréquente, et difficile à aborder.",
+    lead: "Beaucoup d’employeurs proposent déjà du soutien : médecine du travail, programme d’aide aux employés, un responsable de confiance. Ce qui manque, c’est souvent l’étape d’avant. Les membres du personnel ne savent pas si ce qu’ils ressentent mérite d’être évoqué, et beaucoup craignent ce que cela pourrait leur coûter.",
+    evidence: [
+      {
+        stat: "27 %",
+        text: "des travailleurs de l’UE ont connu au cours des 12 derniers mois du stress, de la dépression ou de l’anxiété causés ou aggravés par leur travail (Belgique 30 %, Pays-Bas 28 %). 27 250 travailleurs ont été interrogés en 2022.",
+        cite: osha,
+      },
+      {
+        stat: "46 %",
+        text: "des travailleurs de l’UE interrogés dans la même enquête se disaient exposés à une forte pression temporelle ou à une surcharge de travail, le facteur de risque le plus courant dans tous les pays.",
+        cite: osha,
+      },
+      {
+        stat: "1 sur 2",
+        text: "Un travailleur de l’UE sur deux estimait que révéler un problème de santé mentale nuirait à sa carrière (50 %). Près de six sur dix (58 %) se sentiraient pourtant à l’aise d’en parler à leur responsable. Les deux sont vrais, et les deux comptent.",
+        cite: osha,
+      },
+      {
+        stat: "15 %",
+        text: "des adultes en âge de travailler vivent avec un trouble mental à un moment donné. La dépression et l’anxiété coûtent à l’économie mondiale environ 1 000 milliards de dollars US par an, surtout en perte de productivité.",
+        cite: who,
+      },
+    ],
+    foot: "Ces chiffres décrivent le besoin. Ils ne disent rien sur la question de savoir si CalmCampus pourrait y répondre, ce que personne ne sait encore.",
+  },
+  how: {
+    label: "Comment ça marche",
+    title: "Quatre questions, une fois par semaine.",
+    lead: "Voici ce que fait l’app étudiante aujourd’hui. Une version pour le personnel fonctionnerait de la même manière, avec des questions écrites pour le travail.",
+    steps: [
+      {
+        title: "Un bilan court",
+        text: "Quatre questions par oui ou par non sur la semaine écoulée, par exemple sur le sommeil, l’énergie et les contacts avec les autres. Cela prend moins d’une minute, et chaque question peut être passée.",
+      },
+      {
+        title: "Une piste pour la suite",
+        text: "L’app montre ce à quoi la personne a répondu oui et lui indique où trouver du soutien, si elle le souhaite. Ce n’est ni un score ni un diagnostic.",
+      },
+      {
+        title: "Ses semaines, sur son téléphone",
+        text: "Les semaines passées restent sur le téléphone, pour que la personne puisse les revoir. Elle peut tout supprimer à tout moment. Un rappel hebdomadaire est facultatif et désactivé par défaut.",
+      },
+    ],
+    panel: {
+      title: "Ce qu’une version pour le personnel changerait",
+      items: [
+        "<strong>Des questions pour le travail.</strong> Les questions actuelles parlent d’études et de cours. Pour le personnel, elles devraient être réécrites et testées avec des membres du personnel.",
+        "<strong>Votre soutien, pas le nôtre.</strong> L’app étudiante oriente vers les services de soutien de l’université. Une version pour le personnel orienterait vers ce que vous proposez déjà, comme la médecine du travail ou un programme d’aide aux employés.",
+        "<strong>La même vie privée.</strong> La protection de la vie privée décrite plus bas ne changerait pas pour un employeur.",
+      ],
+    },
+    foot: 'L’app est disponible pour iPhone, en anglais, en français et en néerlandais. Elle n’est pas encore sur l’App Store. Vous pouvez essayer le bilan étudiant dans une <a href="https://uni.calmcampus.app/demo/">démo dans le navigateur</a>, qui peut différer de l’app.',
+  },
+  privacy: {
+    label: "Vie privée",
+    title: "Vous ne verriez les réponses de personne.",
+    lead: "Il ne s’agit pas d’une promesse de confidentialité ajoutée à une plateforme de données. L’app n’a nulle part où envoyer les réponses. C’est tout l’intérêt : un bilan n’aide que si l’on y répond honnêtement, et l’on répond honnêtement quand personne ne regarde.",
+    items: [
+      {
+        icon: "phone",
+        title: "Uniquement sur le téléphone",
+        text: "Les réponses sont enregistrées sur le téléphone de la personne. L’app n’effectue aucune connexion réseau, et aucun serveur ne conserve de réponses.",
+      },
+      {
+        icon: "eye-off",
+        title: "Pas de tableau de bord pour l’employeur",
+        text: "Pas de résultats individuels, pas de moyennes d’équipe, pas de rapports d’utilisation. Rien de ce qui concerne qui que ce soit ne parvient à l’employeur, ni à nous.",
+      },
+      {
+        icon: "lock",
+        title: "Pas de compte, pas d’outil d’analyse",
+        text: "Pas de nom, d’e-mail professionnel ni d’identifiant. Pas de traceurs, pas de régies publicitaires.",
+      },
+      {
+        icon: "trash",
+        title: "Supprimé quand on le décide",
+        text: "Un seul bouton efface toutes les réponses et tous les réglages du téléphone, à tout moment.",
+      },
+    ],
+    foot: "Le compromis est réel : vous ne pourriez mesurer ni l’utilisation ni les résultats à partir de l’app elle-même. Un pilote apprendrait par d’autres moyens, décrits plus bas.",
+  },
+  research: {
+    label: "Recherche",
+    title: "Fondé sur la recherche. Honnête sur ses limites.",
+    lead: "Les programmes numériques de bien-être peuvent aider un peu les personnes au travail. La plupart des apps perdent vite leurs utilisateurs, et beaucoup partagent des données qu’elles ne devraient pas. CalmCampus est conçu en tenant compte de ces constats, mais il n’a pas encore été évalué lui-même.",
+    dossier: "Lire le dossier scientifique (PDF, en anglais)",
+    dossierMeta:
+      'Le dossier couvre nos 35 sources sur les étudiants et les apps. Les sources sur le monde du travail citées sur cette page figurent dans notre <a href="https://github.com/CalmCampus-FV/CalmWeb/blob/main/research/index.csv" target="_blank" rel="noopener">index des sources</a> (en anglais) et seront ajoutées à sa prochaine version.',
+    work: {
+      title: "Ce que le soutien numérique au travail peut apporter",
+      evidence: [
+        {
+          stat: "g = 0,37",
+          text: "Sur 21 essais, des programmes psychologiques en ligne proposés sur le lieu de travail ont amélioré le bien-être (g = 0,37) et l’efficacité au travail (g = 0,25). Il s’agissait de programmes complets, souvent accompagnés. CalmCampus est beaucoup plus léger, ces résultats ne s’appliquent donc pas à lui.",
+          cite: { id: 38, label: "Carolan et al., <em>J. Medical Internet Research</em>, 2017" },
+        },
+        {
+          stat: "Effets modestes",
+          text: "Sur 176 essais, les apps de santé mentale avaient des effets modestes sur la dépression (g = 0,28) et l’anxiété (g = 0,26). Nous y voyons une raison de promettre peu et de mesurer avec soin.",
+          cite: { id: 22, label: "Linardon et al., <em>World Psychiatry</em>, 2024" },
+        },
+      ],
+    },
+    design: {
+      title: "Pourquoi la conception est minimale et privée",
+      evidence: [
+        {
+          stat: "33 sur 36",
+          text: "des apps les mieux classées contre la dépression et pour l’arrêt du tabac envoyaient des données à des tiers, souvent sans le dire. Une app qui n’a nulle part où envoyer de données évite ce risque.",
+          cite: { id: 27, label: "Huckvale et al., <em>JAMA Network Open</em>, 2019" },
+        },
+        {
+          stat: "3,3 %",
+          text: "des utilisateurs d’apps de santé mentale étaient encore actifs après 30 jours, d’après des données en conditions réelles. C’est pourquoi le bilan est hebdomadaire et prend moins d’une minute, et pourquoi l’engagement est la première chose que nous voudrions mesurer.",
+          cite: { id: 31, label: "Baumel et al., <em>J. Medical Internet Research</em>, 2019" },
+        },
+        {
+          stat: "D’abord les conditions de travail",
+          text: "L’OMS recommande aux employeurs d’agir directement sur les conditions de travail, par des changements dans l’organisation et des formations pour les managers et les travailleurs. Une app ne remplace rien de tout cela.",
+          cite: who,
+        },
+      ],
+    },
+    claims: {
+      title: "Ce que nous ne prétendons pas",
+      items: [
+        "CalmCampus est un outil de bien-être, pas un dispositif médical. Il ne diagnostique ni ne traite quoi que ce soit.",
+        "Il n’existe pas de version pour le monde du travail, et aucune entreprise n’utilise CalmCampus. Aucune étude n’a encore évalué l’app étudiante non plus.",
+        "Nous ne prétendons pas qu’elle réduit l’absentéisme, le stress ou le burn-out, ni qu’elle peut les repérer. Elle pose quelques questions, rien de plus.",
+        "Elle ne remplace ni la médecine du travail, ni un programme d’aide aux employés, ni un médecin, ni de meilleures conditions de travail.",
+      ],
+    },
+    plan: {
+      title: "Ce qu’un pilote devrait permettre de savoir",
+      note: "Des questions seulement. Il n’y a pas encore de résultats et rien n’est planifié.",
+      items: [
+        "<strong>Pertinence.</strong> Le personnel veut-il vraiment un bilan hebdomadaire, et proposé par son employeur ?",
+        "<strong>Confiance.</strong> Le personnel croit-il que l’employeur ne peut pas voir ses réponses, et cela change-t-il sa façon de répondre ?",
+        "<strong>Engagement.</strong> Les gens continuent-ils au-delà de quelques semaines ?",
+        "<strong>Accès au soutien.</strong> Rend-il votre soutien existant plus facile ou plus difficile à atteindre ? Nous ne le savons pas encore.",
+        "<strong>Sécurité.</strong> À quelle fréquence un bilan fait-il qu’une personne se sent plus mal, et comment faudrait-il y réagir ?",
+      ],
+      foot: "Nous comptons partager ouvertement ce que nous trouverons, y compris les résultats qui ne nous sont pas favorables.",
+    },
+  },
+  pilot: {
+    label: "Un premier pilote",
+    title: "À quoi pourrait ressembler un premier projet pilote.",
+    lead: "C’est une proposition à construire ensemble, pas une offre toute faite. Rien n’est planifié et aucune entreprise n’a donné son accord à quoi que ce soit.",
+    steps: [
+      {
+        title: "Un appel de 20 minutes",
+        text: "Vous nous dites ce que vous proposez déjà au personnel et où sont les manques. Nous vous disons honnêtement ce qui existe et ce qui n’existe pas. Chacun peut en rester là.",
+      },
+      {
+        title: "Le construire ensemble",
+        text: "Se mettre d’accord sur une équipe ou un site, une durée, et les services de soutien vers lesquels l’app doit orienter. Impliquer tôt votre délégué à la protection des données et les représentants du personnel.",
+      },
+      {
+        title: "Adapter et tester les formulations",
+        text: "Nous réécrivons les questions pour le travail et les testons avec quelques membres du personnel avant que quiconque d’autre ne les voie.",
+      },
+      {
+        title: "Une utilisation volontaire",
+        text: "Les membres du personnel qui veulent l’essayer l’installent. Personne ne leur demande s’ils l’ont fait, ni comment cela s’est passé.",
+      },
+      {
+        title: "Apprendre sans voir les réponses",
+        text: "À la fin, un questionnaire facultatif, distinct de l’app, demande au personnel ce qu’il en a pensé. Nous partageons avec vous ce que nous apprenons, y compris ce qui n’a pas fonctionné.",
+      },
+    ],
+    get: {
+      title: "Ce que vous obtiendriez",
+      items: [
+        "Un bilan qui oriente le personnel vers le soutien que vous financez déjà.",
+        "Un retour honnête des membres du personnel qui ont choisi de répondre au questionnaire.",
+        "Votre mot à dire sur l’opportunité de développer une version pour le personnel, et sur la manière de le faire.",
+      ],
+    },
+    notGet: {
+      title: "Ce que vous n’obtiendriez pas",
+      items: [
+        "Aucune réponse, aucun score ni aucune donnée d’utilisation sur des personnes ou des équipes.",
+        "Une promesse de baisse de l’absentéisme ou de meilleurs résultats. Nous ne pourrions pas l’étayer.",
+      ],
+    },
+    foot: "Limites pratiques à ce jour : l’app ne fonctionne que sur iPhone et n’est pas encore sur l’App Store. Nous sommes des étudiants, donc un pilote serait de petite taille et avancerait à un rythme que nous pouvons tenir.",
+  },
+  contact: {
+    label: "Nous contacter",
+    title: "Un appel de 20 minutes suffit pour commencer.",
+    lead: "Si vous veillez au bien-être du personnel, écrivez-nous. Nous répondons à chaque message.",
+    cards: [
+      {
+        title: "Responsables RH et du personnel",
+        text: "Vous vous demandez si un bilan privé aurait sa place à côté de ce que vous proposez déjà ? Un court appel est un bon premier pas.",
+      },
+      {
+        title: "Bien-être et médecine du travail",
+        text: "Dites-nous ce que le personnel vous demande et où il se retrouve bloqué. Cela nous aiderait à formuler les questions et à choisir vers quoi l’app oriente.",
+      },
+      {
+        title: "Vie privée et représentants du personnel",
+        text: 'Vous voulez examiner la protection de la vie privée avant toute chose ? Posez-nous toutes vos questions. Le <a href="https://github.com/CalmCampus-FV/CalmApp" target="_blank" rel="noopener">code de l’app est public</a>.',
+      },
+    ],
+  },
+};
+
+export default fr;

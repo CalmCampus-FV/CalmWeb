@@ -1,0 +1,55 @@
+// The hub (calmcampus.app/). Strings may hold inline HTML (<em>, <strong>, <a>).
+// Links to site pages are written in English ("/report/") and get the language prefix automatically.
+export default {
+  title: "CalmCampus: a calm weekly check-in, private by design",
+  description:
+    "CalmCampus is a short weekly wellbeing check-in for students, built so answers stay on the phone. For universities, for companies, and the app.",
+  ogDescription:
+    "A short weekly check-in where answers stay on your phone. For universities, for companies, and the app.",
+  orgDescription: "A weekly wellbeing check-in for students, with answers kept on the phone. Not a medical service.",
+  hero: {
+    tags: ["Wellbeing, on-device", "Started at the KU Leuven KICK Challenge 2026"],
+    title: "A calm weekly check-in. Your answers stay on your phone.",
+    lead: "CalmCampus is a short check-in for students, built around privacy. We are a small student team, and we are early. Choose where you would like to start.",
+  },
+  /** Heading of the three cards, read by screen readers only. */
+  startHeading: "Where would you like to start?",
+  cards: {
+    universities: {
+      title: "For universities",
+      text: "For student services and researchers. What we are building, the research behind it, and how we would like to work with you.",
+      cta: "For universities",
+    },
+    companies: {
+      title: "For companies",
+      text: "For employers who care about staff wellbeing. We would like to talk about whether a workplace version could help.",
+      cta: "For companies",
+    },
+    app: {
+      title: "The app",
+      text: "A weekly check-in for iPhone. Coming soon, and not available yet.",
+      cta: "Get the app",
+    },
+  },
+  privacy: {
+    label: "Privacy",
+    title: "Answers stay on the phone.",
+    lead: "No accounts and no analytics. Nothing about an individual reaches a university or an employer.",
+    items: [
+      { icon: "phone", title: "On-device only", text: "Check-in answers are stored on the phone." },
+      { icon: "lock", title: "No analytics", text: "No trackers and no ad networks." },
+      { icon: "check", title: "Wellbeing, not diagnosis", text: "CalmCampus does not diagnose or treat anything." },
+    ],
+  },
+  report: {
+    label: "Impact report",
+    title: "Our commitments to wellbeing.",
+    lead: "The principles CalmCampus is built on, what data the first version uses, and what we would like to test. There are no results yet.",
+    cta: "Read the impact report",
+  },
+  contact: {
+    label: "Get in touch",
+    title: "Let us talk.",
+    lead: "Whether you work at a university or a company, or just have a question, write to us. We reply to every message.",
+  },
+};

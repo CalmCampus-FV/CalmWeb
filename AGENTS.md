@@ -4,32 +4,42 @@ CalmWeb is the website of CalmCampus and nothing else: the marketing site (hub, 
 
 ## Layout
 
-- `site/`: the website, served as is by Vercel (no build step). Pages: `index.html` (hub), `report.html` (impact report), `universities/`, `companies/`, `app/` (one `index.html` each, plus `page.css` when the page has its own rules). Shared: `tokens.css` (design tokens, self-hosted fonts), `site.css`, `site.js` (mobile menu), `assets/icons.svg` (Lucide icons, `<use href="/assets/icons.svg#i-name">`), `assets/` (brand, fonts, og image), `evidence-dossier.pdf`, `sitemap.xml`, `robots.txt`.
-- `research/`: `index.csv` (one row per cited source), `NOTES.md`, `research_log.md`, `download_papers.sh` (`papers/` is gitignored). The dossier PDF itself is `site/evidence-dossier.pdf`.
-- `scripts/check-site.py`: the check CI runs. `vercel.json`: output folder, redirects, headers (CSP).
+Astro, static output (`dist/`), built by Vercel. No client-side framework.
+
+- `src/pages/[...lang]/`: one template per page (`index.astro` hub, `universities`, `companies`, `app`, `report`). Each is built in English at `/` and in every other language that has a strings file, at `/fr/` and `/nl/`.
+- `src/i18n/<page>/{en,fr,nl}.ts`: all visible text of a page (`common/` is the header and footer). `en.ts` is the source; the other files must have exactly the same shape (`astro check` enforces it). `src/i18n/index.ts`: languages and helpers (`href`, `localize`, `langPaths`).
+- `src/layouts/Base.astro` (head, header, footer), `src/components/` (`Header`, `Footer`, `Icon`, `Cite`), `src/lib/sources.ts` (reads `research/index.csv`).
+- `src/styles/`: `tokens.css`, `site.css` (shared), `pages/<page>.css`. `public/`: served as is (`assets/` with brand, fonts, `icons.svg`; `evidence-dossier.pdf`; `robots.txt`). The sitemap is generated.
+- `research/`: `index.csv` (one row per cited source), `NOTES.md`, `research_log.md`, `download_papers.sh` (`papers/` is gitignored). The dossier PDF itself is `public/evidence-dossier.pdf`.
+- `scripts/check-site.py`: checks the built site. `tests/site.spec.ts`: Playwright browser tests (every page and language, 3 widths, CSP, axe accessibility, menu, language switcher). `lighthouserc.json`: Lighthouse thresholds. `.github/dependabot.yml`: weekly update PRs into `dev`. `scripts/check-sources.py`: checks that every source in `research/index.csv` still resolves (weekly workflow `Sources` opens an issue when one breaks). `vercel.json`: build, redirects, headers (CSP).
 
 ## Commands
 
 ```bash
-python3 -m http.server 3400 --directory site   # http://localhost:3400
-python3 scripts/check-site.py                  # run before pushing; CI runs it too
+npm install
+npm run dev      # http://localhost:3400
+npm run verify   # prettier, astro check, build, scripts/check-site.py, Playwright tests; run before pushing
+npm run format   # Prettier
+npm run lighthouse  # Lighthouse on dist/ (CI also runs it)
 ```
 
 ## Branches
 
-Work on a branch off `dev` and open the PR against `dev` (preview deploys at calmweb-git-dev-braunf250.vercel.app). `main` is production (calmcampus.app) and only receives PRs from `dev`. Don't add Co-Authored-By lines to commits.
+Work on a branch off `dev` and open the PR against `dev` (both `dev` and `main` only accept pull requests with a passing `site` CI check) (preview deploys at calmweb-git-dev-braunf250.vercel.app). `main` is production (calmcampus.app) and only receives PRs from `dev`. Don't add Co-Authored-By lines to commits.
 
 ## How to change the site
 
-- Page-specific CSS goes in that page's `page.css`, every rule scoped to `body.page-<name>`. Only change `site.css` for things shared by several pages.
-- The header and footer are repeated in every page. Change them on all pages together; the check fails if their links differ.
-- No inline code: no `<script>` blocks (JSON-LD excepted), `<style>` blocks, `style=""` or `on*=""` attributes. The CSP (`vercel.json`) blocks them in production.
-- Old addresses that were sent out must keep working: `/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/` redirect to uni.calmcampus.app, `/f/` and `/forms/` to form.calmcampus.app, `/report` to `/report.html`. Don't remove those redirects, and don't create pages at those paths.
+- Text changes go in `src/i18n/<page>/en.ts` and the same keys in `fr.ts` and `nl.ts`, in the same change. Never put visible text directly in a template. Strings may hold inline HTML; write site links in English (`/report/`), `localize()` adds the language prefix.
+- Translations: natural, plain French and Dutch (Belgian usage is fine) with the same meaning and the same restraint as the English, including the wellness wording rules below. The disclaimer must start with the phrase `scripts/check-site.py` expects for that language. Proper names stay as they are (CalmCampus, CalmTeams by CalmCampus, KU Leuven KICK Challenge, source labels).
+- Cite sources with `<Cite id={N} lang={lang} />` (N = row in `research/index.csv`), never a hand-written link to a paper.
+- Page-specific CSS goes in `src/styles/pages/<page>.css`, every rule scoped to `body.page-<name>`. Only change `site.css` for things shared by several pages.
+- No inline code: no `<script>` blocks other than Astro-processed ones (JSON-LD excepted), no `<style>` blocks in output, no `style=""` or `on*=""`. The CSP (`vercel.json`) blocks them in production; the site check fails on them.
+- Old addresses that were sent out must keep working: `/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/` redirect to uni.calmcampus.app, `/f/` and `/forms/` to form.calmcampus.app, `/report.html` to `/report/`. Don't remove those redirects, and don't create pages at those paths.
 
 ## Principles
 
 - Claims on the site must trace to a source in `research/index.csv`; update the index (and the dossier when it gets a new version) together with the page.
 - Wellness wording, not medical claims ("supports", not "detects burnout"). No "early signs" or "stop burnout". No fabricated numbers, testimonials, pilots, customers or partners. No em dashes.
-- Every page carries the disclaimer: we are students, not medical professionals; CalmCampus does not diagnose or treat.
+- Every page, in every language, carries the disclaimer: we are students, not medical professionals; CalmCampus does not diagnose or treat.
 - Privacy: no third-party trackers, analytics, scripts, fonts or embeds, and no Vercel Analytics or Speed Insights. The product keeps all data on-device, and the site must not contradict that.
 - Names: Florian Braùn (with the ù) and Hélène David.

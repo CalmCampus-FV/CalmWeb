@@ -1,0 +1,14 @@
+# Formatted by Prettier: src/, tests/, config files. Left as written: prose, data, generated files.
+dist/
+.astro/
+lighthouse/
+playwright-report/
+test-results/
+public/
+research/
+node_modules/
+package-lock.json
+*.md
+.claude/
+.lighthouseci/
+.github/workflows/claude*.yml
