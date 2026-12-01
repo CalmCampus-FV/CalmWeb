@@ -9,22 +9,24 @@ const LANGS = ["en", "fr", "nl"] as const;
 const PAGES = ["/", "/universities/", "/companies/", "/app/", "/report/"];
 const url = (lang: string, path: string) => (lang === "en" ? path : `/${lang}${path}`);
 
-// The Content-Security-Policy from vercel.json, so the tests see what production serves.
+// The headers vercel.json sends with every page (CSP, Permissions-Policy, ...), so the tests see what production serves.
 const vercel = JSON.parse(fs.readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
-const CSP: string = vercel.headers
-  .flatMap((h: { headers: { key: string; value: string }[] }) => h.headers)
-  .find((h: { key: string }) => h.key === "Content-Security-Policy").value;
+const HEADERS: Record<string, string> = Object.fromEntries(
+  vercel.headers
+    .find((h: { source: string }) => h.source === "/(.*)")
+    .headers.map((h: { key: string; value: string }) => [h.key.toLowerCase(), h.value]),
+);
 
-/** Serve every HTML document with the production CSP and collect anything that goes wrong. */
+/** Serve every HTML document with the production headers and collect anything that goes wrong. */
 async function open(page: Page, path: string) {
   const problems: string[] = [];
   await page.route("**/*", async (route) => {
     if (route.request().resourceType() !== "document") return route.continue();
     const response = await route.fetch();
-    await route.fulfill({ response, headers: { ...response.headers(), "content-security-policy": CSP } });
+    await route.fulfill({ response, headers: { ...response.headers(), ...HEADERS } });
   });
   page.on("console", (m) => {
-    if (m.type() === "error") problems.push(`console: ${m.text()}`);
+    if (m.type() === "error" || m.type() === "warning") problems.push(`console: ${m.text()}`);
   });
   page.on("pageerror", (e) => problems.push(`page error: ${e.message}`));
   page.on("requestfailed", (r) => problems.push(`failed: ${r.url()}`));

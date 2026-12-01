@@ -32,7 +32,7 @@ A second pass, made after the dossier was published, using sources that do not d
 - **Checked against abstracts only (paywalled):** Clement 2015, Hertenstein 2019 (OR 2.83 and 3.23, 13 studies), Melcher & Torous 2020, Liu 2026 (79 trials, 92 app conditions, adherence 61.8%, attrition 18.6% / 28.4%). All figures match.
 - **Website:** every percentage and large number on the hub and the impact report (`src/i18n/hub/`, `src/i18n/report/`) appears in `research_log.md` or `index.csv`.
 
-One open item: the RIVM report prints the DOI `10.21945/RIVM-2025-0106`, but it does not resolve at doi.org yet (404, handle not registered). It is cited as printed. The direct report link is https://www.rivm.nl/bibliotheek/rapporten/2025-0106.pdf. Re-test later and, if it stays unregistered, swap the URL in `index.csv` and the dossier.
+One open item: the RIVM report prints the DOI `10.21945/RIVM-2025-0106`, but it does not resolve at doi.org yet (404, handle not registered). It is cited as printed. The direct report link is https://www.rivm.nl/bibliotheek/rapporten/2025-0106.pdf. Re-test later and, if it stays unregistered, swap the URL in `index.csv` and the dossier. Update (December 2026): still unregistered, so `index.csv` now links to the RIVM publication page (the site follows); the DOI stays in its column as printed. `scripts/check-sources.py` reports it each week until it resolves; the dossier still needs the same swap in its next version.
 
 ## Unverified (left out of the dossier)
 

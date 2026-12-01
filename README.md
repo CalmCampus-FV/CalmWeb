@@ -79,6 +79,8 @@ CI runs on every PR and on pushes to `dev` and `main`:
 5. **Browser tests** (`tests/site.spec.ts`, Playwright in Chromium) open every page in every language at 1280, 1000 and 390 pixels wide, with the production CSP. They fail on any console error, failed request or CSP violation; on sideways scrolling; on accessibility violations (axe, WCAG 2.2 A and AA); if the header wraps; or if the menu or the language switcher stops working.
 6. **Lighthouse** scores the main pages and fails below 95 for performance or below 100 for accessibility, best practices or SEO.
 
+Every Monday, `scripts/check-sources.py` (workflow `Sources`) checks that every source in `research/index.csv` still resolves: DOIs against the DOI registry, other links directly. When one is broken it opens or updates an issue. Run it by hand with `python3 scripts/check-sources.py`.
+
 The Playwright and Lighthouse reports are attached to each CI run. Dependabot opens a weekly PR into `dev` for package and GitHub Actions updates.
 
 ## Principles
