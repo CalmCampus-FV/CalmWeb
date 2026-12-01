@@ -12,3 +12,4 @@ dist/
 lighthouse/
 playwright-report/
 test-results/
+.lighthouseci/
