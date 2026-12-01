@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
+import "../../styles/pages/report.css";
 import strings from "../../i18n/report";
 import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
 
@@ -82,18 +83,21 @@ const cols = t.data.columns;
       </div>
       <div class="table-wrap">
         <table class="data-table">
+          <caption class="sr">{t.data.title}</caption>
           <thead>
             <tr>
-              <th>{cols.signal}</th>
-              <th>{cols.why}</th>
-              <th>{cols.where}</th>
-              <th>{cols.status}</th>
+              <th scope="col">{cols.signal}</th>
+              <th scope="col">{cols.why}</th>
+              <th scope="col">{cols.where}</th>
+              <th scope="col">{cols.status}</th>
             </tr>
           </thead>
           <tbody>
             {t.data.rows.map((row) => (
               <tr>
-                <td data-label={cols.signal}>{row.signal}</td>
+                <th scope="row" data-label={cols.signal}>
+                  {row.signal}
+                </th>
                 <td data-label={cols.why}>{row.why}</td>
                 <td data-label={cols.where}>{row.where}</td>
                 <td data-label={cols.status}>
