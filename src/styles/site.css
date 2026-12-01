@@ -273,6 +273,7 @@ p { text-wrap: pretty; }
   .data-table tr:first-child { border-top: 0; }
   .data-table td { border: 0; padding: 3px 0; }
   .data-table td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--sage-700); }
+  :lang(fr) .data-table td::before { content: attr(data-label) "\00a0: "; }
   .data-table td:first-child::before, .data-table td:last-child::before { content: ""; }
 }
 
