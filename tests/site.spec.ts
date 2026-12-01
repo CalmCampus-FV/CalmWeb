@@ -69,6 +69,18 @@ for (const lang of LANGS) {
         expect(summary).toEqual([]);
       });
 
+      test("the skip link is the first stop and jumps past the header", async ({ page }) => {
+        await open(page, target);
+        await page.keyboard.press("Tab");
+        const skip = page.locator(".skip-link");
+        await expect(skip).toBeFocused();
+        await expect(skip).toBeInViewport();
+        await page.keyboard.press("Enter");
+        await page.keyboard.press("Tab");
+        const insideMain = await page.evaluate(() => !!document.activeElement?.closest("main"));
+        expect(insideMain, "after the skip link, focus moves into <main>").toBe(true);
+      });
+
       test("header, menu and language switcher work", async ({ page }) => {
         await open(page, target);
         const toggle = page.locator(".nav-toggle");

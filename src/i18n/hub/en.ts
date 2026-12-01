@@ -28,7 +28,7 @@ export default {
     app: {
       title: "The app",
       text: "A weekly check-in for iPhone. Coming soon, and not available yet.",
-      cta: "Get the app",
+      cta: "About the app",
     },
   },
   privacy: {

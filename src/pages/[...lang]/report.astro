@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
+import "../../styles/pages/report.css";
 import strings from "../../i18n/report";
 import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
 
@@ -81,22 +82,38 @@ const cols = t.data.columns;
         <p class="lead">{t.data.lead}</p>
       </div>
       <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>{cols.signal}</th>
-              <th>{cols.why}</th>
-              <th>{cols.where}</th>
-              <th>{cols.status}</th>
+        {/* Explicit roles: on phones the cells are display: block, which makes Safari drop the table semantics. */}
+        <table class="data-table" role="table">
+          <caption class="sr">{t.data.title}</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">
+                {cols.signal}
+              </th>
+              <th scope="col" role="columnheader">
+                {cols.why}
+              </th>
+              <th scope="col" role="columnheader">
+                {cols.where}
+              </th>
+              <th scope="col" role="columnheader">
+                {cols.status}
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {t.data.rows.map((row) => (
-              <tr>
-                <td data-label={cols.signal}>{row.signal}</td>
-                <td data-label={cols.why}>{row.why}</td>
-                <td data-label={cols.where}>{row.where}</td>
-                <td data-label={cols.status}>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-label={cols.signal}>
+                  {row.signal}
+                </th>
+                <td role="cell" data-label={cols.why}>
+                  {row.why}
+                </td>
+                <td role="cell" data-label={cols.where}>
+                  {row.where}
+                </td>
+                <td role="cell" data-label={cols.status}>
                   <span class:list={["status", row.ok ? "ok" : "no"]}>{row.status}</span>
                 </td>
               </tr>
