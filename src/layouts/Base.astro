@@ -6,6 +6,7 @@ import "../styles/tokens.css";
 import "../styles/site.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import common from "../i18n/common";
 import { href, OG_LOCALE, DEFAULT_LOCALE, type Locale } from "../i18n";
 
 interface Props {
@@ -56,8 +57,11 @@ const url = site + href(lang, path);
     <link rel="preload" href="/assets/fonts/caprasimo-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body class={page ? `page-${page}` : undefined}>
+    <a class="skip-link" href="#main">
+      {common[lang]!.skipToContent}
+    </a>
     <Header lang={lang} path={path} languages={languages} />
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer lang={lang} work={workDisclaimer} />

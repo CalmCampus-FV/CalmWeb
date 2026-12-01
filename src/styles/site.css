@@ -35,9 +35,14 @@ a:hover {
   color: var(--terracotta-800);
 }
 :focus-visible {
-  outline: 2px solid var(--terracotta);
+  outline: 2px solid var(--terracotta-700);
   outline-offset: 3px;
   border-radius: 8px;
+}
+/* On dark and terracotta sections the focus ring is cream (at least 3:1 everywhere, WCAG 1.4.11). */
+.section-dark :focus-visible,
+.contact :focus-visible {
+  outline-color: var(--cream);
 }
 ::selection {
   background: color-mix(in srgb, var(--terracotta) 30%, transparent);
@@ -193,6 +198,39 @@ p {
 .nav-links a:hover {
   color: var(--terracotta-700);
 }
+/* Touch screens wide enough for the full header (tablets in landscape): taller tap areas, same layout. */
+@media (pointer: coarse) and (min-width: 1081px) {
+  .nav-links > li > a {
+    display: inline-block;
+    padding: 12px 0;
+  }
+}
+/* Skip link: the first stop for keyboard users, hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+}
+main:focus {
+  outline: none;
+}
+/* The page you are on is marked in the nav. */
+.nav-links a[aria-current="page"] {
+  color: var(--terracotta-700);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
 /* Language switcher: the last item of the nav, "EN FR NL"; the current language is underlined. */
 .nav-lang {
   display: flex;
@@ -291,6 +329,11 @@ p {
   height: 560px;
   right: -260px;
   bottom: -300px;
+}
+/* Hero text always sits above the decorative circles. */
+.hero > .wrap {
+  position: relative;
+  z-index: 1;
 }
 
 /* ── Phone mock (real check-in wording) ───────────────────────────────────── */
@@ -419,6 +462,10 @@ p {
 }
 .section-sand .card {
   background: var(--cream);
+}
+/* A card's closing button sits at the bottom, so buttons line up across a row. */
+.card > .btn:last-child {
+  margin-top: auto;
 }
 .card p {
   font-size: 16px;
@@ -978,7 +1025,7 @@ p {
   border-radius: 28px;
   overflow: hidden;
 }
-.data-table th {
+.data-table thead th {
   text-align: left;
   font-size: 13px;
   font-weight: 700;
@@ -987,11 +1034,15 @@ p {
   color: var(--sage-700);
   padding: 18px 24px;
 }
+.data-table tbody th,
 .data-table td {
   padding: 16px 24px;
   border-top: 1px solid var(--divider);
   vertical-align: top;
+  text-align: left;
 }
+/* The first cell of a row names it: a row header (th scope="row") or, in older tables, a td. */
+.data-table tbody th,
 .data-table td:first-child {
   font-weight: 700;
 }
@@ -1015,6 +1066,7 @@ p {
   .data-table,
   .data-table tbody,
   .data-table tr,
+  .data-table tbody th,
   .data-table td {
     display: block;
   }
@@ -1028,6 +1080,7 @@ p {
   .data-table tr:first-child {
     border-top: 0;
   }
+  .data-table tbody th,
   .data-table td {
     border: 0;
     padding: 3px 0;
@@ -1148,6 +1201,11 @@ p {
     padding: 0 18px;
   }
 }
+@media (max-width: 430px) {
+  .nav-logo img {
+    height: 24px;
+  }
+}
 @media (max-width: 360px) {
   .nav .btn-sm {
     display: none;
@@ -1156,11 +1214,22 @@ p {
     margin-left: auto;
   }
 }
+/* The logo link and the menu button keep a full 44px tap area and never get squeezed. */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  flex: none;
+}
+.nav-toggle {
+  flex: none;
+}
 
 /* Comfortable touch targets */
 .footer-links a {
   display: inline-block;
   padding: 10px 0;
+  min-width: 44px;
 }
 @media (pointer: coarse) {
   .btn-sm {
@@ -1203,5 +1272,22 @@ p {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 0.25s;
+  }
+}
+
+/* Phones: the hero's top circle shrinks into the corner so it stays clear of the tags, and the ring is hidden.
+   (Last in the file so it wins over the page-specific sizes above.) */
+@media (max-width: 600px) {
+  .hero .c1,
+  .report-hero .c1 {
+    width: 200px;
+    height: 200px;
+    right: -100px;
+    top: -110px;
+  }
+  /* The large rings would cross the text on a narrow screen. */
+  .hero .c3,
+  .section-dark .circle-ring {
+    display: none;
   }
 }
