@@ -139,12 +139,8 @@
   }
 }
 
-/* Focus rings with at least 3:1 contrast: the shared terracotta ring is 2.7:1 on sand and
-   1.5:1 on the contact section. */
-.page-companies :focus-visible {
+/* The shared .contact focus ring is cream for the terracotta background; links inside the
+   cream contact cards need the dark ring instead. */
+.page-companies .contact-card :focus-visible {
   outline-color: var(--terracotta-700);
-}
-.page-companies .section-dark :focus-visible,
-.page-companies .contact > .wrap > .btn:focus-visible {
-  outline-color: var(--cream);
 }
