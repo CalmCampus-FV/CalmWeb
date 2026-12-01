@@ -1,4 +1,4 @@
-/* universities/index.html only: loaded after site.css, every rule scoped to body.page-universities. */
+/* The universities page only: loaded after site.css, every rule scoped to body.page-universities. */
 .page-universities main :focus-visible {
   outline-color: var(--terracotta-700);
 }
@@ -49,6 +49,31 @@
   display: inline-block;
   padding: 6px 0;
   align-self: flex-start;
+}
+.page-universities .preview-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+/* A long single word ("hebdomadaire") must not overflow on the narrowest phones; break it only if it cannot fit. */
+.page-universities main :is(h1, h2, h3, h4) {
+  overflow-wrap: break-word;
+}
+@media (max-width: 374px) {
+  .page-universities .hero h1 {
+    font-size: 38px;
+  }
+}
+/* Comfortable touch targets for the links in this page's content (44px). */
+@media (pointer: coarse) {
+  .page-universities main .ev-cite,
+  .page-universities .preview-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 0;
+  }
 }
 .page-universities .pilot-plan {
   align-items: start;
