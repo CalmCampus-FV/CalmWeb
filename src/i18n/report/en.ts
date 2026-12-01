@@ -42,7 +42,11 @@ export default {
         terra: true,
         title: "Wellbeing, not diagnosis",
         text: "We are students, not medical professionals. CalmCampus does not diagnose or treat anything.",
-        bullets: ["Plain, calm wording", "Not a medical device", "We strongly suggest speaking to a doctor or student support"],
+        bullets: [
+          "Plain, calm wording",
+          "Not a medical device",
+          "We strongly suggest speaking to a doctor or student support",
+        ],
       },
       {
         icon: "activity",
@@ -63,12 +67,42 @@ export default {
     lead: "Everything the first version handles is listed here, with where it lives.",
     columns: { signal: "Signal", why: "Why", where: "Where it lives", status: "Status" },
     rows: [
-      { signal: "Check-in answers", why: "Your yes or no answers to the weekly questions", where: "Saved on your phone", status: "On your phone", ok: true },
-      { signal: "Name, email or account", why: "Not needed", where: "Not collected", status: "Never collected", ok: false },
+      {
+        signal: "Check-in answers",
+        why: "Your yes or no answers to the weekly questions",
+        where: "Saved on your phone",
+        status: "On your phone",
+        ok: true,
+      },
+      {
+        signal: "Name, email or account",
+        why: "Not needed",
+        where: "Not collected",
+        status: "Never collected",
+        ok: false,
+      },
       { signal: "Location", why: "Not needed", where: "Not collected", status: "Never collected", ok: false },
-      { signal: "Contacts or calendar", why: "Not needed", where: "Not collected", status: "Never collected", ok: false },
-      { signal: "Advertising identifiers", why: "Not needed", where: "Not collected", status: "Never collected", ok: false },
-      { signal: "Analytics or crash telemetry", why: "Not needed", where: "Not collected", status: "Never collected", ok: false },
+      {
+        signal: "Contacts or calendar",
+        why: "Not needed",
+        where: "Not collected",
+        status: "Never collected",
+        ok: false,
+      },
+      {
+        signal: "Advertising identifiers",
+        why: "Not needed",
+        where: "Not collected",
+        status: "Never collected",
+        ok: false,
+      },
+      {
+        signal: "Analytics or crash telemetry",
+        why: "Not needed",
+        where: "Not collected",
+        status: "Never collected",
+        ok: false,
+      },
     ],
   },
   measure: {
@@ -78,7 +112,10 @@ export default {
     items: [
       { title: "Engagement", text: "Do people keep the check-in going, and what makes them stop?" },
       { title: "Wellbeing", text: "What changes over a semester, compared with a comparison group?" },
-      { title: "Reaching support", text: "Does the app make it easier or harder to reach support? We do not know yet." },
+      {
+        title: "Reaching support",
+        text: "Does the app make it easier or harder to reach support? We do not know yet.",
+      },
       { title: "Safety", text: "How often does a check-in make someone feel worse, and how should we follow up?" },
     ],
     foot: 'Nothing is scheduled and there are no results yet. Read our <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">evidence dossier</a> for the research behind this.',

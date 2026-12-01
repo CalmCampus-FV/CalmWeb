@@ -6,7 +6,8 @@ const fr: typeof en = {
   title: "L’app CalmCampus",
   description:
     "L’app CalmCampus pour iPhone : un bilan hebdomadaire de quatre questions par oui ou par non, toutes facultatives, avec une orientation vers le soutien aux étudiants. Les réponses restent sur le téléphone. Bientôt disponible, mais pas encore.",
-  ogDescription: "Un bilan hebdomadaire de quatre questions par oui ou par non, toutes facultatives. Les réponses restent sur votre téléphone. Bientôt disponible.",
+  ogDescription:
+    "Un bilan hebdomadaire de quatre questions par oui ou par non, toutes facultatives. Les réponses restent sur votre téléphone. Bientôt disponible.",
   hero: {
     tags: ["L’app", "Bientôt disponible, mais pas encore"],
     title: "Un bilan hebdomadaire qui prend moins d’une minute.",
@@ -67,8 +68,17 @@ const fr: typeof en = {
       rows: [
         { yes: "Aucune", message: "Stable", suggests: "Le soutien est là quand vous le souhaitez." },
         { yes: "Une", message: "Prenez un moment", suggests: "C’est courant. En parler allège souvent les choses." },
-        { yes: "Deux", message: "Ça vaut la peine d’en parler", suggests: "Un bon moment pour en parler à quelqu’un, avant que les choses ne s’accumulent." },
-        { yes: "Trois ou quatre", message: "Prenez soin de vous", suggests: "Un médecin ou le service d’aide aux étudiants peut faire le point avec vous sur l’ensemble de la situation." },
+        {
+          yes: "Deux",
+          message: "Ça vaut la peine d’en parler",
+          suggests: "Un bon moment pour en parler à quelqu’un, avant que les choses ne s’accumulent.",
+        },
+        {
+          yes: "Trois ou quatre",
+          message: "Prenez soin de vous",
+          suggests:
+            "Un médecin ou le service d’aide aux étudiants peut faire le point avec vous sur l’ensemble de la situation.",
+        },
       ],
       foot: "Une question passée ne compte jamais comme un oui. Si vous passez les quatre, l’app vous dit que ce n’est pas grave et affiche quand même les options de soutien.",
     },
@@ -78,15 +88,31 @@ const fr: typeof en = {
     title: "Vos réponses restent sur votre téléphone.",
     lead: "Elles sont enregistrées sur votre iPhone et nulle part ailleurs. Nous ne les recevons jamais, pas plus qu’une université ou un employeur.",
     items: [
-      { icon: "phone", title: "Enregistrées sur le téléphone", text: "Chaque réponse est enregistrée sur votre iPhone. Il n’existe aucun serveur CalmCampus qui pourrait en garder une copie." },
-      { icon: "lock", title: "Pas de compte, pas de pistage", text: "Pas d’inscription, pas d’outil d’analyse, pas de pistage. L’app n’effectue aucune connexion réseau de son propre chef." },
+      {
+        icon: "phone",
+        title: "Enregistrées sur le téléphone",
+        text: "Chaque réponse est enregistrée sur votre iPhone. Il n’existe aucun serveur CalmCampus qui pourrait en garder une copie.",
+      },
+      {
+        icon: "lock",
+        title: "Pas de compte, pas de pistage",
+        text: "Pas d’inscription, pas d’outil d’analyse, pas de pistage. L’app n’effectue aucune connexion réseau de son propre chef.",
+      },
       {
         icon: "shield",
         title: "Des liens, seulement si vous les touchez",
         text: "L’app ne communique avec l’extérieur que lorsque vous touchez un lien de soutien, un numéro de téléphone ou un bouton e-mail. Rien de CalmCampus n’y est joint.",
       },
-      { icon: "bell", title: "Un rappel local", text: "Le rappel hebdomadaire est programmé sur le téléphone. Il n’y a pas de serveur de notifications." },
-      { icon: "trash", title: "Tout supprimer", text: "Un seul bouton, dans À propos, efface toutes les réponses et tous les réglages enregistrés sur le téléphone." },
+      {
+        icon: "bell",
+        title: "Un rappel local",
+        text: "Le rappel hebdomadaire est programmé sur le téléphone. Il n’y a pas de serveur de notifications.",
+      },
+      {
+        icon: "trash",
+        title: "Tout supprimer",
+        text: "Un seul bouton, dans À propos, efface toutes les réponses et tous les réglages enregistrés sur le téléphone.",
+      },
     ],
     note: [
       "Pourquoi c’est important : beaucoup d’apps de santé mentale partagent ce que les gens y saisissent. Une étude a montré que 33 apps populaires sur 36, contre la dépression et pour l’arrêt du tabac, envoyaient des données à des tiers, souvent sans le dire (",
@@ -142,11 +168,15 @@ const fr: typeof en = {
     items: [
       {
         q: "Est-ce un test de burn-out ou de dépression ?",
-        a: ["Non. Les quatre questions portent sur des choses du quotidien que vous pouvez remarquer vous-même. Le résultat est un court message et une orientation vers du soutien, pas une évaluation clinique. Seul un professionnel peut vous dire ce qui se passe."],
+        a: [
+          "Non. Les quatre questions portent sur des choses du quotidien que vous pouvez remarquer vous-même. Le résultat est un court message et une orientation vers du soutien, pas une évaluation clinique. Seul un professionnel peut vous dire ce qui se passe.",
+        ],
       },
       {
         q: "Mon université ou mon employeur peut-il voir mes réponses ?",
-        a: ["Non. Vos réponses sont enregistrées sur votre téléphone et ne sont jamais envoyées nulle part, donc personne d’autre ne peut les voir : ni nous, ni une université, ni un employeur. Choisir votre établissement dans l’app change seulement les services aux étudiants qu’elle vous montre."],
+        a: [
+          "Non. Vos réponses sont enregistrées sur votre téléphone et ne sont jamais envoyées nulle part, donc personne d’autre ne peut les voir : ni nous, ni une université, ni un employeur. Choisir votre établissement dans l’app change seulement les services aux étudiants qu’elle vous montre.",
+        ],
       },
       {
         q: "Et les sauvegardes de l’iPhone ?",
@@ -184,15 +214,21 @@ const fr: typeof en = {
       },
       {
         q: "Est-il prouvé qu’elle aide ?",
-        a: ['Pas encore. CalmCampus n’a pas été évalué, et nous ne savons pas s’il aide. Le <a href="/report/">rapport d’impact</a> présente ce que nous aimerions découvrir.'],
+        a: [
+          'Pas encore. CalmCampus n’a pas été évalué, et nous ne savons pas s’il aide. Le <a href="/report/">rapport d’impact</a> présente ce que nous aimerions découvrir.',
+        ],
       },
       {
         q: "Je travaille dans une entreprise. L’app est-elle pour moi ?",
-        a: ['L’app est écrite pour les étudiants, et il n’existe pas encore de version pour le monde du travail. Consultez la page <a href="/companies/">Pour les entreprises</a> pour voir ce que nous explorons avec les employeurs.'],
+        a: [
+          'L’app est écrite pour les étudiants, et il n’existe pas encore de version pour le monde du travail. Consultez la page <a href="/companies/">Pour les entreprises</a> pour voir ce que nous explorons avec les employeurs.',
+        ],
       },
       {
         q: "Quelles langues et quels téléphones ?",
-        a: ["L’anglais, le français et le néerlandais. L’app suit la langue de votre téléphone, et vous pouvez la changer dans À propos. La première version est uniquement pour iPhone."],
+        a: [
+          "L’anglais, le français et le néerlandais. L’app suit la langue de votre téléphone, et vous pouvez la changer dans À propos. La première version est uniquement pour iPhone.",
+        ],
       },
     ],
   },

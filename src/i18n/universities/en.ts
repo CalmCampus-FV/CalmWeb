@@ -29,7 +29,12 @@ export default {
     lead: "Support exists, but many students who need it never reach it. Young people most often name stigma, not recognising what is going on, and wanting to cope alone as the reasons. We want to find out whether a very light, private check-in helps.",
     cite: { source: 9, label: "Gulliver et al., <em>BMC Psychiatry</em>, 2010" },
     cards: [
-      { icon: "clock", terra: false, title: "Light enough to keep", text: "Four yes or no questions, once a week, in under a minute. Every question can be skipped." },
+      {
+        icon: "clock",
+        terra: false,
+        title: "Light enough to keep",
+        text: "Four yes or no questions, once a week, in under a minute. Every question can be skipped.",
+      },
       {
         icon: "users",
         terra: true,
@@ -49,9 +54,17 @@ export default {
     title: "Answers stay on the phone.",
     lead: "Privacy is how the app is built, not a line in a policy. What a student tells CalmCampus is for them. It never becomes something a university, or our team, can look up.",
     items: [
-      { icon: "phone", title: "On-device only", text: "Check-in answers are stored on the student's phone. There is no server holding them." },
+      {
+        icon: "phone",
+        title: "On-device only",
+        text: "Check-in answers are stored on the student's phone. There is no server holding them.",
+      },
       { icon: "shield", title: "No accounts", text: "No name, email or login is needed to use the app." },
-      { icon: "lock", title: "No analytics", text: "No trackers and no ad networks. Nothing about an individual student reaches the university." },
+      {
+        icon: "lock",
+        title: "No analytics",
+        text: "No trackers and no ad networks. Nothing about an individual student reaches the university.",
+      },
       {
         icon: "activity",
         title: "Phone signals: optional",
@@ -65,7 +78,7 @@ export default {
     lead: "The previews run in your browser, with nothing to install. A walk-through takes about five minutes. Past weeks and phone data in them are made-up examples, and they may differ from the iPhone app.",
     main: {
       title: "The general preview",
-      text: "A check-in for \"your university\", in English or French. Start here.",
+      text: 'A check-in for "your university", in English or French. Start here.',
       cta: "Open the preview",
       url: "https://uni.calmcampus.app/demo/",
     },
@@ -122,7 +135,7 @@ export default {
           {
             stat: "23%",
             word: false,
-            text: "of 27,446 Dutch students in the 2025 national monitor were \"flourishing\". Five of ten mental health measures had improved since 2021.",
+            text: 'of 27,446 Dutch students in the 2025 national monitor were "flourishing". Five of ten mental health measures had improved since 2021.',
             source: 5,
             label: "Nuijen et al., RIVM and Trimbos, 2025",
           },
@@ -202,7 +215,10 @@ export default {
     lead: "Nothing is scheduled, and no institution has agreed to anything. CalmCampus began at the KU Leuven KICK Challenge 2026; that is where the idea started, not an endorsement by the university. If we work together, this is the order we would follow.",
     steps: [
       { title: "Try a preview", text: "About five minutes in a browser, before we talk." },
-      { title: "A 20-minute call", text: "What student services already do, and where a light check-in could fit, or not." },
+      {
+        title: "A 20-minute call",
+        text: "What student services already do, and where a light check-in could fit, or not.",
+      },
       {
         title: "Adapt it, and check every text",
         text: "Your university's name, language (English, French or Dutch) and support services. Your team reviews every text before a student sees it.",
@@ -211,12 +227,18 @@ export default {
         title: "Ethics and data protection first",
         text: "We look at ethics, privacy and data protection together, and agree on the research questions, before anything involves students.",
       },
-      { title: "Test with students", text: "Then we share what we find with you and openly, including results that do not favour us." },
+      {
+        title: "Test with students",
+        text: "Then we share what we find with you and openly, including results that do not favour us.",
+      },
     ],
     gets: {
       title: "What your university gets, and what it does not",
       items: [
-        { icon: "check", text: "A check-in under your university's name that points students to your own support services." },
+        {
+          icon: "check",
+          text: "A check-in under your university's name that points students to your own support services.",
+        },
         { icon: "check", text: "The findings of what we test together, shared openly." },
         {
           icon: "eye",
@@ -230,9 +252,18 @@ export default {
     title: "A 20-minute call is enough to start.",
     lead: "Write to us and we will find a time. We reply to every message.",
     cards: [
-      { title: "Student services", text: "Wellbeing officers, counsellors and deans: tell us how support works at your institution." },
-      { title: "Researchers", text: "Work on student wellbeing, ethics or privacy? We would value your view on our research questions." },
-      { title: "Students", text: "Want to try the app when it is ready, or tell us what would help? Tell us about your study life." },
+      {
+        title: "Student services",
+        text: "Wellbeing officers, counsellors and deans: tell us how support works at your institution.",
+      },
+      {
+        title: "Researchers",
+        text: "Work on student wellbeing, ethics or privacy? We would value your view on our research questions.",
+      },
+      {
+        title: "Students",
+        text: "Want to try the app when it is ready, or tell us what would help? Tell us about your study life.",
+      },
     ],
   },
 };

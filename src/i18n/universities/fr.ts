@@ -6,7 +6,8 @@ const fr: typeof en = {
   title: "CalmCampus pour les universités",
   description:
     "Pour les universités : un court bilan de bien-être hebdomadaire dont les réponses restent sur le téléphone, la recherche sur laquelle il s’appuie, et la façon dont nous aimerions travailler avec les services aux étudiants.",
-  ogDescription: "Un court bilan hebdomadaire dont les réponses restent sur le téléphone. Recherche, vie privée et un appel de 20 minutes.",
+  ogDescription:
+    "Un court bilan hebdomadaire dont les réponses restent sur le téléphone. Recherche, vie privée et un appel de 20 minutes.",
   hero: {
     tags: ["Pour les universités", "Né au KU Leuven KICK Challenge 2026"],
     title: "Un court bilan hebdomadaire où les réponses des étudiants restent privées.",
@@ -30,7 +31,12 @@ const fr: typeof en = {
     lead: "Le soutien existe, mais beaucoup d’étudiants qui en auraient besoin n’y font jamais appel. Les jeunes citent le plus souvent la stigmatisation, la difficulté à reconnaître ce qui leur arrive et l’envie de s’en sortir seuls. Nous voulons savoir si un bilan très léger et privé peut aider.",
     cite: { source: 9, label: "Gulliver et al., <em>BMC Psychiatry</em>, 2010" },
     cards: [
-      { icon: "clock", terra: false, title: "Assez léger pour durer", text: "Quatre questions par oui ou par non, une fois par semaine, en moins d’une minute. Chaque question peut être passée." },
+      {
+        icon: "clock",
+        terra: false,
+        title: "Assez léger pour durer",
+        text: "Quatre questions par oui ou par non, une fois par semaine, en moins d’une minute. Chaque question peut être passée.",
+      },
       {
         icon: "users",
         terra: true,
@@ -50,9 +56,21 @@ const fr: typeof en = {
     title: "Les réponses restent sur le téléphone.",
     lead: "La vie privée est dans la conception même de l’app, pas une ligne dans une politique de confidentialité. Ce qu’un étudiant confie à CalmCampus lui appartient. Cela ne devient jamais quelque chose qu’une université, ou notre équipe, peut consulter.",
     items: [
-      { icon: "phone", title: "Uniquement sur l’appareil", text: "Les réponses aux bilans sont enregistrées sur le téléphone de l’étudiant. Aucun serveur ne les conserve." },
-      { icon: "shield", title: "Pas de compte", text: "Aucun nom, e-mail ni identifiant n’est nécessaire pour utiliser l’app." },
-      { icon: "lock", title: "Pas d’outil d’analyse", text: "Pas de traceurs, pas de régies publicitaires. Rien de ce qui concerne un étudiant ne parvient à l’université." },
+      {
+        icon: "phone",
+        title: "Uniquement sur l’appareil",
+        text: "Les réponses aux bilans sont enregistrées sur le téléphone de l’étudiant. Aucun serveur ne les conserve.",
+      },
+      {
+        icon: "shield",
+        title: "Pas de compte",
+        text: "Aucun nom, e-mail ni identifiant n’est nécessaire pour utiliser l’app.",
+      },
+      {
+        icon: "lock",
+        title: "Pas d’outil d’analyse",
+        text: "Pas de traceurs, pas de régies publicitaires. Rien de ce qui concerne un étudiant ne parvient à l’université.",
+      },
       {
         icon: "activity",
         title: "Données du téléphone : facultatives",
@@ -194,7 +212,8 @@ const fr: typeof en = {
         "<strong>Accès au soutien.</strong> L’app rend-elle les services aux étudiants plus faciles ou plus difficiles à atteindre ? Nous ne le savons pas encore.",
         "<strong>Sécurité.</strong> À quelle fréquence un bilan fait-il qu’une personne se sent plus mal, et comment faudrait-il y réagir ?",
       ],
-      closing: "Nous comptons partager ouvertement ce que nous trouverons, y compris les résultats qui ne nous sont pas favorables.",
+      closing:
+        "Nous comptons partager ouvertement ce que nous trouverons, y compris les résultats qui ne nous sont pas favorables.",
     },
   },
   working: {
@@ -203,7 +222,10 @@ const fr: typeof en = {
     lead: "Rien n’est planifié, et aucun établissement n’a donné son accord à quoi que ce soit. CalmCampus est né au KU Leuven KICK Challenge 2026 : c’est là que l’idée a vu le jour, ce n’est pas un soutien de l’université. Si nous travaillons ensemble, voici les étapes que nous suivrions.",
     steps: [
       { title: "Essayer un aperçu", text: "Environ cinq minutes dans un navigateur, avant d’en parler." },
-      { title: "Un appel de 20 minutes", text: "Ce que font déjà vos services aux étudiants, et où un bilan léger pourrait trouver sa place, ou pas." },
+      {
+        title: "Un appel de 20 minutes",
+        text: "Ce que font déjà vos services aux étudiants, et où un bilan léger pourrait trouver sa place, ou pas.",
+      },
       {
         title: "L’adapter et relire chaque texte",
         text: "Le nom de votre université, sa langue (anglais, français ou néerlandais) et ses services de soutien. Votre équipe relit chaque texte avant qu’un étudiant ne le voie.",
@@ -212,12 +234,18 @@ const fr: typeof en = {
         title: "L’éthique et la protection des données d’abord",
         text: "Nous examinons ensemble l’éthique, la vie privée et la protection des données, et nous nous accordons sur les questions de recherche, avant d’impliquer le moindre étudiant.",
       },
-      { title: "Tester avec des étudiants", text: "Ensuite, nous partageons nos résultats avec vous et publiquement, y compris ceux qui ne nous sont pas favorables." },
+      {
+        title: "Tester avec des étudiants",
+        text: "Ensuite, nous partageons nos résultats avec vous et publiquement, y compris ceux qui ne nous sont pas favorables.",
+      },
     ],
     gets: {
       title: "Ce que votre université obtient, et ce qu’elle n’obtient pas",
       items: [
-        { icon: "check", text: "Un bilan au nom de votre université, qui oriente les étudiants vers vos propres services de soutien." },
+        {
+          icon: "check",
+          text: "Un bilan au nom de votre université, qui oriente les étudiants vers vos propres services de soutien.",
+        },
         { icon: "check", text: "Les résultats de ce que nous évaluons ensemble, partagés ouvertement." },
         {
           icon: "eye",
@@ -231,9 +259,18 @@ const fr: typeof en = {
     title: "Un appel de 20 minutes suffit pour commencer.",
     lead: "Écrivez-nous et nous trouverons un moment. Nous répondons à chaque message.",
     cards: [
-      { title: "Services aux étudiants", text: "Responsables du bien-être, psychologues et doyens : dites-nous comment le soutien fonctionne dans votre établissement." },
-      { title: "Chercheurs", text: "Vous travaillez sur le bien-être des étudiants, l’éthique ou la vie privée ? Votre regard sur nos questions de recherche nous serait précieux." },
-      { title: "Étudiants", text: "Vous voulez essayer l’app quand elle sera prête, ou nous dire ce qui vous aiderait ? Parlez-nous de votre vie d’étudiant." },
+      {
+        title: "Services aux étudiants",
+        text: "Responsables du bien-être, psychologues et doyens : dites-nous comment le soutien fonctionne dans votre établissement.",
+      },
+      {
+        title: "Chercheurs",
+        text: "Vous travaillez sur le bien-être des étudiants, l’éthique ou la vie privée ? Votre regard sur nos questions de recherche nous serait précieux.",
+      },
+      {
+        title: "Étudiants",
+        text: "Vous voulez essayer l’app quand elle sera prête, ou nous dire ce qui vous aiderait ? Parlez-nous de votre vie d’étudiant.",
+      },
     ],
   },
 };

@@ -100,8 +100,16 @@ export default {
         title: "No employer dashboard",
         text: "No individual results, no team averages, no usage reports. Nothing about anyone reaches the employer or us.",
       },
-      { icon: "lock", title: "No accounts, no analytics", text: "No name, work email or login. No trackers and no ad networks." },
-      { icon: "trash", title: "Deleted when they choose", text: "One button removes every answer and setting from the phone, at any time." },
+      {
+        icon: "lock",
+        title: "No accounts, no analytics",
+        text: "No name, work email or login. No trackers and no ad networks.",
+      },
+      {
+        icon: "trash",
+        title: "Deleted when they choose",
+        text: "One button removes every answer and setting from the phone, at any time.",
+      },
     ],
     foot: "The trade-off is real: you could not measure use or results from the app itself. A pilot would learn in other ways, described below.",
   },

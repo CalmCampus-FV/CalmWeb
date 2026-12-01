@@ -9,3 +9,6 @@ dist/
 .vercel
 .env*
 .claude/worktrees/
+lighthouse/
+playwright-report/
+test-results/

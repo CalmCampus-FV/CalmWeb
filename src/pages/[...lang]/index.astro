@@ -34,7 +34,16 @@ const jsonld = {
   ],
 };
 ---
-<Base lang={lang} path="/" languages={languagesOf(strings)} title={t.title} description={t.description} ogDescription={t.ogDescription} jsonld={jsonld}>
+
+<Base
+  lang={lang}
+  path="/"
+  languages={languagesOf(strings)}
+  title={t.title}
+  description={t.description}
+  ogDescription={t.ogDescription}
+  jsonld={jsonld}
+>
   <section class="hero">
     <div class="circle circle-sage c1" aria-hidden="true"></div>
     <div class="circle circle-terra c2" aria-hidden="true"></div>
@@ -51,24 +60,37 @@ const jsonld = {
 
   <section class="section section-sand" id="start">
     <div class="wrap">
+      <h2 class="sr">{t.startHeading}</h2>
       <div class="cards">
         <div class="card">
-          <div class="icon"><Icon name="cap" /></div>
+          <div class="icon">
+            <Icon name="cap" />
+          </div>
           <h3>{t.cards.universities.title}</h3>
           <p>{t.cards.universities.text}</p>
-          <a href={href(lang, "/universities/")} class="btn btn-primary btn-sm">{t.cards.universities.cta} <Icon name="arrow" /></a>
+          <a href={href(lang, "/universities/")} class="btn btn-primary btn-sm">
+            {t.cards.universities.cta} <Icon name="arrow" />
+          </a>
         </div>
         <div class="card">
-          <div class="icon terra"><Icon name="users" /></div>
+          <div class="icon terra">
+            <Icon name="users" />
+          </div>
           <h3>{t.cards.companies.title}</h3>
           <p>{t.cards.companies.text}</p>
-          <a href={href(lang, "/companies/")} class="btn btn-primary btn-sm">{t.cards.companies.cta} <Icon name="arrow" /></a>
+          <a href={href(lang, "/companies/")} class="btn btn-primary btn-sm">
+            {t.cards.companies.cta} <Icon name="arrow" />
+          </a>
         </div>
         <div class="card">
-          <div class="icon"><Icon name="phone" /></div>
+          <div class="icon">
+            <Icon name="phone" />
+          </div>
           <h3>{t.cards.app.title}</h3>
           <p>{t.cards.app.text}</p>
-          <a href={href(lang, "/app/")} class="btn btn-primary btn-sm">{t.cards.app.cta} <Icon name="arrow" /></a>
+          <a href={href(lang, "/app/")} class="btn btn-primary btn-sm">
+            {t.cards.app.cta} <Icon name="arrow" />
+          </a>
         </div>
       </div>
     </div>
@@ -84,7 +106,11 @@ const jsonld = {
       </div>
       <div class="privacy-grid">
         {t.privacy.items.map((item) => (
-          <div class="privacy-item"><Icon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p></div>
+          <div class="privacy-item">
+            <Icon name={item.icon} />
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
         ))}
       </div>
     </div>
@@ -97,7 +123,9 @@ const jsonld = {
         <h2>{t.report.title}</h2>
         <p class="lead">{t.report.lead}</p>
       </div>
-      <a href={href(lang, "/report/")} class="btn btn-primary">{t.report.cta} <Icon name="arrow" /></a>
+      <a href={href(lang, "/report/")} class="btn btn-primary">
+        {t.report.cta} <Icon name="arrow" />
+      </a>
     </div>
   </section>
 
@@ -107,7 +135,9 @@ const jsonld = {
       <div class="label">{t.contact.label}</div>
       <h2>{t.contact.title}</h2>
       <p class="lead">{t.contact.lead}</p>
-      <a href="mailto:contact@calmcampus.app" class="btn btn-cream"><Icon name="mail" /> contact@calmcampus.app</a>
+      <a href="mailto:contact@calmcampus.app" class="btn btn-cream">
+        <Icon name="mail" /> contact@calmcampus.app
+      </a>
     </div>
   </section>
 </Base>

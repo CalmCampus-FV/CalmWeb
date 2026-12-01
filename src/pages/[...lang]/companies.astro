@@ -21,7 +21,18 @@ const jsonld = {
   isPartOf: { "@id": `${site}/#website` },
 };
 ---
-<Base workDisclaimer lang={lang} path="/companies/" languages={languagesOf(strings)} page="companies" title={t.title} description={t.description} ogDescription={t.ogDescription} jsonld={jsonld}>
+
+<Base
+  workDisclaimer
+  lang={lang}
+  path="/companies/"
+  languages={languagesOf(strings)}
+  page="companies"
+  title={t.title}
+  description={t.description}
+  ogDescription={t.ogDescription}
+  jsonld={jsonld}
+>
   <section class="hero">
     <div class="circle circle-sage c1" aria-hidden="true"></div>
     <div class="circle circle-terra c2" aria-hidden="true"></div>
@@ -35,21 +46,35 @@ const jsonld = {
         <h1>{t.hero.title}</h1>
         <p class="lead">{t.hero.lead}</p>
         <div class="hero-ctas">
-          <a href="#contact" class="btn btn-primary">{t.hero.ctaCall} <Icon name="arrow" /></a>
-          <a href="#pilot" class="btn btn-secondary">{t.hero.ctaPilot}</a>
+          <a href="#contact" class="btn btn-primary">
+            {t.hero.ctaCall} <Icon name="arrow" />
+          </a>
+          <a href="#pilot" class="btn btn-secondary">
+            {t.hero.ctaPilot}
+          </a>
         </div>
-        <p class="hero-note"><Icon name="eye-off" /> {t.hero.note}</p>
+        <p class="hero-note">
+          <Icon name="eye-off" /> {t.hero.note}
+        </p>
       </div>
       <figure class="hero-visual">
         <div class="phone" role="img" aria-label={t.hero.phone.label}>
           <div class="phone-screen">
             <div class="phone-top">
-              <img src="/assets/brand/first-sprout-mark-color.svg" alt="" width="22" height="22">
+              <img src="/assets/brand/first-sprout-mark-color.svg" alt="" width="22" height="22" />
               <span class="phone-step">{t.hero.phone.step}</span>
             </div>
-            <div class="phone-progress"><i></i><i></i><i></i><i></i></div>
+            <div class="phone-progress">
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
             <div class="phone-q">{t.hero.phone.question}</div>
-            <div class="phone-scale"><span>{t.hero.phone.yes}</span><span>{t.hero.phone.no}</span></div>
+            <div class="phone-scale">
+              <span>{t.hero.phone.yes}</span>
+              <span>{t.hero.phone.no}</span>
+            </div>
             <div class="phone-skip">{t.hero.phone.skip}</div>
           </div>
         </div>
@@ -87,16 +112,32 @@ const jsonld = {
       </div>
       <div class="cc-how">
         <ol class="steps">
-          {t.how.steps.map((s) => <li><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}
+          {t.how.steps.map((s) => (
+            <li>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))}
         </ol>
         <div class="panel panel-sage">
           <h3>{t.how.panel.title}</h3>
           <ul>
-            {t.how.panel.items.map((item) => <li><Icon name="check" /><span><Fragment set:html={localize(item, lang)} /></span></li>)}
+            {t.how.panel.items.map((item) => (
+              <li>
+                <Icon name="check" />
+                <span>
+                  <Fragment set:html={localize(item, lang)} />
+                </span>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
-      <p class="pilot-foot"><Fragment set:html={localize(t.how.foot, lang)} /></p>
+      <p class="pilot-foot">
+        <Fragment set:html={localize(t.how.foot, lang)} />
+      </p>
     </div>
   </section>
 
@@ -110,7 +151,11 @@ const jsonld = {
       </div>
       <div class="privacy-grid">
         {t.privacy.items.map((item) => (
-          <div class="privacy-item"><Icon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p></div>
+          <div class="privacy-item">
+            <Icon name={item.icon} />
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
         ))}
       </div>
       <p class="cc-dark-foot">{t.privacy.foot}</p>
@@ -123,8 +168,12 @@ const jsonld = {
         <div class="label">{t.research.label}</div>
         <h2>{t.research.title}</h2>
         <p class="lead">{t.research.lead}</p>
-        <a href="/evidence-dossier.pdf" class="btn btn-primary dossier-btn" target="_blank" rel="noopener">{t.research.dossier} <Icon name="arrow" /></a>
-        <p class="dossier-meta"><Fragment set:html={localize(t.research.dossierMeta, lang)} /></p>
+        <a href="/evidence-dossier.pdf" class="btn btn-primary dossier-btn" target="_blank" rel="noopener">
+          {t.research.dossier} <Icon name="arrow" />
+        </a>
+        <p class="dossier-meta">
+          <Fragment set:html={localize(t.research.dossierMeta, lang)} />
+        </p>
       </div>
 
       {[t.research.work, t.research.design].map((group) => (
@@ -146,14 +195,28 @@ const jsonld = {
         <div class="panel">
           <h3>{t.research.claims.title}</h3>
           <ul>
-            {t.research.claims.items.map((item) => <li><Icon name="check" /><span><Fragment set:html={localize(item, lang)} /></span></li>)}
+            {t.research.claims.items.map((item) => (
+              <li>
+                <Icon name="check" />
+                <span>
+                  <Fragment set:html={localize(item, lang)} />
+                </span>
+              </li>
+            ))}
           </ul>
         </div>
         <div class="panel research-plan">
           <h3>{t.research.plan.title}</h3>
           <p class="plan-note">{t.research.plan.note}</p>
           <ul>
-            {t.research.plan.items.map((item) => <li><Icon name="check" /><span><Fragment set:html={localize(item, lang)} /></span></li>)}
+            {t.research.plan.items.map((item) => (
+              <li>
+                <Icon name="check" />
+                <span>
+                  <Fragment set:html={localize(item, lang)} />
+                </span>
+              </li>
+            ))}
           </ul>
           <p class="plan-note">{t.research.plan.foot}</p>
         </div>
@@ -170,19 +233,40 @@ const jsonld = {
       </div>
       <div class="cc-how">
         <ol class="steps">
-          {t.pilot.steps.map((s) => <li><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}
+          {t.pilot.steps.map((s) => (
+            <li>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))}
         </ol>
         <div class="cc-side">
           <div class="panel panel-sage">
             <h3>{t.pilot.get.title}</h3>
             <ul>
-              {t.pilot.get.items.map((item) => <li><Icon name="check" /><span><Fragment set:html={localize(item, lang)} /></span></li>)}
+              {t.pilot.get.items.map((item) => (
+                <li>
+                  <Icon name="check" />
+                  <span>
+                    <Fragment set:html={localize(item, lang)} />
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
           <div class="panel">
             <h3>{t.pilot.notGet.title}</h3>
             <ul>
-              {t.pilot.notGet.items.map((item) => <li><Icon name="x" /><span><Fragment set:html={localize(item, lang)} /></span></li>)}
+              {t.pilot.notGet.items.map((item) => (
+                <li>
+                  <Icon name="x" />
+                  <span>
+                    <Fragment set:html={localize(item, lang)} />
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -201,11 +285,15 @@ const jsonld = {
         {t.contact.cards.map((card) => (
           <div class="contact-card">
             <h3>{card.title}</h3>
-            <p><Fragment set:html={localize(card.text, lang)} /></p>
+            <p>
+              <Fragment set:html={localize(card.text, lang)} />
+            </p>
           </div>
         ))}
       </div>
-      <a href="mailto:contact@calmcampus.app" class="btn btn-cream"><Icon name="mail" /> contact@calmcampus.app</a>
+      <a href="mailto:contact@calmcampus.app" class="btn btn-cream">
+        <Icon name="mail" /> contact@calmcampus.app
+      </a>
     </div>
   </section>
 </Base>

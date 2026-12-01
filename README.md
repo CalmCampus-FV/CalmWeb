@@ -44,7 +44,9 @@ Needs Node 22.23 or later.
 ```bash
 npm install
 npm run dev       # http://localhost:3400, reloads on save
-npm run verify    # what CI runs: type check, build, site check
+npm run verify    # formatting, type check, build, site check, browser tests
+npm run format    # format the code with Prettier
+npm run lighthouse  # Lighthouse scores for the built site (needs Chrome)
 ```
 
 `research/papers/` (the downloaded PDFs) is gitignored. Run `research/download_papers.sh` to fetch it again.
@@ -68,14 +70,16 @@ cc.braunf.com, the old address, redirects to calmcampus.app (and `/f/*`, `/forms
 
 ## Checks
 
-CI (on every PR and on pushes to `dev` and `main`) runs `astro check`, builds the site and runs `scripts/check-site.py` on the result. They fail when:
+CI runs on every PR and on pushes to `dev` and `main`:
 
-- a translation has missing or extra strings (type check);
-- a page cites a source that is not in `research/index.csv`;
-- a local link or icon is missing, or a page, stylesheet or script loads anything from another host;
-- a page has inline code the CSP would block;
-- a page's `lang` does not match its folder, or a language alternate points nowhere;
-- a page lacks the disclaimer in its language, or uses banned wording ("early signs", "stop burnout", "detect(s)" and their French and Dutch equivalents) or an em dash.
+1. **Prettier** checks the formatting of `src/`, `tests/` and the config files.
+2. **`astro check`** fails if a translation has missing or extra strings, or on a type error.
+3. **The build** fails if a page cites a source that is not in `research/index.csv`.
+4. **`scripts/check-site.py`** checks the built pages: missing links or icons; anything loaded from another host; inline code the CSP would block; `lang` matching the folder and language alternates that exist; the disclaimer in each language; banned wording ("early signs", "stop burnout", "detect(s)" and their French and Dutch equivalents) and em dashes.
+5. **Browser tests** (`tests/site.spec.ts`, Playwright in Chromium) open every page in every language at 1280, 1000 and 390 pixels wide, with the production CSP. They fail on any console error, failed request or CSP violation; on sideways scrolling; on accessibility violations (axe, WCAG 2.2 A and AA); if the header wraps; or if the menu or the language switcher stops working.
+6. **Lighthouse** scores the main pages and fails below 95 for performance or below 100 for accessibility, best practices or SEO.
+
+The Playwright and Lighthouse reports are attached to each CI run. Dependabot opens a weekly PR into `dev` for package and GitHub Actions updates.
 
 ## Principles
 

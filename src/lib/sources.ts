@@ -13,23 +13,33 @@ export interface Source {
 
 function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
-  let row: string[] = [], field = "", quoted = false;
+  let row: string[] = [],
+    field = "",
+    quoted = false;
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
     if (quoted) {
-      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
-      else if (c === '"') quoted = false;
+      if (c === '"' && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (c === '"') quoted = false;
       else field += c;
     } else if (c === '"') quoted = true;
-    else if (c === ",") { row.push(field); field = ""; }
-    else if (c === "\n" || c === "\r") {
+    else if (c === ",") {
+      row.push(field);
+      field = "";
+    } else if (c === "\n" || c === "\r") {
       if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(field); field = "";
+      row.push(field);
+      field = "";
       if (row.some((f) => f !== "")) rows.push(row);
       row = [];
     } else field += c;
   }
-  if (field || row.length) { row.push(field); rows.push(row); }
+  if (field || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
   return rows;
 }
 
@@ -39,7 +49,9 @@ const col = (name: string) => {
   if (i < 0) throw new Error(`research/index.csv has no "${name}" column`);
   return i;
 };
-const [ID, AUTHORS, YEAR, TITLE, JOURNAL, DOI, URL_] = ["id", "authors", "year", "title", "journal", "DOI", "URL"].map(col);
+const [ID, AUTHORS, YEAR, TITLE, JOURNAL, DOI, URL_] = ["id", "authors", "year", "title", "journal", "DOI", "URL"].map(
+  col,
+);
 
 export const sources = new Map<number, Source>(
   rows.map((r) => {

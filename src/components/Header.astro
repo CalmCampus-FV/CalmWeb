@@ -1,7 +1,11 @@
 ---
 import common from "../i18n/common";
 import { href, LANG_NAMES, type Locale } from "../i18n";
-interface Props { lang: Locale; path: string; languages: Locale[] }
+interface Props {
+  lang: Locale;
+  path: string;
+  languages: Locale[];
+}
 const { lang, path, languages } = Astro.props;
 const t = common[lang]!;
 const links = [
@@ -11,25 +15,56 @@ const links = [
   ["/report/", t.nav.report],
 ] as const;
 ---
+
 <header class="nav">
   <div class="wrap nav-inner">
     <a href={href(lang, "/")} class="nav-logo" aria-label={t.homeLabel}>
-      <img src="/assets/brand/first-sprout-horizontal-color.svg" alt="CalmCampus" width="222" height="34">
+      <img src="/assets/brand/first-sprout-horizontal-color.svg" alt="CalmCampus" width="222" height="34" />
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label={t.menuOpen} data-open={t.menuOpen} data-close={t.menuClose}><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu"
+      aria-label={t.menuOpen}
+      data-open={t.menuOpen}
+      data-close={t.menuClose}
+    >
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="l1" d="M4 7h16" />
+        <path class="l2" d="M4 12h16" />
+        <path class="l3" d="M4 17h16" />
+      </svg>
+    </button>
     <ul class="nav-links" id="menu">
       {links.map(([p, label]) => (
-        <li><a href={href(lang, p)} aria-current={p === path ? "page" : undefined}>{label}</a></li>
+        <li>
+          <a href={href(lang, p)} aria-current={p === path ? "page" : undefined}>
+            {label}
+          </a>
+        </li>
       ))}
       {languages.length > 1 && (
-        <li class="nav-lang" aria-label={t.language} role="group">
-          {languages.map((l) => (
-            <a href={href(l, path)} hreflang={l} lang={l} aria-current={l === lang ? "true" : undefined} title={LANG_NAMES[l]}>{l.toUpperCase()}</a>
-          ))}
+        <li>
+          <div class="nav-lang" role="group" aria-label={t.language}>
+            {languages.map((l) => (
+              <a
+                href={href(l, path)}
+                hreflang={l}
+                lang={l}
+                aria-current={l === lang ? "true" : undefined}
+                title={LANG_NAMES[l]}
+              >
+                {l.toUpperCase()}
+              </a>
+            ))}
+          </div>
         </li>
       )}
     </ul>
-    <a href="#contact" class="btn btn-primary btn-sm">{t.getInTouch}</a>
+    <a href="#contact" class="btn btn-primary btn-sm">
+      {t.getInTouch}
+    </a>
   </div>
 </header>
 
@@ -45,6 +80,8 @@ const links = [
     };
     btn.addEventListener("click", () => set(!nav.classList.contains("open")));
     document.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => set(false)));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") set(false);
+    });
   }
 </script>

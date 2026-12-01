@@ -9,7 +9,8 @@ const nl: typeof en = {
   title: "De CalmCampus-app",
   description:
     "De CalmCampus-app voor iPhone: een wekelijkse check-in met vier ja-of-neevragen die je kunt overslaan, en een wegwijzer naar studentenondersteuning. Antwoorden blijven op de telefoon. Komt binnenkort, nog niet beschikbaar.",
-  ogDescription: "Een wekelijkse check-in met vier ja-of-neevragen die je kunt overslaan. Je antwoorden blijven op je telefoon. Komt binnenkort.",
+  ogDescription:
+    "Een wekelijkse check-in met vier ja-of-neevragen die je kunt overslaan. Je antwoorden blijven op je telefoon. Komt binnenkort.",
   hero: {
     tags: ["De app", "Komt binnenkort, nog niet beschikbaar"],
     title: "Een wekelijkse check-in die minder dan een minuut duurt.",
@@ -70,9 +71,21 @@ const nl: typeof en = {
       cellLabels: ["Bericht", "Voorstel"],
       rows: [
         { yes: "Geen", message: "Stabiel", suggests: "Ondersteuning is er wanneer je ze wilt." },
-        { yes: "Eén", message: "Even stilstaan", suggests: "Dat komt vaak voor. Erover praten maakt het vaak lichter." },
-        { yes: "Twee", message: "Een gesprek waard", suggests: "Een goed moment om met iemand te praten voor het zich opstapelt." },
-        { yes: "Drie of vier", message: "Zorg goed voor jezelf", suggests: "Een arts of je studentenondersteuning kan samen met jou naar het geheel kijken." },
+        {
+          yes: "Eén",
+          message: "Even stilstaan",
+          suggests: "Dat komt vaak voor. Erover praten maakt het vaak lichter.",
+        },
+        {
+          yes: "Twee",
+          message: "Een gesprek waard",
+          suggests: "Een goed moment om met iemand te praten voor het zich opstapelt.",
+        },
+        {
+          yes: "Drie of vier",
+          message: "Zorg goed voor jezelf",
+          suggests: "Een arts of je studentenondersteuning kan samen met jou naar het geheel kijken.",
+        },
       ],
       foot: "Een overgeslagen vraag telt nooit als ja. Sla je alle vier over, dan zegt de app dat dat prima is en toont ze toch waar je terechtkunt.",
     },
@@ -82,15 +95,31 @@ const nl: typeof en = {
     title: "Je antwoorden blijven op je telefoon.",
     lead: "Ze worden op je iPhone bewaard en nergens anders. Wij krijgen ze nooit, en een universiteit of werkgever ook niet.",
     items: [
-      { icon: "phone", title: "Bewaard op de telefoon", text: "Elk antwoord wordt op je iPhone bewaard. Er is geen server van CalmCampus die een kopie zou kunnen bijhouden." },
-      { icon: "lock", title: "Geen account, geen tracking", text: "Geen registratie, geen analytics en geen tracking. De app maakt zelf geen netwerkverbindingen." },
+      {
+        icon: "phone",
+        title: "Bewaard op de telefoon",
+        text: "Elk antwoord wordt op je iPhone bewaard. Er is geen server van CalmCampus die een kopie zou kunnen bijhouden.",
+      },
+      {
+        icon: "lock",
+        title: "Geen account, geen tracking",
+        text: "Geen registratie, geen analytics en geen tracking. De app maakt zelf geen netwerkverbindingen.",
+      },
       {
         icon: "shield",
         title: "Links alleen als jij tikt",
         text: "De app opent alleen iets buiten zichzelf als jij op een ondersteuningslink, een telefoonnummer of een e-mailknop tikt. Er wordt niets van CalmCampus meegestuurd.",
       },
-      { icon: "bell", title: "Een lokale herinnering", text: "De wekelijkse herinnering wordt op de telefoon ingepland. Er is geen pushserver." },
-      { icon: "trash", title: "Alles wissen", text: "Eén knop onder Over verwijdert alle antwoorden en instellingen die op de telefoon staan." },
+      {
+        icon: "bell",
+        title: "Een lokale herinnering",
+        text: "De wekelijkse herinnering wordt op de telefoon ingepland. Er is geen pushserver.",
+      },
+      {
+        icon: "trash",
+        title: "Alles wissen",
+        text: "Eén knop onder Over verwijdert alle antwoorden en instellingen die op de telefoon staan.",
+      },
     ],
     note: [
       "Waarom dit belangrijk is: veel apps voor mentale gezondheid delen wat mensen intypen. Eén studie vond dat 33 van 36 populaire apps voor depressie en stoppen met roken gegevens doorstuurden naar derden, vaak zonder dat te vermelden (",
@@ -146,11 +175,15 @@ const nl: typeof en = {
     items: [
       {
         q: "Is dit een test voor burn-out of depressie?",
-        a: ["Nee. De vier vragen gaan over alledaagse dingen die je zelf kunt opmerken. Het resultaat is een kort bericht en een wegwijzer naar ondersteuning, geen klinische beoordeling. Alleen een professional kan je zeggen wat er aan de hand is."],
+        a: [
+          "Nee. De vier vragen gaan over alledaagse dingen die je zelf kunt opmerken. Het resultaat is een kort bericht en een wegwijzer naar ondersteuning, geen klinische beoordeling. Alleen een professional kan je zeggen wat er aan de hand is.",
+        ],
       },
       {
         q: "Kan mijn universiteit of werkgever mijn antwoorden zien?",
-        a: ["Nee. Je antwoorden worden op je telefoon bewaard en nergens naartoe gestuurd, dus niemand anders kan ze zien: wij niet, een universiteit niet, een werkgever niet. Als je in de app je instelling kiest, verandert alleen welke studentendiensten je te zien krijgt."],
+        a: [
+          "Nee. Je antwoorden worden op je telefoon bewaard en nergens naartoe gestuurd, dus niemand anders kan ze zien: wij niet, een universiteit niet, een werkgever niet. Als je in de app je instelling kiest, verandert alleen welke studentendiensten je te zien krijgt.",
+        ],
       },
       {
         q: "En de back-ups van mijn iPhone?",
@@ -188,15 +221,21 @@ const nl: typeof en = {
       },
       {
         q: "Is aangetoond dat het helpt?",
-        a: ['Nog niet. CalmCampus is nog niet getest, en we weten niet of het helpt. In het <a href="/report/">impactrapport</a> staat wat we graag willen uitzoeken.'],
+        a: [
+          'Nog niet. CalmCampus is nog niet getest, en we weten niet of het helpt. In het <a href="/report/">impactrapport</a> staat wat we graag willen uitzoeken.',
+        ],
       },
       {
         q: "Ik werk in een bedrijf. Is de app iets voor mij?",
-        a: ['De app is geschreven voor studenten, en er is nog geen versie voor de werkvloer. Op <a href="/companies/">Voor bedrijven</a> lees je wat we samen met werkgevers verkennen.'],
+        a: [
+          'De app is geschreven voor studenten, en er is nog geen versie voor de werkvloer. Op <a href="/companies/">Voor bedrijven</a> lees je wat we samen met werkgevers verkennen.',
+        ],
       },
       {
         q: "Welke talen en welke telefoons?",
-        a: ["Engels, Frans en Nederlands. De app volgt de taal van je telefoon, en je kunt die wijzigen onder Over. De eerste versie is alleen voor iPhone."],
+        a: [
+          "Engels, Frans en Nederlands. De app volgt de taal van je telefoon, en je kunt die wijzigen onder Over. De eerste versie is alleen voor iPhone.",
+        ],
       },
     ],
   },

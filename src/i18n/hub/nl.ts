@@ -6,13 +6,17 @@ const nl: typeof en = {
   title: "CalmCampus: een rustige wekelijkse check-in, met privacy als uitgangspunt",
   description:
     "CalmCampus is een korte wekelijkse welzijnscheck-in voor studenten, zo gebouwd dat de antwoorden op de telefoon blijven. Voor universiteiten, voor bedrijven, en de app.",
-  ogDescription: "Een korte wekelijkse check-in waarbij je antwoorden op je telefoon blijven. Voor universiteiten, voor bedrijven, en de app.",
-  orgDescription: "Een wekelijkse welzijnscheck-in voor studenten, waarbij de antwoorden op de telefoon blijven. Geen medische dienst.",
+  ogDescription:
+    "Een korte wekelijkse check-in waarbij je antwoorden op je telefoon blijven. Voor universiteiten, voor bedrijven, en de app.",
+  orgDescription:
+    "Een wekelijkse welzijnscheck-in voor studenten, waarbij de antwoorden op de telefoon blijven. Geen medische dienst.",
   hero: {
     tags: ["Welzijn, op je toestel", "Gestart op de KU Leuven KICK Challenge 2026"],
     title: "Een rustige wekelijkse check-in. Je antwoorden blijven op je telefoon.",
     lead: "CalmCampus is een korte check-in voor studenten, gebouwd rond privacy. We zijn een klein studententeam en we staan nog aan het begin. Kies waar je wilt beginnen.",
   },
+  /** Heading of the three cards, read by screen readers only. */
+  startHeading: "Waar wil je beginnen?",
   cards: {
     universities: {
       title: "Voor universiteiten",
@@ -35,7 +39,11 @@ const nl: typeof en = {
     title: "Antwoorden blijven op de telefoon.",
     lead: "Geen accounts en geen analytics. Niets over een individuele persoon komt bij een universiteit of een werkgever terecht.",
     items: [
-      { icon: "phone", title: "Alleen op het toestel", text: "Antwoorden op de check-in worden op de telefoon bewaard." },
+      {
+        icon: "phone",
+        title: "Alleen op het toestel",
+        text: "Antwoorden op de check-in worden op de telefoon bewaard.",
+      },
       { icon: "lock", title: "Geen analytics", text: "Geen trackers en geen advertentienetwerken." },
       { icon: "check", title: "Welzijn, geen diagnose", text: "CalmCampus stelt geen diagnose en behandelt niet." },
     ],

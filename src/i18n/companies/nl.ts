@@ -102,8 +102,16 @@ const nl: typeof en = {
         title: "Geen dashboard voor de werkgever",
         text: "Geen individuele resultaten, geen teamgemiddelden, geen gebruiksrapporten. Niets over wie dan ook komt bij de werkgever of bij ons terecht.",
       },
-      { icon: "lock", title: "Geen accounts, geen analytics", text: "Geen naam, werkmail of login. Geen trackers en geen advertentienetwerken." },
-      { icon: "trash", title: "Gewist wanneer zij dat willen", text: "Eén knop verwijdert op elk moment alle antwoorden en instellingen van de telefoon." },
+      {
+        icon: "lock",
+        title: "Geen accounts, geen analytics",
+        text: "Geen naam, werkmail of login. Geen trackers en geen advertentienetwerken.",
+      },
+      {
+        icon: "trash",
+        title: "Gewist wanneer zij dat willen",
+        text: "Eén knop verwijdert op elk moment alle antwoorden en instellingen van de telefoon.",
+      },
     ],
     foot: "Die afweging is echt: je zou gebruik of resultaten niet via de app zelf kunnen meten. Een pilot zou op andere manieren lessen trekken, zoals hieronder beschreven.",
   },
