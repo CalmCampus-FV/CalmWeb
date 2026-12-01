@@ -319,3 +319,11 @@ p { text-wrap: pretty; }
 
 /* Link to the web demo under the app steps */
 .demo-note { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; font-size: 15px; color: var(--neutral-800); }
+
+/* Page transitions between pages of the site (CSS only, no script): the page cross-fades and the
+   header stays in place. Browsers without support simply load the next page. Off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .nav { view-transition-name: site-header; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+}
