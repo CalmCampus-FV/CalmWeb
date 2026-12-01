@@ -141,7 +141,9 @@ const jsonld = {
           <tbody role="rowgroup">
             {t.how.results.rows.map((r) => (
               <tr role="row">
-                <td role="cell">{r.yes}</td>
+                <th scope="row" role="rowheader">
+                  {r.yes}
+                </th>
                 <td role="cell" data-label={t.how.results.cellLabels[0]}>
                   {r.message}
                 </td>

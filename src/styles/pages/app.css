@@ -1,14 +1,5 @@
 /* The app page only: loaded after site.css, every rule scoped to body.page-app. */
 
-/* Focus ring with at least 3:1 contrast on every background of this page
-   (the shared terracotta ring is 2.7:1 on the dark section and 1.5:1 on the contact section). */
-.page-app main :focus-visible {
-  outline-color: var(--terracotta-700);
-}
-.page-app .section-dark :focus-visible,
-.page-app .contact :focus-visible {
-  outline-color: var(--cream);
-}
 .page-app .product-stage .phone-screen {
   min-height: 470px;
 }
