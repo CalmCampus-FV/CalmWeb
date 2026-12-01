@@ -1,0 +1,205 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/pages/app.css";
+import Icon from "../../components/Icon.astro";
+import Cite from "../../components/Cite.astro";
+import strings from "../../i18n/app";
+import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
+
+export const getStaticPaths = () => langPaths(strings);
+const { lang } = Astro.props as { lang: Locale };
+const t = strings[lang]!;
+const site = "https://calmcampus.app";
+
+/** A paragraph that may cite research: text pieces and { cite, label } links. */
+type Part = string | { cite: number; label: string };
+const parts = (p: readonly Part[]) => p;
+
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: t.title,
+  description: t.description,
+  url: site + href(lang, "/app/"),
+  inLanguage: lang,
+  isPartOf: { "@id": `${site}/#website` },
+};
+---
+<Base lang={lang} path="/app/" languages={languagesOf(strings)} page="app" title={t.title} description={t.description} ogDescription={t.ogDescription} jsonld={jsonld}>
+  <section class="hero">
+    <div class="circle circle-sage c1" aria-hidden="true"></div>
+    <div class="circle circle-terra c2" aria-hidden="true"></div>
+    <div class="circle circle-ring c3" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-tags">
+          <span class="tag tag-sage">{t.hero.tags[0]}</span>
+          <span class="tag tag-terra">{t.hero.tags[1]}</span>
+        </div>
+        <h1>{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+        <div class="hero-ctas">
+          <a href="#how" class="btn btn-primary">{t.hero.ctaHow}</a>
+          <a href="#data" class="btn btn-secondary">{t.hero.ctaData}</a>
+        </div>
+        <p class="hero-note"><Icon name="clock" /> {t.hero.note}</p>
+      </div>
+      <div class="hero-visual" role="img" aria-label={t.hero.phone.label}>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top">
+              <img src="/assets/brand/first-sprout-mark-color.svg" alt="" width="22" height="22">
+              <span class="phone-step">{t.hero.phone.step}</span>
+            </div>
+            <div class="phone-progress"><i></i><i></i><i></i><i></i></div>
+            <div class="phone-q">{t.hero.phone.question}</div>
+            <div class="phone-scale"><span>{t.hero.phone.yes}</span><span>{t.hero.phone.no}</span></div>
+            <div class="phone-skip">{t.hero.phone.skip}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.how.label}</div>
+        <h2>{t.how.title}</h2>
+        <p class="lead">{t.how.lead}</p>
+      </div>
+      <div class="product-grid">
+        <div class="product-stage" role="img" aria-label={t.how.phone.label}>
+          <div class="circle circle-sage c1" aria-hidden="true"></div>
+          <div class="circle circle-terra c2" aria-hidden="true"></div>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-top">
+                <img src="/assets/brand/first-sprout-mark-color.svg" alt="" width="22" height="22">
+                <span class="phone-step">{t.how.phone.step}</span>
+              </div>
+              <span class="app-pill">{t.how.phone.pill}</span>
+              <div class="phone-q">{t.how.phone.question}</div>
+              <p class="app-result-body">{t.how.phone.body}</p>
+              <span class="app-result-btn">{t.how.phone.button}</span>
+              <p class="app-result-saved"><Icon name="lock" /> {t.how.phone.saved}</p>
+            </div>
+          </div>
+        </div>
+        <ol class="steps">
+          {t.how.steps.map((s) => (
+            <li><div><h3>{s.title}</h3><p>{s.text}</p></div></li>
+          ))}
+        </ol>
+      </div>
+
+      <h3 class="app-subhead" id="results">{t.how.results.title}</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr>{t.how.results.head.map((h) => <th>{h}</th>)}</tr></thead>
+          <tbody>
+            {t.how.results.rows.map((r) => (
+              <tr><td>{r.yes}</td><td data-label={t.how.results.cellLabels[0]}>{r.message}</td><td data-label={t.how.results.cellLabels[1]}>{r.suggests}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="pilot-foot">{t.how.results.foot}</p>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="data">
+    <div class="circle circle-ring c1" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.data.label}</div>
+        <h2>{t.data.title}</h2>
+        <p class="lead">{t.data.lead}</p>
+      </div>
+      <div class="privacy-grid">
+        {t.data.items.map((item) => (
+          <div class="privacy-item"><Icon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p></div>
+        ))}
+      </div>
+      <p class="app-dark-note">{parts(t.data.note).map((p) => typeof p === "string" ? <Fragment set:html={localize(p, lang)} /> : <Cite id={p.cite} label={p.label} lang={lang} />)}</p>
+    </div>
+  </section>
+
+  <section class="section" id="limits">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.limits.label}</div>
+        <h2>{t.limits.title}</h2>
+        <p class="lead">{t.limits.lead}</p>
+      </div>
+      <div class="pilot-grid">
+        <div class="panel panel-sage">
+          <h3>{t.limits.does.title}</h3>
+          <ul>
+            {t.limits.does.items.map((item) => <li><Icon name="check" /><span>{item}</span></li>)}
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>{t.limits.doesNot.title}</h3>
+          <ul class="app-not">
+            {t.limits.doesNot.items.map((item) => <li><Icon name="x" /><span>{item}</span></li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="app-help" role="note">
+        <Icon name="buoy" />
+        <div>
+          <h3>{t.limits.help.title}</h3>
+          <p>{t.limits.help.text}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand" id="availability">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.availability.label}</div>
+        <h2>{t.availability.title}</h2>
+      </div>
+      <div class="pilot-grid">
+        <div class="panel">
+          <h3>{t.availability.when.title}</h3>
+          <p><Fragment set:html={localize(t.availability.when.text, lang)} /></p>
+        </div>
+        <div class="panel panel-sage">
+          <h3>{t.availability.demo.title}</h3>
+          <p>{t.availability.demo.text}</p>
+          <a href={t.availability.demo.url} class="btn btn-secondary btn-sm">{t.availability.demo.cta} <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.faq.label}</div>
+        <h2>{t.faq.title}</h2>
+      </div>
+      <div class="app-faq">
+        {t.faq.items.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{parts(item.a).map((p) => typeof p === "string" ? <Fragment set:html={localize(p, lang)} /> : <Cite id={p.cite} label={p.label} lang={lang} />)}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="circle c1" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="label">{t.contact.label}</div>
+      <h2>{t.contact.title}</h2>
+      <p class="lead">{t.contact.lead}</p>
+      <a href="mailto:contact@calmcampus.app" class="btn btn-cream"><Icon name="mail" /> contact@calmcampus.app</a>
+    </div>
+  </section>
+</Base>

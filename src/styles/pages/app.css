@@ -12,6 +12,10 @@
 .page-app .app-dark-note { margin-top: 40px; font-size: 16px; color: var(--sage-200); max-width: 70ch; }
 .page-app .app-dark-note a { color: var(--cream); }
 .page-app .app-dark-note a:hover { color: var(--sage-200); }
+/* Citations here read as plain text links, not the small bold .ev-cite style used elsewhere. */
+.page-app .app-dark-note .ev-cite, .page-app .app-faq .ev-cite { display: inline; padding: 0; font-size: inherit; font-weight: inherit; }
+.page-app .app-faq .ev-cite { color: var(--terracotta-700); }
+.page-app .app-faq .ev-cite:hover { color: var(--terracotta-800); }
 .page-app .app-not li svg { color: var(--terracotta-700); }
 .page-app .app-help { margin-top: 24px; display: grid; grid-template-columns: 40px 1fr; gap: 20px; padding: 32px 40px; border-radius: 28px; border: 2px solid var(--terracotta); background: var(--terracotta-100); }
 .page-app .app-help > svg { width: 36px; height: 36px; color: var(--terracotta-700); }
