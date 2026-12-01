@@ -7,7 +7,8 @@ const nl: typeof en = {
   description:
     "De principes waarop CalmCampus gebouwd is: antwoorden blijven op je telefoon, geen accounts, geen analytics, welzijn en geen diagnose. Er zijn nog geen resultaten.",
   ogTitle: "Impactrapport van CalmCampus",
-  ogDescription: "De principes waarop CalmCampus gebouwd is, en wat we graag zouden testen. Er zijn nog geen resultaten.",
+  ogDescription:
+    "De principes waarop CalmCampus gebouwd is, en wat we graag zouden testen. Er zijn nog geen resultaten.",
   hero: {
     tags: ["Impactrapport", "Bijgewerkt in november 2026"],
     title: "Onze inzet voor welzijn.",
@@ -23,7 +24,10 @@ const nl: typeof en = {
         terra: false,
         title: "Bewust op je telefoon",
         text: "Antwoorden op de check-in worden op het toestel bewaard. De app heeft geen server om ze naartoe te sturen.",
-        bullets: ["Antwoorden worden op de telefoon bewaard", "Je hebt geen account, naam of e-mailadres nodig om de app te gebruiken"],
+        bullets: [
+          "Antwoorden worden op de telefoon bewaard",
+          "Je hebt geen account, naam of e-mailadres nodig om de app te gebruiken",
+        ],
       },
       {
         icon: "shield",
@@ -44,7 +48,11 @@ const nl: typeof en = {
         terra: true,
         title: "Welzijn, geen diagnose",
         text: "Wij zijn studenten, geen zorgprofessionals. CalmCampus stelt geen diagnose en behandelt niet.",
-        bullets: ["Eenvoudige, rustige bewoording", "Geen medisch hulpmiddel", "We raden je sterk aan om met een arts of je studentenondersteuning te praten"],
+        bullets: [
+          "Eenvoudige, rustige bewoording",
+          "Geen medisch hulpmiddel",
+          "We raden je sterk aan om met een arts of je studentenondersteuning te praten",
+        ],
       },
       {
         icon: "activity",
@@ -65,12 +73,36 @@ const nl: typeof en = {
     lead: "Alles wat de eerste versie verwerkt, staat hier, met de plek waar het bewaard wordt.",
     columns: { signal: "Gegeven", why: "Waarom", where: "Waar het staat", status: "Status" },
     rows: [
-      { signal: "Antwoorden op de check-in", why: "Je ja- of nee-antwoorden op de wekelijkse vragen", where: "Bewaard op je telefoon", status: "Op je telefoon", ok: true },
-      { signal: "Naam, e-mailadres of account", why: "Niet nodig", where: "Niet verzameld", status: "Nooit verzameld", ok: false },
+      {
+        signal: "Antwoorden op de check-in",
+        why: "Je ja- of nee-antwoorden op de wekelijkse vragen",
+        where: "Bewaard op je telefoon",
+        status: "Op je telefoon",
+        ok: true,
+      },
+      {
+        signal: "Naam, e-mailadres of account",
+        why: "Niet nodig",
+        where: "Niet verzameld",
+        status: "Nooit verzameld",
+        ok: false,
+      },
       { signal: "Locatie", why: "Niet nodig", where: "Niet verzameld", status: "Nooit verzameld", ok: false },
-      { signal: "Contacten of agenda", why: "Niet nodig", where: "Niet verzameld", status: "Nooit verzameld", ok: false },
+      {
+        signal: "Contacten of agenda",
+        why: "Niet nodig",
+        where: "Niet verzameld",
+        status: "Nooit verzameld",
+        ok: false,
+      },
       { signal: "Advertentie-ID’s", why: "Niet nodig", where: "Niet verzameld", status: "Nooit verzameld", ok: false },
-      { signal: "Analytics of crashrapporten", why: "Niet nodig", where: "Niet verzameld", status: "Nooit verzameld", ok: false },
+      {
+        signal: "Analytics of crashrapporten",
+        why: "Niet nodig",
+        where: "Niet verzameld",
+        status: "Nooit verzameld",
+        ok: false,
+      },
     ],
   },
   measure: {
@@ -80,8 +112,14 @@ const nl: typeof en = {
     items: [
       { title: "Betrokkenheid", text: "Houden mensen de check-in vol, en waardoor stoppen ze?" },
       { title: "Welzijn", text: "Wat verandert er over een semester, in vergelijking met een vergelijkingsgroep?" },
-      { title: "Ondersteuning bereiken", text: "Maakt de app ondersteuning makkelijker of moeilijker bereikbaar? Dat weten we nog niet." },
-      { title: "Veiligheid", text: "Hoe vaak voelt iemand zich slechter na een check-in, en hoe zouden we dat moeten opvolgen?" },
+      {
+        title: "Ondersteuning bereiken",
+        text: "Maakt de app ondersteuning makkelijker of moeilijker bereikbaar? Dat weten we nog niet.",
+      },
+      {
+        title: "Veiligheid",
+        text: "Hoe vaak voelt iemand zich slechter na een check-in, en hoe zouden we dat moeten opvolgen?",
+      },
     ],
     foot: 'Er is niets gepland en er zijn nog geen resultaten. Lees ons <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">onderzoeksdossier (in het Engels)</a> voor het onderzoek hierachter.',
   },

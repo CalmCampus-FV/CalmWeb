@@ -1,6 +1,15 @@
+# Weekly update PRs into dev: npm packages (grouped, so one PR per week) and GitHub Actions.
+# CI (type check, build, site check, browser tests, Lighthouse) shows whether an update is safe.
 version: 2
 updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: dev
+    schedule: { interval: weekly, day: monday }
+    groups:
+      astro: { patterns: ["astro", "@astrojs/*", "prettier-plugin-astro"] }
+      tooling: { patterns: ["*"], exclude-patterns: ["astro", "@astrojs/*", "prettier-plugin-astro"] }
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: monthly
+    target-branch: dev
+    schedule: { interval: weekly, day: monday }

@@ -21,7 +21,7 @@ Open an issue first for anything larger than a typo, a broken link or a source c
 ```bash
 npm install
 npm run dev      # the site, http://localhost:3400
-npm run verify   # type check, build and site check; CI runs the same
+npm run verify   # formatting, type check, build, site check and browser tests; CI runs the same
 ```
 
 Check every page at phone width and at desktop width, with the keyboard, in each language.

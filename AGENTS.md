@@ -11,14 +11,16 @@ Astro, static output (`dist/`), built by Vercel. No client-side framework.
 - `src/layouts/Base.astro` (head, header, footer), `src/components/` (`Header`, `Footer`, `Icon`, `Cite`), `src/lib/sources.ts` (reads `research/index.csv`).
 - `src/styles/`: `tokens.css`, `site.css` (shared), `pages/<page>.css`. `public/`: served as is (`assets/` with brand, fonts, `icons.svg`; `evidence-dossier.pdf`; `robots.txt`). The sitemap is generated.
 - `research/`: `index.csv` (one row per cited source), `NOTES.md`, `research_log.md`, `download_papers.sh` (`papers/` is gitignored). The dossier PDF itself is `public/evidence-dossier.pdf`.
-- `scripts/check-site.py`: checks the built site. `vercel.json`: build, redirects, headers (CSP).
+- `scripts/check-site.py`: checks the built site. `tests/site.spec.ts`: Playwright browser tests (every page and language, 3 widths, CSP, axe accessibility, menu, language switcher). `lighthouserc.json`: Lighthouse thresholds. `.github/dependabot.yml`: weekly update PRs into `dev`. `vercel.json`: build, redirects, headers (CSP).
 
 ## Commands
 
 ```bash
 npm install
 npm run dev      # http://localhost:3400
-npm run verify   # astro check + build + scripts/check-site.py; run before pushing, CI runs the same
+npm run verify   # prettier, astro check, build, scripts/check-site.py, Playwright tests; run before pushing
+npm run format   # Prettier
+npm run lighthouse  # Lighthouse on dist/ (CI also runs it)
 ```
 
 ## Branches

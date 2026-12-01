@@ -23,7 +23,17 @@ const jsonld = {
   isPartOf: { "@id": `${site}/#website` },
 };
 ---
-<Base lang={lang} path="/universities/" languages={languagesOf(strings)} page="universities" title={t.title} description={t.description} ogDescription={t.ogDescription} jsonld={jsonld}>
+
+<Base
+  lang={lang}
+  path="/universities/"
+  languages={languagesOf(strings)}
+  page="universities"
+  title={t.title}
+  description={t.description}
+  ogDescription={t.ogDescription}
+  jsonld={jsonld}
+>
   <section class="hero">
     <div class="circle circle-sage c1" aria-hidden="true"></div>
     <div class="circle circle-terra c2" aria-hidden="true"></div>
@@ -37,21 +47,35 @@ const jsonld = {
         <h1>{t.hero.title}</h1>
         <p class="lead">{t.hero.lead}</p>
         <div class="hero-ctas">
-          <a href="#contact" class="btn btn-primary">{t.hero.ctaCall} <Icon name="arrow" /></a>
-          <a href="#previews" class="btn btn-secondary">{t.hero.ctaPreview}</a>
+          <a href="#contact" class="btn btn-primary">
+            {t.hero.ctaCall} <Icon name="arrow" />
+          </a>
+          <a href="#previews" class="btn btn-secondary">
+            {t.hero.ctaPreview}
+          </a>
         </div>
-        <p class="hero-note"><Icon name="lock" /> {t.hero.note}</p>
+        <p class="hero-note">
+          <Icon name="lock" /> {t.hero.note}
+        </p>
       </div>
       <div class="hero-visual" role="img" aria-label={t.hero.phone.label}>
         <div class="phone">
           <div class="phone-screen">
             <div class="phone-top">
-              <img src="/assets/brand/first-sprout-mark-color.svg" alt="" width="22" height="22">
+              <img src="/assets/brand/first-sprout-mark-color.svg" alt="" width="22" height="22" />
               <span class="phone-step">{t.hero.phone.step}</span>
             </div>
-            <div class="phone-progress"><i></i><i class="done"></i><i></i><i></i></div>
+            <div class="phone-progress">
+              <i></i>
+              <i class="done"></i>
+              <i></i>
+              <i></i>
+            </div>
             <div class="phone-q">{t.hero.phone.question}</div>
-            <div class="phone-scale"><span>{t.hero.phone.yes}</span><span>{t.hero.phone.no}</span></div>
+            <div class="phone-scale">
+              <span>{t.hero.phone.yes}</span>
+              <span>{t.hero.phone.no}</span>
+            </div>
             <div class="phone-skip">{t.hero.phone.skip}</div>
           </div>
         </div>
@@ -70,7 +94,9 @@ const jsonld = {
       <div class="cards">
         {t.why.cards.map((card) => (
           <div class="card">
-            <div class:list={["icon", { terra: card.terra }]}><Icon name={card.icon} /></div>
+            <div class:list={["icon", { terra: card.terra }]}>
+              <Icon name={card.icon} />
+            </div>
             <h3>{card.title}</h3>
             <p>{card.text}</p>
           </div>
@@ -89,7 +115,11 @@ const jsonld = {
       </div>
       <div class="privacy-grid">
         {t.privacy.items.map((item) => (
-          <div class="privacy-item"><Icon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p></div>
+          <div class="privacy-item">
+            <Icon name={item.icon} />
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
         ))}
       </div>
     </div>
@@ -107,7 +137,9 @@ const jsonld = {
           <h3>{t.previews.main.title}</h3>
           <p>{t.previews.main.text}</p>
         </div>
-        <a href={t.previews.main.url} class="btn btn-primary">{t.previews.main.cta} <Icon name="arrow" /></a>
+        <a href={t.previews.main.url} class="btn btn-primary">
+          {t.previews.main.cta} <Icon name="arrow" />
+        </a>
       </div>
       <h3 class="sub">{t.previews.institutionsTitle}</h3>
       <p class="preview-note">{t.previews.institutionsNote}</p>
@@ -116,7 +148,13 @@ const jsonld = {
           <li class="card">
             <h4>{inst.name}</h4>
             <p>{inst.text}</p>
-            {inst.wrap ? <div><Fragment set:html={localize(inst.links, lang)} /></div> : <Fragment set:html={localize(inst.links, lang)} />}
+            {inst.wrap ? (
+              <div>
+                <Fragment set:html={localize(inst.links, lang)} />
+              </div>
+            ) : (
+              <Fragment set:html={localize(inst.links, lang)} />
+            )}
           </li>
         ))}
       </ul>
@@ -129,7 +167,10 @@ const jsonld = {
         <div class="label">{t.research.label}</div>
         <h2>{t.research.title}</h2>
         <p class="lead">{t.research.lead}</p>
-        <a href="/evidence-dossier.pdf" class="btn btn-primary dossier-btn" target="_blank" rel="noopener">{t.research.dossier}<span class="sr"> {c.opensInNewTab}</span> <Icon name="arrow" /></a>
+        <a href="/evidence-dossier.pdf" class="btn btn-primary dossier-btn" target="_blank" rel="noopener">
+          {t.research.dossier}
+          <span class="sr"> {c.opensInNewTab}</span> <Icon name="arrow" />
+        </a>
         <p class="dossier-meta">{t.research.dossierMeta}</p>
       </div>
 
@@ -153,7 +194,10 @@ const jsonld = {
           <h3>{t.research.claims.title}</h3>
           <ul>
             {t.research.claims.items.map((item) => (
-              <li><Icon name="check" /><span>{item}</span></li>
+              <li>
+                <Icon name="check" />
+                <span>{item}</span>
+              </li>
             ))}
           </ul>
         </div>
@@ -162,7 +206,10 @@ const jsonld = {
           <p class="plan-note">{t.research.plan.note}</p>
           <ul>
             {t.research.plan.items.map((item) => (
-              <li><Icon name="check" /><span set:html={localize(item, lang)} /></li>
+              <li>
+                <Icon name="check" />
+                <span set:html={localize(item, lang)} />
+              </li>
             ))}
           </ul>
           <p class="plan-note">{t.research.plan.closing}</p>
@@ -181,14 +228,22 @@ const jsonld = {
       <div class="pilot-grid pilot-plan">
         <ol class="steps">
           {t.working.steps.map((step) => (
-            <li><div><h3>{step.title}</h3><p>{step.text}</p></div></li>
+            <li>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
           ))}
         </ol>
         <div class="panel panel-sage">
           <h3>{t.working.gets.title}</h3>
           <ul>
             {t.working.gets.items.map((item) => (
-              <li><Icon name={item.icon} /><span set:html={localize(item.text, lang)} /></li>
+              <li>
+                <Icon name={item.icon} />
+                <span set:html={localize(item.text, lang)} />
+              </li>
             ))}
           </ul>
         </div>
@@ -210,7 +265,9 @@ const jsonld = {
           </div>
         ))}
       </div>
-      <a href="mailto:contact@calmcampus.app" class="btn btn-cream"><Icon name="mail" /> contact@calmcampus.app</a>
+      <a href="mailto:contact@calmcampus.app" class="btn btn-cream">
+        <Icon name="mail" /> contact@calmcampus.app
+      </a>
     </div>
   </section>
 </Base>

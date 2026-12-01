@@ -67,9 +67,21 @@ export default {
       cellLabels: ["Message", "Suggests"],
       rows: [
         { yes: "None", message: "Steady", suggests: "Support is there whenever you want it." },
-        { yes: "One", message: "Worth a pause", suggests: "That is common. Talking it through often makes it lighter." },
-        { yes: "Two", message: "Worth a conversation", suggests: "A good moment to talk to someone before things build up." },
-        { yes: "Three or four", message: "Take care", suggests: "A doctor or your student support can look at the whole picture with you." },
+        {
+          yes: "One",
+          message: "Worth a pause",
+          suggests: "That is common. Talking it through often makes it lighter.",
+        },
+        {
+          yes: "Two",
+          message: "Worth a conversation",
+          suggests: "A good moment to talk to someone before things build up.",
+        },
+        {
+          yes: "Three or four",
+          message: "Take care",
+          suggests: "A doctor or your student support can look at the whole picture with you.",
+        },
       ],
       foot: "A skipped question never counts as a yes. If you skip all four, the app says that is fine and still shows the support options.",
     },
@@ -79,15 +91,31 @@ export default {
     title: "Your answers stay on your phone.",
     lead: "They are saved on your iPhone and nowhere else. We never receive them, and neither does a university or an employer.",
     items: [
-      { icon: "phone", title: "Saved on the phone", text: "Each answer is stored on your iPhone. There is no CalmCampus server that could hold a copy." },
-      { icon: "lock", title: "No account, no tracking", text: "No sign-up, no analytics and no tracking. The app makes no network calls of its own." },
+      {
+        icon: "phone",
+        title: "Saved on the phone",
+        text: "Each answer is stored on your iPhone. There is no CalmCampus server that could hold a copy.",
+      },
+      {
+        icon: "lock",
+        title: "No account, no tracking",
+        text: "No sign-up, no analytics and no tracking. The app makes no network calls of its own.",
+      },
       {
         icon: "shield",
         title: "Links only when you tap",
         text: "The app only goes outside itself when you tap a support link, a phone number or an email button. Nothing from CalmCampus is attached.",
       },
-      { icon: "bell", title: "A local reminder", text: "The weekly reminder is scheduled on the phone. There is no push server." },
-      { icon: "trash", title: "Delete everything", text: "One button in About removes every answer and setting stored on the phone." },
+      {
+        icon: "bell",
+        title: "A local reminder",
+        text: "The weekly reminder is scheduled on the phone. There is no push server.",
+      },
+      {
+        icon: "trash",
+        title: "Delete everything",
+        text: "One button in About removes every answer and setting stored on the phone.",
+      },
     ],
     note: [
       "Why this matters: many mental health apps share what people type. One study found that 33 of 36 popular apps for depression and quitting smoking sent data to third parties, often without saying so (",
@@ -143,11 +171,15 @@ export default {
     items: [
       {
         q: "Is this a test for burnout or depression?",
-        a: ["No. The four questions are about everyday things you can notice yourself. The result is a short message and a pointer to support, not a clinical assessment. Only a professional can tell you what is going on."],
+        a: [
+          "No. The four questions are about everyday things you can notice yourself. The result is a short message and a pointer to support, not a clinical assessment. Only a professional can tell you what is going on.",
+        ],
       },
       {
         q: "Can my university or my employer see my answers?",
-        a: ["No. Your answers are saved on your phone and are never sent anywhere, so nobody else can see them: not us, not a university, not an employer. Choosing your institution in the app only changes which student services it shows you."],
+        a: [
+          "No. Your answers are saved on your phone and are never sent anywhere, so nobody else can see them: not us, not a university, not an employer. Choosing your institution in the app only changes which student services it shows you.",
+        ],
       },
       {
         q: "What about iPhone backups?",
@@ -185,15 +217,21 @@ export default {
       },
       {
         q: "Has it been shown to help?",
-        a: ['Not yet. CalmCampus has not been tested, and we do not know whether it helps. The <a href="/report/">impact report</a> sets out what we would like to find out.'],
+        a: [
+          'Not yet. CalmCampus has not been tested, and we do not know whether it helps. The <a href="/report/">impact report</a> sets out what we would like to find out.',
+        ],
       },
       {
         q: "I work at a company. Is the app for me?",
-        a: ['The app is written for students, and there is no workplace version yet. See <a href="/companies/">For companies</a> for what we are exploring with employers.'],
+        a: [
+          'The app is written for students, and there is no workplace version yet. See <a href="/companies/">For companies</a> for what we are exploring with employers.',
+        ],
       },
       {
         q: "Which languages and phones?",
-        a: ["English, French and Dutch. The app follows your phone's language, and you can change it in About. The first version is for iPhone only."],
+        a: [
+          "English, French and Dutch. The app follows your phone's language, and you can change it in About. The first version is for iPhone only.",
+        ],
       },
     ],
   },

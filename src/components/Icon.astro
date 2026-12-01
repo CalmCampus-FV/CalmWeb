@@ -1,6 +1,11 @@
 ---
 // A Lucide icon from the shared sprite (public/assets/icons.svg). name is the symbol id without "i-".
-interface Props { name: string }
+interface Props {
+  name: string;
+}
 const { name } = Astro.props;
 ---
-<svg class="ico" aria-hidden="true"><use href={`/assets/icons.svg#i-${name}`} /></svg>
+
+<svg class="ico" aria-hidden="true">
+  <use href={`/assets/icons.svg#i-${name}`} />
+</svg>

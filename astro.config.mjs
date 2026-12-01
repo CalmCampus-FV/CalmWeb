@@ -10,7 +10,5 @@ export default defineConfig({
   build: { format: "directory", inlineStylesheets: "never" },
   vite: { build: { assetsInlineLimit: 0 } },
   devToolbar: { enabled: false },
-  integrations: [
-    sitemap({ i18n: { defaultLocale: "en", locales: { en: "en", fr: "fr", nl: "nl" } } }),
-  ],
+  integrations: [sitemap({ i18n: { defaultLocale: "en", locales: { en: "en", fr: "fr", nl: "nl" } } })],
 });

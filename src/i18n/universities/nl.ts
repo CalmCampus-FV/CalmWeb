@@ -7,7 +7,8 @@ const nl: typeof en = {
   title: "CalmCampus voor universiteiten",
   description:
     "Voor universiteiten: een korte wekelijkse welzijnscheck-in waarbij de antwoorden op de telefoon blijven, het onderzoek erachter en hoe we graag met studentendiensten zouden samenwerken.",
-  ogDescription: "Een korte wekelijkse check-in waarbij de antwoorden op de telefoon blijven. Onderzoek, privacy en een gesprek van 20 minuten.",
+  ogDescription:
+    "Een korte wekelijkse check-in waarbij de antwoorden op de telefoon blijven. Onderzoek, privacy en een gesprek van 20 minuten.",
   hero: {
     tags: ["Voor universiteiten", "Gestart op de KU Leuven KICK Challenge 2026"],
     title: "Een korte wekelijkse check-in die de antwoorden van studenten privé houdt.",
@@ -31,7 +32,12 @@ const nl: typeof en = {
     lead: "Er is ondersteuning, maar veel studenten die ze nodig hebben, komen er nooit terecht. Jongeren noemen als redenen het vaakst het stigma, niet herkennen wat er aan de hand is en het liever alleen willen oplossen. We willen uitzoeken of een heel lichte, private check-in daarbij helpt.",
     cite: { source: 9, label: "Gulliver et al., <em>BMC Psychiatry</em>, 2010" },
     cards: [
-      { icon: "clock", terra: false, title: "Licht genoeg om vol te houden", text: "Vier ja-of-neevragen, één keer per week, in minder dan een minuut. Elke vraag kun je overslaan." },
+      {
+        icon: "clock",
+        terra: false,
+        title: "Licht genoeg om vol te houden",
+        text: "Vier ja-of-neevragen, één keer per week, in minder dan een minuut. Elke vraag kun je overslaan.",
+      },
       {
         icon: "users",
         terra: true,
@@ -51,9 +57,21 @@ const nl: typeof en = {
     title: "Antwoorden blijven op de telefoon.",
     lead: "Privacy zit in de manier waarop de app gebouwd is, niet in een zin in een privacybeleid. Wat een student aan CalmCampus vertelt, is voor de student zelf. Het wordt nooit iets wat een universiteit, of ons team, kan opzoeken.",
     items: [
-      { icon: "phone", title: "Alleen op het toestel", text: "Antwoorden op de check-in worden op de telefoon van de student bewaard. Er is geen server die ze bijhoudt." },
-      { icon: "shield", title: "Geen accounts", text: "Je hebt geen naam, e-mailadres of login nodig om de app te gebruiken." },
-      { icon: "lock", title: "Geen analytics", text: "Geen trackers en geen advertentienetwerken. Niets over een individuele student komt bij de universiteit terecht." },
+      {
+        icon: "phone",
+        title: "Alleen op het toestel",
+        text: "Antwoorden op de check-in worden op de telefoon van de student bewaard. Er is geen server die ze bijhoudt.",
+      },
+      {
+        icon: "shield",
+        title: "Geen accounts",
+        text: "Je hebt geen naam, e-mailadres of login nodig om de app te gebruiken.",
+      },
+      {
+        icon: "lock",
+        title: "Geen analytics",
+        text: "Geen trackers en geen advertentienetwerken. Niets over een individuele student komt bij de universiteit terecht.",
+      },
       {
         icon: "activity",
         title: "Telefoonsignalen: optioneel",
@@ -204,7 +222,10 @@ const nl: typeof en = {
     lead: "Er is niets gepland en geen enkele instelling heeft ergens mee ingestemd. CalmCampus is gestart op de KU Leuven KICK Challenge 2026; daar is het idee ontstaan, het is geen steunbetuiging van de universiteit. Als we samenwerken, volgen we deze volgorde.",
     steps: [
       { title: "Probeer een preview", text: "Ongeveer vijf minuten in een browser, voordat we praten." },
-      { title: "Een gesprek van 20 minuten", text: "Wat studentendiensten al doen, en waar een lichte check-in zou kunnen passen, of niet." },
+      {
+        title: "Een gesprek van 20 minuten",
+        text: "Wat studentendiensten al doen, en waar een lichte check-in zou kunnen passen, of niet.",
+      },
       {
         title: "Aanpassen, en elke tekst nalezen",
         text: "De naam van je universiteit, de taal (Engels, Frans of Nederlands) en jullie ondersteuningsdiensten. Je team leest elke tekst na voordat een student hem ziet.",
@@ -213,12 +234,18 @@ const nl: typeof en = {
         title: "Eerst ethiek en gegevensbescherming",
         text: "We bekijken ethiek, privacy en gegevensbescherming samen en spreken de onderzoeksvragen af, nog voor er studenten bij betrokken worden.",
       },
-      { title: "Testen met studenten", text: "Daarna delen we wat we vinden, met jullie en publiek, ook resultaten die niet in ons voordeel uitvallen." },
+      {
+        title: "Testen met studenten",
+        text: "Daarna delen we wat we vinden, met jullie en publiek, ook resultaten die niet in ons voordeel uitvallen.",
+      },
     ],
     gets: {
       title: "Wat je universiteit krijgt, en wat niet",
       items: [
-        { icon: "check", text: "Een check-in onder de naam van je universiteit, die studenten naar jullie eigen ondersteuningsdiensten verwijst." },
+        {
+          icon: "check",
+          text: "Een check-in onder de naam van je universiteit, die studenten naar jullie eigen ondersteuningsdiensten verwijst.",
+        },
         { icon: "check", text: "De bevindingen van wat we samen testen, openlijk gedeeld." },
         {
           icon: "eye",
@@ -232,9 +259,18 @@ const nl: typeof en = {
     title: "Een gesprek van 20 minuten is genoeg om te beginnen.",
     lead: "Schrijf ons en we zoeken een moment. We beantwoorden elk bericht.",
     cards: [
-      { title: "Studentendiensten", text: "Welzijnsmedewerkers, studentenbegeleiders en studentendecanen: vertel ons hoe ondersteuning bij jullie instelling werkt." },
-      { title: "Onderzoekers", text: "Werk je rond welzijn van studenten, ethiek of privacy? We horen graag je kijk op onze onderzoeksvragen." },
-      { title: "Studenten", text: "Wil je de app proberen zodra hij klaar is, of ons vertellen wat zou helpen? Vertel ons over je studentenleven." },
+      {
+        title: "Studentendiensten",
+        text: "Welzijnsmedewerkers, studentenbegeleiders en studentendecanen: vertel ons hoe ondersteuning bij jullie instelling werkt.",
+      },
+      {
+        title: "Onderzoekers",
+        text: "Werk je rond welzijn van studenten, ethiek of privacy? We horen graag je kijk op onze onderzoeksvragen.",
+      },
+      {
+        title: "Studenten",
+        text: "Wil je de app proberen zodra hij klaar is, of ons vertellen wat zou helpen? Vertel ons over je studentenleven.",
+      },
     ],
   },
 };

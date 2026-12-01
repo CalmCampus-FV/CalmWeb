@@ -5,13 +5,17 @@ const fr: typeof en = {
   title: "CalmCampus : un bilan hebdomadaire tout en douceur, pensé pour rester privé",
   description:
     "CalmCampus est un court bilan de bien-être hebdomadaire pour les étudiants, conçu pour que les réponses restent sur le téléphone. Pour les universités, pour les entreprises, et l’app.",
-  ogDescription: "Un court bilan hebdomadaire dont les réponses restent sur votre téléphone. Pour les universités, pour les entreprises, et l’app.",
-  orgDescription: "Un bilan de bien-être hebdomadaire pour les étudiants, dont les réponses restent sur le téléphone. Ce n’est pas un service médical.",
+  ogDescription:
+    "Un court bilan hebdomadaire dont les réponses restent sur votre téléphone. Pour les universités, pour les entreprises, et l’app.",
+  orgDescription:
+    "Un bilan de bien-être hebdomadaire pour les étudiants, dont les réponses restent sur le téléphone. Ce n’est pas un service médical.",
   hero: {
     tags: ["Bien-être, sur le téléphone", "Né au KU Leuven KICK Challenge 2026"],
     title: "Un bilan hebdomadaire tout en douceur. Vos réponses restent sur votre téléphone.",
     lead: "CalmCampus est un court bilan pour les étudiants, pensé autour de la vie privée. Nous sommes une petite équipe d’étudiants, et le projet n’en est qu’à ses débuts. Choisissez par où vous souhaitez commencer.",
   },
+  /** Heading of the three cards, read by screen readers only. */
+  startHeading: "Par où souhaitez-vous commencer ?",
   cards: {
     universities: {
       title: "Pour les universités",
@@ -34,9 +38,17 @@ const fr: typeof en = {
     title: "Les réponses restent sur le téléphone.",
     lead: "Pas de compte, pas d’outil d’analyse. Rien de ce qui concerne une personne ne parvient à une université ou à un employeur.",
     items: [
-      { icon: "phone", title: "Uniquement sur l’appareil", text: "Les réponses aux bilans sont enregistrées sur le téléphone." },
+      {
+        icon: "phone",
+        title: "Uniquement sur l’appareil",
+        text: "Les réponses aux bilans sont enregistrées sur le téléphone.",
+      },
       { icon: "lock", title: "Pas d’outil d’analyse", text: "Pas de traceurs, pas de régies publicitaires." },
-      { icon: "check", title: "Du bien-être, pas un diagnostic", text: "CalmCampus ne diagnostique ni ne traite quoi que ce soit." },
+      {
+        icon: "check",
+        title: "Du bien-être, pas un diagnostic",
+        text: "CalmCampus ne diagnostique ni ne traite quoi que ce soit.",
+      },
     ],
   },
   report: {

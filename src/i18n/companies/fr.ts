@@ -100,8 +100,16 @@ const fr: typeof en = {
         title: "Pas de tableau de bord pour l’employeur",
         text: "Pas de résultats individuels, pas de moyennes d’équipe, pas de rapports d’utilisation. Rien de ce qui concerne qui que ce soit ne parvient à l’employeur, ni à nous.",
       },
-      { icon: "lock", title: "Pas de compte, pas d’outil d’analyse", text: "Pas de nom, d’e-mail professionnel ni d’identifiant. Pas de traceurs, pas de régies publicitaires." },
-      { icon: "trash", title: "Supprimé quand on le décide", text: "Un seul bouton efface toutes les réponses et tous les réglages du téléphone, à tout moment." },
+      {
+        icon: "lock",
+        title: "Pas de compte, pas d’outil d’analyse",
+        text: "Pas de nom, d’e-mail professionnel ni d’identifiant. Pas de traceurs, pas de régies publicitaires.",
+      },
+      {
+        icon: "trash",
+        title: "Supprimé quand on le décide",
+        text: "Un seul bouton efface toutes les réponses et tous les réglages du téléphone, à tout moment.",
+      },
     ],
     foot: "Le compromis est réel : vous ne pourriez mesurer ni l’utilisation ni les résultats à partir de l’app elle-même. Un pilote apprendrait par d’autres moyens, décrits plus bas.",
   },
