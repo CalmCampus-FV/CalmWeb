@@ -1,0 +1,20 @@
+// Header, footer and other text shared by every page.
+export default {
+  homeLabel: "CalmCampus home",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  nav: {
+    universities: "For universities",
+    companies: "For companies",
+    app: "The app",
+    report: "Impact report",
+  },
+  getInTouch: "Get in touch",
+  language: "Language",
+  footerLabel: "Footer",
+  evidenceDossier: "Evidence dossier",
+  /** Shown in the footer of every page. It must keep all four points: students, not medical professionals; no diagnosis or treatment; see a doctor or student support; emergency services. */
+  disclaimer:
+    "We are students, not medical professionals. CalmCampus does not diagnose or treat anything. We strongly suggest speaking to a doctor or student support if you are struggling. If you need help right now, please contact your local emergency services.",
+  opensInNewTab: "(opens in a new tab)",
+};
