@@ -47,6 +47,31 @@ export default {
     lead: "The principles CalmCampus is built on, what data the first version uses, and what we would like to test. There are no results yet.",
     cta: "Read the impact report",
   },
+  team: {
+    label: "The team",
+    title: "The people behind CalmCampus.",
+    lead: "Two students who started CalmCampus at the KU Leuven KICK Challenge 2026.",
+    people: [
+      {
+        name: "Florian Braùn",
+        role: "Co-founder · Product and engineering",
+        study: "Engineering Technology",
+        url: "https://braunf.com",
+        site: "braunf.com",
+        initials: "FB",
+        tone: "sage",
+      },
+      {
+        name: "Hélène David",
+        role: "Co-founder · Business and partnerships",
+        study: "Economics and Business",
+        url: "https://helene-david.com",
+        site: "helene-david.com",
+        initials: "HD",
+        tone: "terra",
+      },
+    ],
+  },
   contact: {
     label: "Get in touch",
     title: "Let us talk.",
