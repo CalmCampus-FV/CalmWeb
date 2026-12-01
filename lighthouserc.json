@@ -9,9 +9,17 @@
         "http://localhost/app/",
         "http://localhost/report/",
         "http://localhost/fr/",
-        "http://localhost/nl/"
+        "http://localhost/fr/universities/",
+        "http://localhost/fr/companies/",
+        "http://localhost/fr/app/",
+        "http://localhost/fr/report/",
+        "http://localhost/nl/",
+        "http://localhost/nl/universities/",
+        "http://localhost/nl/companies/",
+        "http://localhost/nl/app/",
+        "http://localhost/nl/report/"
       ],
-      "numberOfRuns": 3,
+      "numberOfRuns": 2,
       "settings": {
         "preset": "desktop"
       }

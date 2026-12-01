@@ -10,9 +10,9 @@ const who = { id: 40, label: "World Health Organization, <em>Guidelines on menta
 const nl: typeof en = {
   title: "CalmTeams by CalmCampus",
   description:
-    "Voor HR-, people- en welzijnsverantwoordelijken: een private wekelijkse check-in waarbij de antwoorden op de telefoon van de medewerker blijven en de werkgever niets ziet. Het onderzoek, het privacyontwerp en hoe een eerste pilot eruit zou kunnen zien. Er bestaat nog geen versie voor de werkvloer.",
+    "Voor HR en welzijn: kan een private wekelijkse check-in medewerkers helpen? Antwoorden blijven op de telefoon, de werkgever ziet niets. Nog geen versie voor de werkvloer.",
   ogDescription:
-    "Een private wekelijkse check-in voor medewerkers, waarbij de werkgever niets ziet. Het onderzoek, het privacyontwerp en hoe een eerste pilot eruit zou kunnen zien. Er bestaat nog geen versie voor de werkvloer.",
+    "Kan een private wekelijkse check-in je medewerkers helpen? Het onderzoek, het privacyontwerp en hoe een eerste pilot eruit zou kunnen zien. Er bestaat nog geen versie voor de werkvloer.",
   hero: {
     tags: ["CalmTeams by CalmCampus", "Eerste gesprekken, nog geen versie voor de werkvloer"],
     title: "Kan een korte wekelijkse check-in je medewerkers helpen?",
@@ -66,7 +66,7 @@ const nl: typeof en = {
     steps: [
       {
         title: "Een korte check-in",
-        text: "Vier ja-of-neevragen over de afgelopen week, bijvoorbeeld over slaap, energie en contact met anderen. Het duurt minder dan een minuut, en elke vraag kun je overslaan.",
+        text: "Vier ja-of-neevragen over de afgelopen week, bijvoorbeeld over slaap, moeite om aan dingen te beginnen en mensen of plannen uit de weg gaan. Het duurt minder dan een minuut, en elke vraag kun je overslaan.",
       },
       {
         title: "Eén volgende stap",
@@ -85,7 +85,8 @@ const nl: typeof en = {
         "<strong>Dezelfde privacy.</strong> Het privacyontwerp hieronder zou voor een werkgever niet veranderen.",
       ],
     },
-    foot: 'De app is er voor iPhone, in het Engels, Frans en Nederlands. Hij staat nog niet in de App Store. Je kunt de check-in voor studenten proberen in een <a href="https://uni.calmcampus.app/demo/">browserdemo (in het Engels of Frans)</a>, die kan afwijken van de app.',
+    foot: "De app is er voor iPhone, in het Engels, Frans en Nederlands. Hij staat nog niet in de App Store. De browserdemo van de check-in voor studenten is in het Engels of Frans en kan afwijken van de app.",
+    demo: "Probeer de check-in voor studenten in je browser",
   },
   privacy: {
     label: "Privacy",
@@ -113,6 +114,10 @@ const nl: typeof en = {
         text: "Eén knop verwijdert op elk moment alle antwoorden en instellingen van de telefoon.",
       },
     ],
+    backup: {
+      text: "Eén eerlijke kanttekening: als iemand een back-up van zijn iPhone maakt, neemt Apple de gegevens van apps daarin op. CalmCampus krijgt nooit een kopie.",
+      cite: { id: 37, label: "Apple Support" },
+    },
     foot: "Die afweging is echt: je zou gebruik of resultaten niet via de app zelf kunnen meten. Een pilot zou op andere manieren lessen trekken, zoals hieronder beschreven.",
   },
   research: {
@@ -121,13 +126,13 @@ const nl: typeof en = {
     lead: "Digitale welzijnsprogramma’s kunnen mensen op het werk een beetje helpen. De meeste apps verliezen hun gebruikers snel, en veel apps delen gegevens die ze niet zouden mogen delen. CalmCampus is rond die bevindingen ontworpen, maar is zelf nog niet getest.",
     dossier: "Lees het onderzoeksdossier (pdf, Engels)",
     dossierMeta:
-      'Het dossier behandelt onze 35 bronnen over studenten en apps. De bronnen over werk op deze pagina staan in onze <a href="https://github.com/CalmCampus-FV/CalmWeb/blob/main/research/index.csv" target="_blank" rel="noopener">bronnenlijst</a> en komen in de volgende versie van het dossier.',
+      "Het dossier behandelt onze 35 bronnen over studenten en apps. De bronnen over werk op deze pagina zijn gelinkt vanuit elke kaart hieronder en komen in de volgende versie van het dossier.",
     work: {
       title: "Wat digitale ondersteuning op het werk kan doen",
       evidence: [
         {
           stat: "g = 0,37",
-          text: "In 21 studies verbeterden online psychologische programma’s op het werk het welzijn (g = 0,37) en de effectiviteit op het werk (g = 0,25). Dat waren volledige programma’s, vaak met begeleiding. CalmCampus is veel lichter, dus deze resultaten gelden er niet voor.",
+          text: "In 21 studies verbeterden online psychologische programma’s op het werk het welzijn (g = 0,37) en de effectiviteit op het werk (g = 0,25). Dat waren volledige psychologische programma’s. CalmCampus is veel lichter, dus deze resultaten gelden er niet voor.",
           cite: { id: 38, label: "Carolan et al., <em>J. Medical Internet Research</em>, 2017" },
         },
         {
@@ -147,11 +152,11 @@ const nl: typeof en = {
         },
         {
           stat: "3,3%",
-          text: "van de gebruikers van apps voor mentale gezondheid was in gegevens uit de praktijk na 30 dagen nog actief. Daarom is de check-in wekelijks en duurt hij minder dan een minuut, en daarom is mensen betrokken houden het eerste wat we zouden willen meten.",
+          text: "Bij 93 apps voor mentale gezondheid was na 30 dagen een mediaan van 3,3% van de gebruikers nog actief. Daarom is de check-in wekelijks en duurt hij minder dan een minuut, en daarom is mensen betrokken houden het eerste wat we zouden willen meten.",
           cite: { id: 31, label: "Baumel et al., <em>J. Medical Internet Research</em>, 2019" },
         },
         {
-          stat: "Eerst het werk zelf",
+          stat: "Het werk zelf",
           text: "De WHO raadt werkgevers aan om rechtstreeks aan de werkomstandigheden te werken, via organisatorische veranderingen en opleiding voor leidinggevenden en werknemers. Een app vervangt daar niets van.",
           cite: who,
         },
@@ -198,7 +203,7 @@ const nl: typeof en = {
       },
       {
         title: "Vrijwillig gebruik",
-        text: "Medewerkers die het willen proberen, installeren de app. Niemand krijgt de vraag of ze dat gedaan hebben, of hoe het ging.",
+        text: "Medewerkers die het willen proberen, installeren de app op hun eigen telefoon. Niemand krijgt de vraag of ze dat gedaan hebben, of hoe het ging.",
       },
       {
         title: "Leren zonder antwoorden te zien",
@@ -208,7 +213,7 @@ const nl: typeof en = {
     get: {
       title: "Wat je zou krijgen",
       items: [
-        "Een check-in die medewerkers naar de ondersteuning verwijst waar je al voor betaalt.",
+        "Een check-in die medewerkers verwijst naar de ondersteuning die je al aanbiedt.",
         "Eerlijke feedback van de medewerkers die ervoor kozen de vragenlijst in te vullen.",
         "Inspraak in de vraag of er een versie voor medewerkers komt, en hoe.",
       ],
@@ -237,7 +242,11 @@ const nl: typeof en = {
       },
       {
         title: "Privacy en vertegenwoordigers van het personeel",
-        text: 'Wil je eerst het privacyontwerp bekijken? Vraag ons gerust alles. De <a href="https://github.com/CalmCampus-FV/CalmApp" target="_blank" rel="noopener">code van de app is openbaar</a>.',
+        text: "Wil je eerst het privacyontwerp bekijken? Vraag ons gerust alles. De code van de app is openbaar.",
+        link: {
+          href: "https://github.com/CalmCampus-FV/CalmApp",
+          label: "Bekijk de code van de app op GitHub (Engelstalig)",
+        },
       },
     ],
   },

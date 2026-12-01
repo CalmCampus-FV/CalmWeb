@@ -3,6 +3,7 @@ import type en from "./en";
 
 const fr: typeof en = {
   homeLabel: "Accueil CalmCampus",
+  skipToContent: "Aller au contenu",
   menuOpen: "Ouvrir le menu",
   menuClose: "Fermer le menu",
   nav: {

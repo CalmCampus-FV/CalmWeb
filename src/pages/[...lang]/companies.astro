@@ -4,11 +4,13 @@ import "../../styles/pages/companies.css";
 import Icon from "../../components/Icon.astro";
 import Cite from "../../components/Cite.astro";
 import strings from "../../i18n/companies";
+import common from "../../i18n/common";
 import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
 
 export const getStaticPaths = () => langPaths(strings);
 const { lang } = Astro.props as { lang: Locale };
 const t = strings[lang]!;
+const c = common[lang] ?? common.en;
 const site = "https://calmcampus.app";
 
 const jsonld = {
@@ -135,9 +137,12 @@ const jsonld = {
           </ul>
         </div>
       </div>
-      <p class="pilot-foot">
-        <Fragment set:html={localize(t.how.foot, lang)} />
-      </p>
+      <div class="cc-demo">
+        <p class="pilot-foot">{t.how.foot}</p>
+        <a href="https://uni.calmcampus.app/demo/" class="btn btn-secondary btn-sm">
+          {t.how.demo} <Icon name="arrow" />
+        </a>
+      </div>
     </div>
   </section>
 
@@ -158,6 +163,9 @@ const jsonld = {
           </div>
         ))}
       </div>
+      <p class="cc-dark-foot">
+        {t.privacy.backup.text} <Cite id={t.privacy.backup.cite.id} label={t.privacy.backup.cite.label} lang={lang} />
+      </p>
       <p class="cc-dark-foot">{t.privacy.foot}</p>
     </div>
   </section>
@@ -170,16 +178,15 @@ const jsonld = {
         <p class="lead">{t.research.lead}</p>
         <a href="/evidence-dossier.pdf" class="btn btn-primary dossier-btn" target="_blank" rel="noopener">
           {t.research.dossier} <Icon name="arrow" />
+          <span class="sr"> {c.opensInNewTab}</span>
         </a>
-        <p class="dossier-meta">
-          <Fragment set:html={localize(t.research.dossierMeta, lang)} />
-        </p>
+        <p class="dossier-meta">{t.research.dossierMeta}</p>
       </div>
 
       {[t.research.work, t.research.design].map((group) => (
         <Fragment>
           <h3 class="sub">{group.title}</h3>
-          <div class="evidence">
+          <div class:list={["evidence", { "cc-three": group.evidence.length === 3 }]}>
             {group.evidence.map((ev) => (
               <article class="ev">
                 <div class="ev-stat ev-word">{ev.stat}</div>
@@ -281,13 +288,17 @@ const jsonld = {
       <div class="label">{t.contact.label}</div>
       <h2>{t.contact.title}</h2>
       <p class="lead">{t.contact.lead}</p>
-      <div class="contact-cards">
+      <div class="contact-cards cc-three">
         {t.contact.cards.map((card) => (
           <div class="contact-card">
             <h3>{card.title}</h3>
-            <p>
-              <Fragment set:html={localize(card.text, lang)} />
-            </p>
+            <p>{card.text}</p>
+            {card.link && (
+              <a class="cc-card-link" href={card.link.href} target="_blank" rel="noopener">
+                {card.link.label} <Icon name="arrow" />
+                <span class="sr"> {c.opensInNewTab}</span>
+              </a>
+            )}
           </div>
         ))}
       </div>

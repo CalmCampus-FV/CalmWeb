@@ -1,0 +1,129 @@
+/* Home page (hub): the team section. Every rule is scoped to body.page-hub. */
+
+body.page-hub .people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 880px;
+}
+
+body.page-hub .person {
+  --tone: var(--sage);
+  --tone-fill: var(--sage-700);
+  --tone-text: var(--sage-700);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 36px 32px 32px;
+  background: var(--cream);
+  border-radius: 28px;
+}
+body.page-hub .person-terra {
+  --tone: var(--terracotta);
+  --tone-fill: var(--terracotta-aa);
+  --tone-text: var(--terracotta-700);
+}
+
+/* A large faint ring in the corner of each card, echoing the brand circles. */
+body.page-hub .person::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  right: -110px;
+  top: -120px;
+  border: 2px solid var(--tone);
+  border-radius: 50%;
+  opacity: 0.3;
+}
+
+/* Monogram: initials in a filled circle, with an offset ring that settles into place on hover. */
+body.page-hub .person-mark {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 0 8px 18px 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tone-fill);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+body.page-hub .person-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--tone);
+  border-radius: 50%;
+  transform: translate(8px, 8px);
+}
+
+body.page-hub .person h3 {
+  margin: 0;
+}
+body.page-hub .person-role {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tone-text);
+}
+body.page-hub .person-study {
+  font-size: 16px;
+  color: var(--neutral-800);
+  margin-bottom: 14px;
+}
+body.page-hub .person-link {
+  margin-top: auto;
+}
+body.page-hub .person-link svg {
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.page-hub .person,
+  body.page-hub .person-mark::after,
+  body.page-hub .person::before,
+  body.page-hub .person-link svg {
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  body.page-hub .person:hover,
+  body.page-hub .person:focus-within {
+    transform: translateY(-3px);
+  }
+  body.page-hub .person:hover .person-mark::after,
+  body.page-hub .person:focus-within .person-mark::after {
+    transform: translate(0, 0);
+  }
+  body.page-hub .person:hover::before,
+  body.page-hub .person:focus-within::before {
+    transform: scale(1.08);
+  }
+  body.page-hub .person-link:hover svg,
+  body.page-hub .person-link:focus-visible svg {
+    transform: rotate(-45deg) translateX(3px);
+  }
+}
+
+@media (max-width: 640px) {
+  body.page-hub .people {
+    grid-template-columns: 1fr;
+  }
+  body.page-hub .person {
+    padding: 28px 24px 24px;
+  }
+  body.page-hub .person-mark {
+    width: 80px;
+    height: 80px;
+    font-size: 30px;
+  }
+}

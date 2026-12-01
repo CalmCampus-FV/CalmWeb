@@ -4,8 +4,9 @@
 export default {
   title: "CalmCampus for universities",
   description:
-    "For universities: a short weekly wellbeing check-in where answers stay on the phone, the research behind it, and how we would like to work with student services.",
-  ogDescription: "A short weekly check-in where answers stay on the phone. Research, privacy and a 20-minute call.",
+    "A weekly wellbeing check-in where answers stay on the student's phone: the research behind it, previews to try, and what a pilot would involve.",
+  ogDescription:
+    "A weekly check-in where answers stay on the phone. Previews, research, and what a pilot with student services would involve.",
   hero: {
     tags: ["For universities", "Began at the KU Leuven KICK Challenge 2026"],
     title: "A short weekly check-in that keeps students' answers private.",
@@ -57,7 +58,7 @@ export default {
       {
         icon: "phone",
         title: "On-device only",
-        text: "Check-in answers are stored on the student's phone. There is no server holding them.",
+        text: "Check-in answers are stored on the student's phone. There is no CalmCampus server that could hold a copy.",
       },
       { icon: "shield", title: "No accounts", text: "No name, email or login is needed to use the app." },
       {
@@ -67,8 +68,8 @@ export default {
       },
       {
         icon: "activity",
-        title: "Phone signals: optional",
-        text: "The first iPhone version uses check-in answers only. Signals such as sleep, shown in the previews, are optional, off by default and never leave the phone.",
+        title: "No phone data in version 1",
+        text: "The first iPhone version does not read health data, sleep, steps or location. Signals such as sleep appear only in the previews, as an idea to test: off by default and read only on the phone.",
       },
     ],
   },
@@ -79,7 +80,7 @@ export default {
     main: {
       title: "The general preview",
       text: 'A check-in for "your university", in English or French. Start here.',
-      cta: "Open the preview",
+      cta: "Open the general preview",
       url: "https://uni.calmcampus.app/demo/",
     },
     institutionsTitle: "Made for one institution to review",
@@ -95,14 +96,14 @@ export default {
       {
         name: "UNIL",
         text: "A French mockup of CalmCampus inside the existing UNIL Campus app. It is not the official app.",
-        links: '<a href="https://uni.calmcampus.app/unil/">Open the UNIL mockup</a>',
+        links: '<a href="https://uni.calmcampus.app/unil/" hreflang="fr">Open the UNIL mockup</a>',
         wrap: false,
       },
       {
         name: "Quivr",
         text: "The check-in inside the Dashboard of the Quivr student app, in Dutch. It is not a Quivr feature.",
         links:
-          '<a href="https://uni.calmcampus.app/quivr/" hreflang="nl">Open in Dutch</a> or <a href="https://uni.calmcampus.app/quivr/?lang=en">in English</a>',
+          '<a href="https://uni.calmcampus.app/quivr/" hreflang="nl">Open the Quivr preview in Dutch</a><a href="https://uni.calmcampus.app/quivr/?lang=en" hreflang="en">Open the Quivr preview in English</a>',
         wrap: true,
       },
     ],
@@ -110,7 +111,7 @@ export default {
   research: {
     label: "Research",
     title: "Built on research. Designed to be tested.",
-    lead: "We reviewed 35 studies and reports. The need is well documented. What is still open is whether CalmCampus itself helps anyone, and that is what we would like to test.",
+    lead: "Our evidence dossier reviews 35 studies and reports. The need is well documented. What is still open is whether CalmCampus itself helps anyone, and that is what we would like to test.",
     dossier: "Read the full evidence dossier (PDF)",
     dossierMeta:
       "16 pages for student services, ethics boards and researchers. Every source is linked and checked against its publisher or repository record.",

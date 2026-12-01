@@ -54,6 +54,31 @@ const nl: typeof en = {
     lead: "De principes waarop CalmCampus gebouwd is, welke gegevens de eerste versie gebruikt en wat we graag zouden testen. Er zijn nog geen resultaten.",
     cta: "Lees het impactrapport",
   },
+  team: {
+    label: "Het team",
+    title: "De mensen achter CalmCampus.",
+    lead: "Twee studenten die CalmCampus zijn begonnen op de KU Leuven KICK Challenge 2026.",
+    people: [
+      {
+        name: "Florian Braùn",
+        role: "Medeoprichter · Product en techniek",
+        study: "Industriële ingenieurswetenschappen",
+        url: "https://braunf.com",
+        site: "braunf.com",
+        initials: "FB",
+        tone: "sage",
+      },
+      {
+        name: "Hélène David",
+        role: "Medeoprichter · Business en partnerships",
+        study: "Economie en bedrijfskunde",
+        url: "https://helene-david.com",
+        site: "helene-david.com",
+        initials: "HD",
+        tone: "terra",
+      },
+    ],
+  },
   contact: {
     label: "Contact",
     title: "Laten we praten.",

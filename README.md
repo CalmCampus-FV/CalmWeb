@@ -77,7 +77,7 @@ CI runs on every PR and on pushes to `dev` and `main`:
 3. **The build** fails if a page cites a source that is not in `research/index.csv`.
 4. **`scripts/check-site.py`** checks the built pages: missing links or icons; anything loaded from another host; inline code the CSP would block; `lang` matching the folder and language alternates that exist; the disclaimer in each language; banned wording ("early signs", "stop burnout", "detect(s)" and their French and Dutch equivalents) and em dashes.
 5. **Browser tests** (`tests/site.spec.ts`, Playwright in Chromium) open every page in every language at 1280, 1000 and 390 pixels wide, with the production CSP. They fail on any console error, failed request or CSP violation; on sideways scrolling; on accessibility violations (axe, WCAG 2.2 A and AA); if the header wraps; or if the menu or the language switcher stops working.
-6. **Lighthouse** scores the main pages and fails when the median of 3 runs is below 90 for performance or below 100 for accessibility, best practices or SEO.
+6. **Lighthouse** scores all 15 pages (every language) and fails when the median of 2 runs is below 90 for performance or below 100 for accessibility, best practices or SEO.
 
 Every Monday, `scripts/check-sources.py` (workflow `Sources`) checks that every source in `research/index.csv` still resolves: DOIs against the DOI registry, other links directly. When one is broken it opens or updates an issue. Run it by hand with `python3 scripts/check-sources.py`.
 

@@ -57,6 +57,31 @@ const fr: typeof en = {
     lead: "Les principes sur lesquels repose CalmCampus, les données qu’utilise la première version et ce que nous aimerions évaluer. Il n’y a pas encore de résultats.",
     cta: "Lire le rapport d’impact",
   },
+  team: {
+    label: "L’équipe",
+    title: "Les personnes derrière CalmCampus.",
+    lead: "Deux étudiants qui ont lancé CalmCampus lors du KU Leuven KICK Challenge 2026.",
+    people: [
+      {
+        name: "Florian Braùn",
+        role: "Cofondateur · Produit et technique",
+        study: "Sciences de l’ingénieur industriel",
+        url: "https://braunf.com",
+        site: "braunf.com",
+        initials: "FB",
+        tone: "sage",
+      },
+      {
+        name: "Hélène David",
+        role: "Cofondatrice · Business et partenariats",
+        study: "Économie et gestion",
+        url: "https://helene-david.com",
+        site: "helene-david.com",
+        initials: "HD",
+        tone: "terra",
+      },
+    ],
+  },
   contact: {
     label: "Nous contacter",
     title: "Parlons-en.",
