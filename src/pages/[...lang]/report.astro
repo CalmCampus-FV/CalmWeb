@@ -82,25 +82,38 @@ const cols = t.data.columns;
         <p class="lead">{t.data.lead}</p>
       </div>
       <div class="table-wrap">
-        <table class="data-table">
+        {/* Explicit roles: on phones the cells are display: block, which makes Safari drop the table semantics. */}
+        <table class="data-table" role="table">
           <caption class="sr">{t.data.title}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{cols.signal}</th>
-              <th scope="col">{cols.why}</th>
-              <th scope="col">{cols.where}</th>
-              <th scope="col">{cols.status}</th>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">
+                {cols.signal}
+              </th>
+              <th scope="col" role="columnheader">
+                {cols.why}
+              </th>
+              <th scope="col" role="columnheader">
+                {cols.where}
+              </th>
+              <th scope="col" role="columnheader">
+                {cols.status}
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {t.data.rows.map((row) => (
-              <tr>
-                <th scope="row" data-label={cols.signal}>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-label={cols.signal}>
                   {row.signal}
                 </th>
-                <td data-label={cols.why}>{row.why}</td>
-                <td data-label={cols.where}>{row.where}</td>
-                <td data-label={cols.status}>
+                <td role="cell" data-label={cols.why}>
+                  {row.why}
+                </td>
+                <td role="cell" data-label={cols.where}>
+                  {row.where}
+                </td>
+                <td role="cell" data-label={cols.status}>
                   <span class:list={["status", row.ok ? "ok" : "no"]}>{row.status}</span>
                 </td>
               </tr>
