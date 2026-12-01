@@ -30,7 +30,7 @@ A second pass, made after the dossier was published, using sources that do not d
 - **Figures:** every number in the "sample/design" and "key finding" columns was searched for in the full text of the paper (PubMed Central XML or the PDF), for 29 of 35 sources. Everything was found. Differences were formatting only: Schuch's youth odds ratio (0.90) is printed as "AOR=0.90", and the RIVM report uses Dutch number format (27.446 students, 466.313 enrolled, "bijna 6 procent"; 27,446 / 466,313 = 5.9%).
 - **Sources read in full that earlier were only checked against abstracts:** Scott 2021 (PMC8651630) and Wang 2014 (StudentLife; Wayback copy of the author PDF: r = -0.360 for sleep duration, r = -0.403 for conversation frequency, 48 students, 10 weeks).
 - **Checked against abstracts only (paywalled):** Clement 2015, Hertenstein 2019 (OR 2.83 and 3.23, 13 studies), Melcher & Torous 2020, Liu 2026 (79 trials, 92 app conditions, adherence 61.8%, attrition 18.6% / 28.4%). All figures match.
-- **Website:** every percentage and large number on `docs/index.html` and `docs/report.html` appears in `research_log.md` or `index.csv`.
+- **Website:** every percentage and large number on `site/index.html` and `site/report.html` appears in `research_log.md` or `index.csv`.
 
 One open item: the RIVM report prints the DOI `10.21945/RIVM-2025-0106`, but it does not resolve at doi.org yet (404, handle not registered). It is cited as printed. The direct report link is https://www.rivm.nl/bibliotheek/rapporten/2025-0106.pdf. Re-test later and, if it stays unregistered, swap the URL in `index.csv` and the dossier.
 
@@ -59,3 +59,15 @@ The open-access types differ. Some are publisher open access (CC licences). Othe
 ## Logo
 
 The cover uses the supplied file `logos/svg/first-sprout-horizontal-color.svg` from the brand pack, unaltered: the colour version, which the brand guide gives as first choice on cream. It is 64 mm wide (minimum in print: 30 mm), with clear space well above the height of the "C".
+
+## Workplace sources, 30 November 2026
+
+Three sources (rows 38 to 40 in `index.csv`, claim area "i. Workplace mental health") were added for `site/companies/index.html`. They are **not in the dossier PDF yet**: the dossier (version 1.0, 35 sources) needs a new version that includes them, and the companies page says so.
+
+- **Carolan et al. 2017** (JMIR, doi:10.2196/jmir.7583): read through the Europe PMC REST record and full-text XML (PMC5550734, CC BY). The publisher page and the PMC web page refused automated access. All figures used (21 RCTs, g = 0.37 and 0.25) are in the abstract.
+- **EU-OSHA OSH Pulse 2022** (doi:10.2802/478476): every figure used (27%, Belgium 30%, Netherlands 28%, 46%, 50%, 58%, n = 27,250, EU27 n = 25,683) was checked in the full 51-page report PDF, including the country table for question C2 and the response breakdown for question E2. Not peer reviewed: a Flash Eurobarometer carried out by Ipsos for EU-OSHA.
+- **WHO guidelines on mental health at work 2022** (ISBN 9789240053052): the 15% and US$1 trillion figures were read on the WHO publication page (overview) and match the WHO/ILO news release of 28 September 2022. The current WHO fact sheet gives 16% (for 2023); the page cites the 2022 guideline figure with its year. No DOI.
+
+Existing rows reused on the companies page: Linardon 2024 (22), Huckvale 2019 (27), Baumel 2019 (31). They are general-population or app-level sources, not student-specific.
+
+Not used: the 12 billion lost working days figure (news release and fact sheet only, not in the guideline overview) and the 2025 OSH Pulse mental health figures (not checked).

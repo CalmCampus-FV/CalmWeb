@@ -1,6 +1,6 @@
 # Research evidence
 
-Backing for the claims on the website. Version 1.0 of the dossier is `CalmCampus-Evidence-Dossier.pdf` (also linked from the site's Research section).
+Backing for the claims on the website. Version 1.0 of the dossier is [`site/evidence-dossier.pdf`](../site/evidence-dossier.pdf), served at calmcampus.app/evidence-dossier.pdf and linked from the pages.
 
 - `index.csv`: all sources with DOI, design, key finding, limitations, verification status
 - `NOTES.md`: what was verified, what was left out, and why
