@@ -5,7 +5,7 @@ import type en from "./en";
 const fr: typeof en = {
   title: "L’app CalmCampus : un bilan hebdomadaire privé pour les étudiants",
   description:
-    "L’app CalmCampus pour iPhone : quatre questions par oui ou par non chaque semaine, toutes facultatives, et une piste vers du soutien. Les réponses restent sur le téléphone. Pas encore disponible.",
+    "L’app CalmCampus pour iPhone : quatre questions facultatives par semaine, et une piste vers du soutien. Les réponses restent sur le téléphone. Pas encore disponible.",
   ogDescription:
     "Un bilan hebdomadaire de quatre questions par oui ou par non, toutes facultatives. Les réponses restent sur votre téléphone. Bientôt disponible.",
   hero: {

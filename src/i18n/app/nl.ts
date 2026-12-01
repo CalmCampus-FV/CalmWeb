@@ -8,7 +8,7 @@ import type en from "./en";
 const nl: typeof en = {
   title: "De CalmCampus-app: een wekelijkse check-in voor studenten, privé op je telefoon",
   description:
-    "De CalmCampus-app voor iPhone: elke week vier ja-of-neevragen die je kunt overslaan, en een wegwijzer naar ondersteuning. Antwoorden blijven op de telefoon. Nog niet beschikbaar.",
+    "De CalmCampus-app voor iPhone: vier vragen per week, die je kunt overslaan, en een wegwijzer naar ondersteuning. Antwoorden blijven op je telefoon. Nog niet beschikbaar.",
   ogDescription:
     "Een wekelijkse check-in met vier ja-of-neevragen die je kunt overslaan. Je antwoorden blijven op je telefoon. Komt binnenkort.",
   hero: {
