@@ -10,7 +10,7 @@ const nl: typeof en = {
   ogDescription:
     "De principes waarop CalmCampus gebouwd is, en wat we graag zouden testen. Er zijn nog geen resultaten.",
   hero: {
-    tags: ["Impactrapport", "Bijgewerkt in november 2026"],
+    tags: ["Impactrapport", "Bijgewerkt in december 2026"],
     title: "Onze inzet voor welzijn.",
     lead: "Technologie hoort te werken voor wie ze gebruikt, niet op die persoon te teren. Dit zijn de principes waarop CalmCampus gebouwd is, welke gegevens de eerste versie gebruikt en wat we graag zouden testen. Er zijn nog geen resultaten.",
   },
@@ -75,7 +75,7 @@ const nl: typeof en = {
     rows: [
       {
         signal: "Antwoorden op de check-in",
-        why: "Je ja- of nee-antwoorden op de wekelijkse vragen",
+        why: "Om je resultaat van de week en je vorige weken te tonen",
         where: "Bewaard op je telefoon",
         status: "Op je telefoon",
         ok: true,
@@ -99,8 +99,8 @@ const nl: typeof en = {
       {
         signal: "Analytics of crashrapporten",
         why: "Niet nodig",
-        where: "Niet verzameld",
-        status: "Nooit verzameld",
+        where: "Niet ingebouwd in de app",
+        status: "Niet ingebouwd",
         ok: false,
       },
     ],

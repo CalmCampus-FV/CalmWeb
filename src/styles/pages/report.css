@@ -1,0 +1,25 @@
+/* The impact report only: loaded after site.css, every rule scoped to body.page-report. */
+
+/* Five principle cards: 3 + 2 on desktop, 2 + 2 + 1 (full width) on tablets, 1 column on phones. */
+.page-report #principles .cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.page-report #principles .card:last-child {
+  grid-column: 1 / -1;
+}
+@media (min-width: 960px) {
+  .page-report #principles .cards {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .page-report #principles .card {
+    grid-column: span 2;
+  }
+  .page-report #principles .card:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 600px) {
+  .page-report #principles .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
