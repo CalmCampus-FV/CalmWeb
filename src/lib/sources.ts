@@ -1,6 +1,6 @@
 // The research index (research/index.csv), read at build time.
 // Pages cite a source by its id; the build fails if the id is not in the index.
-import fs from "node:fs";
+import csv from "../../research/index.csv?raw";
 
 export interface Source {
   id: number;
@@ -33,7 +33,7 @@ function parseCsv(text: string): string[][] {
   return rows;
 }
 
-const [header, ...rows] = parseCsv(fs.readFileSync(new URL("../../research/index.csv", import.meta.url), "utf8"));
+const [header, ...rows] = parseCsv(csv);
 const col = (name: string) => {
   const i = header.indexOf(name);
   if (i < 0) throw new Error(`research/index.csv has no "${name}" column`);

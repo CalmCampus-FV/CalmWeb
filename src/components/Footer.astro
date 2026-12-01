@@ -1,8 +1,8 @@
 ---
 import common from "../i18n/common";
 import { href, type Locale } from "../i18n";
-interface Props { lang: Locale }
-const { lang } = Astro.props;
+interface Props { lang: Locale; work?: boolean }
+const { lang, work } = Astro.props;
 const t = common[lang]!;
 ---
 <footer class="footer">
@@ -16,6 +16,6 @@ const t = common[lang]!;
       <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">{t.evidenceDossier}</a>
       <a href={href(lang, "/report/")}>{t.nav.report}</a>
     </nav>
-    <p class="footer-copy" data-disclaimer>© 2026 CalmCampus. {t.disclaimer}</p>
+    <p class="footer-copy" data-disclaimer>© 2026 CalmCampus. {work ? t.disclaimerWork : t.disclaimer}</p>
   </div>
 </footer>
