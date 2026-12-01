@@ -1,4 +1,4 @@
-/* companies/index.html only: loaded after site.css, every rule scoped to body.page-companies. */
+/* The companies page only: loaded after site.css, every rule scoped to body.page-companies. */
 .page-companies .hero-visual {
   margin: 0;
 }
@@ -8,10 +8,49 @@
   font-size: 14px;
   color: var(--neutral-800);
 }
+
+/* Long single words ("hebdomadaire", "medewerkers") must fit a 320px screen. */
+@media (max-width: 430px) {
+  .page-companies .hero h1 {
+    font-size: clamp(36px, 11.5vw, 44px);
+  }
+}
+
+/* Card grids: no lone card on its own row. Four cards: 1, 2 or 4 columns. Three cards:
+   1 or 3 columns, or 2 with the last one spanning the row. */
+.page-companies #why .evidence,
+.page-companies .privacy-grid,
+.page-companies .cc-three {
+  grid-template-columns: minmax(0, 1fr);
+}
 .page-companies #why .evidence {
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   margin-bottom: 0;
 }
+@media (min-width: 560px) {
+  .page-companies #why .evidence,
+  .page-companies .privacy-grid,
+  .page-companies .cc-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page-companies .cc-three > :last-child:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 900px) {
+  .page-companies .cc-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .page-companies .cc-three > :last-child:nth-child(3) {
+    grid-column: auto;
+  }
+}
+@media (min-width: 1060px) {
+  .page-companies #why .evidence,
+  .page-companies .privacy-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .page-companies .cc-how {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -26,18 +65,82 @@
 .page-companies .cc-side .panel h3 {
   font-size: 26px;
 }
+@media (max-width: 920px) {
+  .page-companies .cc-how {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+/* Demo button under the "how it works" footnote */
+.page-companies .cc-demo {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+.page-companies .cc-demo .pilot-foot {
+  margin-top: 0;
+}
+.page-companies .cc-demo .btn {
+  white-space: normal;
+}
+.page-companies .ev-stat {
+  overflow-wrap: break-word;
+}
+
+/* Privacy (dark section) */
 .page-companies .cc-dark-foot {
   margin-top: 32px;
   font-size: 15px;
   color: var(--sage-200);
   max-width: 70ch;
 }
-.page-companies .contact-card a {
+.page-companies .cc-dark-foot + .cc-dark-foot {
+  margin-top: 12px;
+}
+.page-companies .section-dark .ev-cite {
+  color: var(--sage-200);
+}
+.page-companies .section-dark .ev-cite:hover {
+  color: var(--cream);
+}
+
+/* Contact cards: the link sits on its own line with a full-size tap target */
+.page-companies .contact-card {
+  display: flex;
+  flex-direction: column;
+}
+.page-companies .cc-card-link {
+  display: inline-block;
+  padding: 11px 0;
+  margin-top: auto;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
   color: var(--terracotta-700);
 }
-@media (max-width: 920px) {
-  .page-companies .cc-how {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+.page-companies .cc-card-link .ico {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  vertical-align: -2px;
+}
+.page-companies .contact-card p + .cc-card-link {
+  margin-top: 8px;
+}
+
+/* Tap targets of at least 44px on touch screens */
+@media (pointer: coarse) {
+  .page-companies .ev-cite {
+    padding: 11px 0;
   }
+}
+
+/* The shared .contact focus ring is cream for the terracotta background; links inside the
+   cream contact cards need the dark ring instead. */
+.page-companies .contact-card :focus-visible {
+  outline-color: var(--terracotta-700);
 }

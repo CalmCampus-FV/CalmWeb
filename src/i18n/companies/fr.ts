@@ -8,9 +8,9 @@ const who = { id: 40, label: "World Health Organization, <em>Guidelines on menta
 const fr: typeof en = {
   title: "CalmTeams by CalmCampus",
   description:
-    "Pour les responsables RH, du personnel et du bien-être : un bilan hebdomadaire privé dont les réponses restent sur le téléphone de l’employé, sans que l’employeur ne voie rien. La recherche, la protection de la vie privée et ce à quoi pourrait ressembler un premier projet pilote. Il n’existe pas encore de version pour le monde du travail.",
+    "Pour les RH et le bien-être : un bilan hebdomadaire privé pourrait-il aider le personnel ? Les réponses restent sur le téléphone, l’employeur ne voit rien. Pas encore de version pour le travail.",
   ogDescription:
-    "Un bilan hebdomadaire privé pour le personnel, dont l’employeur ne voit rien. La recherche, la protection de la vie privée et ce à quoi pourrait ressembler un premier projet pilote. Il n’existe pas encore de version pour le monde du travail.",
+    "Un bilan hebdomadaire privé pourrait-il aider votre personnel ? La recherche, la protection de la vie privée et ce à quoi pourrait ressembler un premier pilote. Il n’existe pas encore de version pour le travail.",
   hero: {
     tags: ["CalmTeams by CalmCampus", "Premiers échanges, pas encore de version pour le travail"],
     title: "Un court bilan hebdomadaire pourrait-il aider votre personnel ?",
@@ -20,9 +20,9 @@ const fr: typeof en = {
     note: "Pas de tableau de bord pour l’employeur. Vous ne verriez les réponses de personne, pas même des moyennes.",
     phone: {
       label:
-        "Un écran de bilan de l’app étudiante CalmCampus qui demande : Cette semaine, avez-vous moins bien dormi que d’habitude ? Avec les options Oui, Non et Passer cette question",
+        "Un écran de bilan de l’app étudiante CalmCampus qui demande : Cette semaine, ton sommeil a-t-il été moins bon que d’habitude ? Avec les options Oui, Non et Passer cette question",
       step: "Question 1 sur 4",
-      question: "Cette semaine, avez-vous moins bien dormi que d’habitude ?",
+      question: "Cette semaine, ton sommeil a⁠-⁠t⁠-⁠il été moins bon que d’habitude ?",
       yes: "Oui",
       no: "Non",
       skip: "Passer cette question",
@@ -51,7 +51,7 @@ const fr: typeof en = {
       },
       {
         stat: "15 %",
-        text: "des adultes en âge de travailler vivent avec un trouble mental à un moment donné. La dépression et l’anxiété coûtent à l’économie mondiale environ 1 000 milliards de dollars US par an, surtout en perte de productivité.",
+        text: "des adultes en âge de travailler vivent avec un trouble mental à un instant donné. La dépression et l’anxiété coûtent à l’économie mondiale environ 1 000 milliards de dollars US par an, surtout en perte de productivité.",
         cite: who,
       },
     ],
@@ -64,7 +64,7 @@ const fr: typeof en = {
     steps: [
       {
         title: "Un bilan court",
-        text: "Quatre questions par oui ou par non sur la semaine écoulée, par exemple sur le sommeil, l’énergie et les contacts avec les autres. Cela prend moins d’une minute, et chaque question peut être passée.",
+        text: "Quatre questions par oui ou par non sur la semaine écoulée, par exemple sur le sommeil, la difficulté à se mettre en route et le fait d’éviter des personnes ou des projets. Cela prend moins d’une minute, et chaque question peut être passée.",
       },
       {
         title: "Une piste pour la suite",
@@ -83,7 +83,8 @@ const fr: typeof en = {
         "<strong>La même vie privée.</strong> La protection de la vie privée décrite plus bas ne changerait pas pour un employeur.",
       ],
     },
-    foot: 'L’app est disponible pour iPhone, en anglais, en français et en néerlandais. Elle n’est pas encore sur l’App Store. Vous pouvez essayer le bilan étudiant dans une <a href="https://uni.calmcampus.app/demo/">démo dans le navigateur</a>, qui peut différer de l’app.',
+    foot: "L’app est disponible pour iPhone, en anglais, en français et en néerlandais. Elle n’est pas encore sur l’App Store. La démo du bilan étudiant dans le navigateur peut différer de l’app.",
+    demo: "Essayer le bilan étudiant dans le navigateur",
   },
   privacy: {
     label: "Vie privée",
@@ -111,6 +112,10 @@ const fr: typeof en = {
         text: "Un seul bouton efface toutes les réponses et tous les réglages du téléphone, à tout moment.",
       },
     ],
+    backup: {
+      text: "Une réserve, en toute honnêteté : si une personne sauvegarde son iPhone, Apple inclut les données des apps dans cette sauvegarde. CalmCampus n’en reçoit jamais de copie.",
+      cite: { id: 37, label: "Apple Support" },
+    },
     foot: "Le compromis est réel : vous ne pourriez mesurer ni l’utilisation ni les résultats à partir de l’app elle-même. Un pilote apprendrait par d’autres moyens, décrits plus bas.",
   },
   research: {
@@ -119,13 +124,13 @@ const fr: typeof en = {
     lead: "Les programmes numériques de bien-être peuvent aider un peu les personnes au travail. La plupart des apps perdent vite leurs utilisateurs, et beaucoup partagent des données qu’elles ne devraient pas. CalmCampus est conçu en tenant compte de ces constats, mais il n’a pas encore été évalué lui-même.",
     dossier: "Lire le dossier scientifique (PDF, en anglais)",
     dossierMeta:
-      'Le dossier couvre nos 35 sources sur les étudiants et les apps. Les sources sur le monde du travail citées sur cette page figurent dans notre <a href="https://github.com/CalmCampus-FV/CalmWeb/blob/main/research/index.csv" target="_blank" rel="noopener">index des sources</a> (en anglais) et seront ajoutées à sa prochaine version.',
+      "Le dossier couvre nos 35 sources sur les étudiants et les apps. Les sources sur le monde du travail citées sur cette page sont accessibles depuis chaque carte ci-dessous et seront ajoutées à sa prochaine version.",
     work: {
       title: "Ce que le soutien numérique au travail peut apporter",
       evidence: [
         {
           stat: "g = 0,37",
-          text: "Sur 21 essais, des programmes psychologiques en ligne proposés sur le lieu de travail ont amélioré le bien-être (g = 0,37) et l’efficacité au travail (g = 0,25). Il s’agissait de programmes complets, souvent accompagnés. CalmCampus est beaucoup plus léger, ces résultats ne s’appliquent donc pas à lui.",
+          text: "Sur 21 essais, des programmes psychologiques en ligne proposés sur le lieu de travail ont amélioré le bien-être (g = 0,37) et l’efficacité au travail (g = 0,25). Il s’agissait de programmes psychologiques complets. CalmCampus est beaucoup plus léger, ces résultats ne s’appliquent donc pas à lui.",
           cite: { id: 38, label: "Carolan et al., <em>J. Medical Internet Research</em>, 2017" },
         },
         {
@@ -145,11 +150,11 @@ const fr: typeof en = {
         },
         {
           stat: "3,3 %",
-          text: "des utilisateurs d’apps de santé mentale étaient encore actifs après 30 jours, d’après des données en conditions réelles. C’est pourquoi le bilan est hebdomadaire et prend moins d’une minute, et pourquoi l’engagement est la première chose que nous voudrions mesurer.",
+          text: "Sur 93 apps de santé mentale, en médiane, 3,3 % des utilisateurs étaient encore actifs après 30 jours. C’est pourquoi le bilan est hebdomadaire et prend moins d’une minute, et pourquoi l’engagement est la première chose que nous voudrions mesurer.",
           cite: { id: 31, label: "Baumel et al., <em>J. Medical Internet Research</em>, 2019" },
         },
         {
-          stat: "D’abord les conditions de travail",
+          stat: "Les conditions de travail",
           text: "L’OMS recommande aux employeurs d’agir directement sur les conditions de travail, par des changements dans l’organisation et des formations pour les managers et les travailleurs. Une app ne remplace rien de tout cela.",
           cite: who,
         },
@@ -196,7 +201,7 @@ const fr: typeof en = {
       },
       {
         title: "Une utilisation volontaire",
-        text: "Les membres du personnel qui veulent l’essayer l’installent. Personne ne leur demande s’ils l’ont fait, ni comment cela s’est passé.",
+        text: "Les membres du personnel qui veulent l’essayer l’installent sur leur propre téléphone. Personne ne leur demande s’ils l’ont fait, ni comment cela s’est passé.",
       },
       {
         title: "Apprendre sans voir les réponses",
@@ -206,7 +211,7 @@ const fr: typeof en = {
     get: {
       title: "Ce que vous obtiendriez",
       items: [
-        "Un bilan qui oriente le personnel vers le soutien que vous financez déjà.",
+        "Un bilan qui oriente le personnel vers le soutien que vous proposez déjà.",
         "Un retour honnête des membres du personnel qui ont choisi de répondre au questionnaire.",
         "Votre mot à dire sur l’opportunité de développer une version pour le personnel, et sur la manière de le faire.",
       ],
@@ -235,7 +240,11 @@ const fr: typeof en = {
       },
       {
         title: "Vie privée et représentants du personnel",
-        text: 'Vous voulez examiner la protection de la vie privée avant toute chose ? Posez-nous toutes vos questions. Le <a href="https://github.com/CalmCampus-FV/CalmApp" target="_blank" rel="noopener">code de l’app est public</a>.',
+        text: "Vous voulez examiner la protection de la vie privée avant toute chose ? Posez-nous toutes vos questions. Le code de l’app est public.",
+        link: {
+          href: "https://github.com/CalmCampus-FV/CalmApp",
+          label: "Lire le code de l’app sur GitHub (en anglais)",
+        },
       },
     ],
   },
