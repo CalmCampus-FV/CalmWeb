@@ -198,6 +198,13 @@ p {
 .nav-links a:hover {
   color: var(--terracotta-700);
 }
+/* Touch screens wide enough for the full header (tablets in landscape): taller tap areas, same layout. */
+@media (pointer: coarse) and (min-width: 1081px) {
+  .nav-links > li > a {
+    display: inline-block;
+    padding: 12px 0;
+  }
+}
 /* The page you are on is marked in the nav. */
 .nav-links a[aria-current="page"] {
   color: var(--terracotta-700);
