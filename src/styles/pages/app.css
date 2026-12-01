@@ -1,4 +1,14 @@
-/* app/index.html only: loaded after site.css, every rule scoped to body.page-app. */
+/* The app page only: loaded after site.css, every rule scoped to body.page-app. */
+
+/* Focus ring with at least 3:1 contrast on every background of this page
+   (the shared terracotta ring is 2.7:1 on the dark section and 1.5:1 on the contact section). */
+.page-app main :focus-visible {
+  outline-color: var(--terracotta-700);
+}
+.page-app .section-dark :focus-visible,
+.page-app .contact :focus-visible {
+  outline-color: var(--cream);
+}
 .page-app .product-stage .phone-screen {
   min-height: 470px;
 }
@@ -82,6 +92,9 @@
 }
 .page-app .app-faq .ev-cite:hover {
   color: var(--terracotta-800);
+}
+.page-app .app-demo-btn {
+  margin-top: 20px;
 }
 .page-app .app-not li svg {
   color: var(--terracotta-700);
@@ -167,5 +180,28 @@
   }
   .page-app .app-faq details p {
     padding-right: 0;
+  }
+}
+@media (max-width: 480px) {
+  /* Long French and Dutch words in the title must fit a 320px screen. */
+  .page-app .hero h1 {
+    font-size: min(44px, 12vw);
+  }
+  .page-app .hero-ctas .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .page-app .steps li {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .page-app .steps li::before {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  .page-app .product-stage {
+    padding: 40px 16px;
   }
 }
