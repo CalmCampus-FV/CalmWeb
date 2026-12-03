@@ -12,6 +12,16 @@
       "permanent": true
     },
     {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/(quivr|demo|epfl|unil)(/.*)?",
       "destination": "https://uni.calmcampus.app/$1$2",
       "permanent": true
