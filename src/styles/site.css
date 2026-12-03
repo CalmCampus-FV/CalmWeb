@@ -1367,3 +1367,14 @@ main:focus {
     margin-top: 24px;
   }
 }
+
+/* 404 page: the French and Dutch lines under the English text. */
+.notfound-other {
+  margin-top: 20px;
+  font-size: 16px;
+  color: var(--neutral-800);
+  max-width: 64ch;
+}
+.notfound-other:first-of-type {
+  margin-top: 40px;
+}

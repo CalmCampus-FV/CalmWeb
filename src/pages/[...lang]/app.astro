@@ -15,14 +15,37 @@ const site = "https://calmcampus.app";
 type Part = string | { cite: number; label: string };
 const parts = (p: readonly Part[]) => p;
 
+/** Plain text of an FAQ answer for structured data: tags removed, citations as their label. */
+const plain = (answer: readonly (readonly Part[] | Part)[]) =>
+  answer
+    .flat()
+    .map((p) => (typeof p === "string" ? p : p.label))
+    .join("")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
 const jsonld = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: t.title,
-  description: t.description,
-  url: site + href(lang, "/app/"),
-  inLanguage: lang,
-  isPartOf: { "@id": `${site}/#website` },
+  "@graph": [
+    {
+      "@type": "WebPage",
+      name: t.title,
+      description: t.description,
+      url: site + href(lang, "/app/"),
+      inLanguage: lang,
+      isPartOf: { "@id": `${site}/#website` },
+    },
+    {
+      "@type": "FAQPage",
+      inLanguage: lang,
+      mainEntity: t.faq.items.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: plain(item.a) },
+      })),
+    },
+  ],
 };
 ---
 

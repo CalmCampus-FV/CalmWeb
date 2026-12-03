@@ -119,6 +119,31 @@ for (const lang of LANGS) {
   }
 }
 
+test("a missing address gets the branded 404 page, kept out of search results", async ({ page }) => {
+  const response = await page.goto("/this-page-does-not-exist/");
+  expect(response?.status()).toBe(404);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await expect(page.locator('a[href="/fr/"]')).toBeVisible();
+  await expect(page.locator('a[href="/nl/"]')).toBeVisible();
+});
+
+test("structured data is valid on every page", async ({ page }) => {
+  for (const lang of LANGS) {
+    for (const path of PAGES) {
+      await page.goto(url(lang, path));
+      const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+      const types = blocks.flatMap((b) => {
+        const data = JSON.parse(b); // throws on invalid JSON
+        return (data["@graph"] ?? [data]).map((d: { "@type": string }) => d["@type"]);
+      });
+      if (path === "/") expect(types).toEqual(expect.arrayContaining(["Organization", "WebSite"]));
+      else expect(types, `${url(lang, path)} breadcrumb`).toContain("BreadcrumbList");
+      if (path === "/app/") expect(types).toContain("FAQPage");
+    }
+  }
+});
+
 test("old addresses are not pages (they redirect in vercel.json)", async ({ request }) => {
   for (const path of ["/report.html", "/quivr/", "/f/"]) {
     expect((await request.get(path)).status(), path).toBe(404);

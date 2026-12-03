@@ -6,7 +6,7 @@ const osha = { id: 39, label: "EU-OSHA, OSH Pulse (Flash Eurobarometer), 2022" }
 const who = { id: 40, label: "World Health Organization, <em>Guidelines on mental health at work</em>, 2022" };
 
 const fr: typeof en = {
-  title: "CalmTeams by CalmCampus",
+  title: "CalmTeams by CalmCampus : un bilan hebdomadaire privé pour le personnel",
   description:
     "Pour les RH et le bien-être : un bilan hebdomadaire privé pourrait-il aider le personnel ? Les réponses restent sur le téléphone, l’employeur ne voit rien. Pas encore de version pour le travail.",
   ogDescription:
