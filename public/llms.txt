@@ -1,0 +1,30 @@
+# CalmCampus
+
+> CalmCampus is a short weekly wellbeing check-in for university students, built so that answers stay on the student's phone. It was started by two students at the KU Leuven KICK Challenge 2026. It is a wellbeing tool, not a medical service: it does not diagnose or treat anything. The iPhone app is coming soon and is not available yet.
+
+Key facts:
+
+- The check-in is four yes or no questions once a week (sleep, planning, getting started, avoiding people or plans). Every question can be skipped.
+- Answers are stored on the phone only. No account, no analytics, no trackers. Nothing about an individual reaches a university or an employer.
+- The result is a short message and, when helpful, a pointer to student support services. It is not a score or a diagnosis.
+- The site is available in English, French (/fr/) and Dutch (/nl/).
+- Team: Florian Braùn (Engineering Technology) and Hélène David (Economics and Business).
+- Contact: contact@calmcampus.app
+
+## Pages
+
+- [Home](https://calmcampus.app/): what CalmCampus is and where to start
+- [For universities](https://calmcampus.app/universities/): for student services and researchers, the research behind it and how a pilot could work
+- [For companies (CalmTeams by CalmCampus)](https://calmcampus.app/companies/): an idea for a workplace version; no workplace version exists yet
+- [The app](https://calmcampus.app/app/): how the weekly check-in works, the four results, privacy and FAQ
+- [Impact report](https://calmcampus.app/report/): principles, what data the first version uses, and what we would like to test (there are no results yet)
+
+## Evidence
+
+- [Evidence dossier (PDF)](https://calmcampus.app/evidence-dossier.pdf): the published research the site's claims rely on
+- [Source code and research](https://github.com/CalmCampus-FV): GitHub organisation
+
+## Optional
+
+- [Français](https://calmcampus.app/fr/)
+- [Nederlands](https://calmcampus.app/nl/)

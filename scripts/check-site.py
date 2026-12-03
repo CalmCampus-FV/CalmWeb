@@ -11,6 +11,8 @@
    language alternate (hreflang) points at a page that exists.
 5. Wording: every page carries the disclaimer in its language; no banned wording and no em dashes
    in visible text.
+6. SEO: every page has a title, description and og:image; normal pages are indexable with the right
+   canonical address and are all in the sitemap; the 404 page is noindex; the sitemap lists no missing page.
 """
 import pathlib, re, sys
 
@@ -63,8 +65,25 @@ def resolves(page, ref):
 
 for page in pages:
     text = page.read_text()
-    if page.name != "index.html" or page.parent == dist / "_astro":
+    is404 = page == dist / "404.html"
+    if not is404 and (page.name != "index.html" or page.parent == dist / "_astro"):
         bad.append(f"{rel(page)}: pages must be folder/index.html")
+    # SEO: normal pages are indexable with a canonical address; the 404 page is not indexed.
+    robots = re.search(r'<meta name="?robots"? content="([^"]*)"', text)
+    if is404:
+        if not robots or "noindex" not in robots.group(1):
+            bad.append(f"{rel(page)}: the 404 page must be noindex")
+    else:
+        if robots and "noindex" in robots.group(1):
+            bad.append(f"{rel(page)}: noindex on a page that should be in search results")
+        canon = re.search(r'<link rel="?canonical"? href="?(https://calmcampus\.app/[^"\s>]*)', text)
+        expected = "https://calmcampus.app/" + str(page.parent.relative_to(dist)).replace(".", "").strip("/")
+        expected = expected.rstrip("/") + "/"
+        if not canon or canon.group(1) != expected:
+            bad.append(f"{rel(page)}: canonical should be {expected}")
+        for tag in ("<title>", 'name="description"', 'property="og:image"'):
+            if tag not in text and tag.replace('"', "") not in text:
+                bad.append(f"{rel(page)}: missing {tag}")
     for ref in re.findall(r'(?:href|src|srcset)="([^"]+)"', text):
         if re.match(r"(https?:|mailto:|tel:|data:|#)", ref):
             continue
@@ -98,6 +117,21 @@ for page in pages:
     for pat in BANNED[lang] + BANNED["*"]:
         if re.search(pat, visible, re.I):
             bad.append(f"{rel(page)}: banned wording /{pat}/")
+
+# Every address in the sitemap is a built page, and every indexable page is in the sitemap.
+listed = set()
+for sm in dist.glob("sitemap-*.xml"):
+    listed |= set(re.findall(r"<loc>https://calmcampus\.app(/[^<]*)</loc>", sm.read_text()))
+listed -= {"/sitemap-0.xml"}
+for loc in sorted(listed):
+    if not (dist / loc.lstrip("/") / "index.html").exists():
+        bad.append(f"sitemap lists {loc}, which is not a page")
+for page in pages:
+    if page.name == "index.html":
+        loc = "/" + str(page.parent.relative_to(dist)).replace(".", "").strip("/")
+        loc = loc.rstrip("/") + "/"
+        if loc not in listed:
+            bad.append(f"{rel(page)}: not in the sitemap")
 
 for css in dist.rglob("*.css"):
     text = css.read_text()

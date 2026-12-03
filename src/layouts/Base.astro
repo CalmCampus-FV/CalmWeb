@@ -25,10 +25,33 @@ interface Props {
   jsonld?: object;
   /** Footer disclaimer for working people ("occupational support") instead of students. */
   workDisclaimer?: boolean;
+  /** Keep the page out of search results (the 404 page). */
+  noindex?: boolean;
 }
-const { lang, path, languages, title, description, ogTitle, ogDescription, page, jsonld, workDisclaimer } = Astro.props;
+const { lang, path, languages, title, description, ogTitle, ogDescription, page, jsonld, workDisclaimer, noindex } =
+  Astro.props;
 const site = "https://calmcampus.app";
 const url = site + href(lang, path);
+const c = common[lang]!;
+
+// Breadcrumbs for search results ("calmcampus.app > Universities"), on every page except the home page.
+const crumbNames: Record<string, string> = {
+  "/universities/": c.nav.universities,
+  "/companies/": c.nav.companies,
+  "/app/": c.nav.app,
+  "/report/": c.nav.report,
+};
+const breadcrumb =
+  !noindex && crumbNames[path]
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "CalmCampus", item: site + href(lang, "/") },
+          { "@type": "ListItem", position: 2, name: crumbNames[path], item: url },
+        ],
+      }
+    : undefined;
 ---
 
 <!doctype html>
@@ -45,15 +68,35 @@ const url = site + href(lang, path);
     <meta property="og:url" content={url} />
     <meta property="og:site_name" content="CalmCampus" />
     <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {languages
+      .filter((l) => l !== lang)
+      .map((l) => (
+        <meta property="og:locale:alternate" content={OG_LOCALE[l]} />
+      ))}
     <meta property="og:image" content={`${site}/assets/og-image.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={c.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={c.ogImageAlt} />
+    <meta
+      name="robots"
+      content={
+        noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      }
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/first-sprout-favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/first-sprout-favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/first-sprout-favicon-192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/assets/brand/first-sprout-favicon-512.png" />
     <link rel="apple-touch-icon" href="/assets/brand/first-sprout-app-icon-180.png" />
-    <link rel="canonical" href={url} />
+    <link rel="manifest" href="/site.webmanifest" />
+    {!noindex && <link rel="canonical" href={url} />}
     {languages.length > 1 && languages.map((l) => <link rel="alternate" hreflang={l} href={site + href(l, path)} />)}
     {languages.length > 1 && <link rel="alternate" hreflang="x-default" href={site + href(DEFAULT_LOCALE, path)} />}
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+    {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
     <link rel="preload" href="/assets/fonts/caprasimo-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body class={page ? `page-${page}` : undefined}>

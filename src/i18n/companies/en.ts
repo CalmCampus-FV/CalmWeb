@@ -6,7 +6,7 @@ const osha = { id: 39, label: "EU-OSHA, OSH Pulse (Flash Eurobarometer), 2022" }
 const who = { id: 40, label: "World Health Organization, <em>Guidelines on mental health at work</em>, 2022" };
 
 export default {
-  title: "CalmTeams by CalmCampus",
+  title: "CalmTeams by CalmCampus: a private weekly check-in for staff",
   description:
     "For HR and wellbeing leads: could a private weekly check-in help staff? Answers stay on the phone, the employer sees nothing. No workplace version exists yet.",
   ogDescription:
