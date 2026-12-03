@@ -21,4 +21,6 @@ export default {
   disclaimerWork:
     "We are students, not medical professionals. CalmCampus does not diagnose or treat anything. We strongly suggest speaking to a doctor, student support or occupational support if you are struggling. If you need help right now, please contact your local emergency services.",
   opensInNewTab: "(opens in a new tab)",
+  /** Describes the social sharing image (public/assets/og-image.png). */
+  ogImageAlt: "CalmCampus: a weekly check-in that stays on your phone",
 };

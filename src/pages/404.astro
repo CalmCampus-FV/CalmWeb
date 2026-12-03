@@ -1,0 +1,48 @@
+---
+// Shown by Vercel for any address that does not exist (with status 404). Not indexed.
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import strings from "../i18n/notfound";
+import common from "../i18n/common";
+
+const t = strings.en;
+const c = common.en!;
+const pages = [
+  ["/universities/", c.nav.universities],
+  ["/companies/", c.nav.companies],
+  ["/app/", c.nav.app],
+  ["/report/", c.nav.report],
+] as const;
+const others = (["fr", "nl"] as const).map((l) => ({ lang: l, t: strings[l]! }));
+---
+
+<Base lang="en" path="/404/" languages={["en"]} title={t.title} description={t.description} page="notfound" noindex>
+  <section class="hero">
+    <div class="circle circle-sage c1" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-tags">
+        <span class="tag tag-sage">{t.label}</span>
+      </div>
+      <h1>{t.heading}</h1>
+      <p class="lead">{t.text}</p>
+      <div class="hero-ctas">
+        <a href="/" class="btn btn-primary">
+          {t.home} <Icon name="arrow" />
+        </a>
+        {pages.map(([href, label]) => (
+          <a href={href} class="btn btn-secondary">
+            {label}
+          </a>
+        ))}
+      </div>
+      {others.map((o) => (
+        <p class="notfound-other" lang={o.lang}>
+          <strong>{o.t.heading}</strong> {o.t.text}{" "}
+          <a href={`/${o.lang}/`} hreflang={o.lang}>
+            {o.t.home}
+          </a>
+        </p>
+      ))}
+    </div>
+  </section>
+</Base>

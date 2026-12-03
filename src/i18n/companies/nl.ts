@@ -8,7 +8,7 @@ const osha = { id: 39, label: "EU-OSHA, OSH Pulse (Flash Eurobarometer), 2022" }
 const who = { id: 40, label: "World Health Organization, <em>Guidelines on mental health at work</em>, 2022" };
 
 const nl: typeof en = {
-  title: "CalmTeams by CalmCampus",
+  title: "CalmTeams by CalmCampus: wekelijkse check-in voor medewerkers",
   description:
     "Voor HR en welzijn: kan een private wekelijkse check-in medewerkers helpen? Antwoorden blijven op de telefoon, de werkgever ziet niets. Nog geen versie voor de werkvloer.",
   ogDescription:

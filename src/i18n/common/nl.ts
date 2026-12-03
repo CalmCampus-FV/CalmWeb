@@ -23,6 +23,8 @@ const nl: typeof en = {
   disclaimerWork:
     "Wij zijn studenten, geen zorgprofessionals. CalmCampus stelt geen diagnose en behandelt niet. Gaat het niet goed met je, dan raden we je sterk aan om met een arts, je studentenondersteuning of de arbeidsarts te praten. Heb je nu meteen hulp nodig, neem dan contact op met de lokale hulpdiensten.",
   opensInNewTab: "(opent in een nieuw tabblad)",
+  /** Describes the social sharing image (public/assets/og-image.png). */
+  ogImageAlt: "CalmCampus: een wekelijkse check-in die op je telefoon blijft",
 };
 
 export default nl;
