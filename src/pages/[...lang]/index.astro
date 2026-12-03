@@ -23,7 +23,11 @@ const jsonld = {
       url: `${site}/`,
       logo: `${site}/assets/brand/first-sprout-favicon-512.png`,
       description: t.orgDescription,
-      sameAs: ["https://github.com/CalmCampus-FV/CalmCampus", "https://huggingface.co/CalmCampus"],
+      sameAs: [
+        "https://github.com/CalmCampus-FV/CalmCampus",
+        "https://huggingface.co/CalmCampus",
+        "https://www.linkedin.com/company/calmcampus-fv",
+      ],
       founder: t.team.people.map((p) => ({ "@type": "Person", name: p.name, url: p.url, sameAs: [p.url] })),
     },
     {
