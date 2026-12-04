@@ -56,6 +56,36 @@ for (const lang of LANGS) {
         expect(problems).toEqual([]);
       });
 
+      test("no word is wider than its box and no grid leaves a lone card", async ({ page }, info) => {
+        // The phone project is 390px wide; also check the narrowest common phone.
+        if (info.project.name === "phone") await page.setViewportSize({ width: 320, height: 800 });
+        await open(page, target);
+        const issues = await page.evaluate(() => {
+          const out: string[] = [];
+          const text = "h1,h2,h3,h4,p,li,a,button,dt,dd,th,td,summary,figcaption";
+          for (const e of document.querySelectorAll<HTMLElement>(text)) {
+            const cs = getComputedStyle(e);
+            if (cs.display === "none" || cs.display === "inline" || e.closest(".sr,.skip-link,[aria-hidden=true]"))
+              continue;
+            if (e.closest("details:not([open]) > :not(summary)")) continue;
+            if (e.scrollWidth > e.clientWidth + 1) out.push(`too wide: "${e.textContent!.trim().slice(0, 50)}"`);
+          }
+          for (const g of document.querySelectorAll<HTMLElement>(
+            "main :is(.cards, .privacy-grid, .evidence, .contact-cards, .preview-list, .people)",
+          )) {
+            const kids = [...g.children].filter((k) => getComputedStyle(k).display !== "none");
+            const top = (k: Element) => Math.round(k.getBoundingClientRect().top);
+            const cols = kids.filter((k) => top(k) === top(kids[0]!)).length;
+            const last = kids[kids.length - 1]!;
+            const lastRow = kids.filter((k) => top(k) === top(last)).length;
+            if (cols > 1 && lastRow === 1 && last.getBoundingClientRect().width < g.clientWidth * 0.9)
+              out.push(`lone card in .${g.className.split(" ")[0]} (${kids.length} cards, ${cols} columns)`);
+          }
+          return out;
+        });
+        expect(issues).toEqual([]);
+      });
+
       test("has no accessibility violations", async ({ page }) => {
         await open(page, target);
         // Open every <details> so their content is checked too.
