@@ -14,6 +14,9 @@ export default {
   language: "Language",
   footerLabel: "Footer",
   evidenceDossier: "Evidence dossier",
+  /** Footer links to our profiles; the names stay as they are in every language. */
+  linkedin: "LinkedIn",
+  github: "GitHub",
   /** Shown in the footer of every page. It must keep all four points: students, not medical professionals; no diagnosis or treatment; see a doctor or student support; emergency services. */
   disclaimer:
     "We are students, not medical professionals. CalmCampus does not diagnose or treat anything. We strongly suggest speaking to a doctor or student support if you are struggling. If you need help right now, please contact your local emergency services.",

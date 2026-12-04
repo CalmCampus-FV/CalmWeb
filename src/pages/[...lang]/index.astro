@@ -10,39 +10,6 @@ export const getStaticPaths = () => langPaths(strings);
 const { lang } = Astro.props as { lang: Locale };
 const t = strings[lang]!;
 const c = common[lang]!;
-const site = "https://calmcampus.app";
-
-const jsonld = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${site}/#organization`,
-      name: "CalmCampus",
-      alternateName: "Calm Campus",
-      url: `${site}/`,
-      logo: `${site}/assets/brand/first-sprout-favicon-512.png`,
-      description: t.orgDescription,
-      sameAs: [
-        "https://github.com/CalmCampus-FV/CalmCampus",
-        "https://huggingface.co/CalmCampus",
-        "https://www.linkedin.com/company/calmcampus-fv",
-      ],
-      email: "contact@calmcampus.app",
-      foundingDate: "2026",
-      founder: t.team.people.map((p) => ({ "@type": "Person", name: p.name, url: p.url, sameAs: [p.url] })),
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${site}/#website`,
-      name: "CalmCampus",
-      alternateName: ["Calm Campus", "calmcampus.app"],
-      url: `${site}/`,
-      inLanguage: languagesOf(strings),
-      publisher: { "@id": `${site}/#organization` },
-    },
-  ],
-};
 ---
 
 <Base
@@ -52,7 +19,6 @@ const jsonld = {
   title={t.title}
   description={t.description}
   ogDescription={t.ogDescription}
-  jsonld={jsonld}
   page="hub"
 >
   <section class="hero">
