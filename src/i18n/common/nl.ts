@@ -16,6 +16,8 @@ const nl: typeof en = {
   language: "Taal",
   footerLabel: "Voettekst",
   evidenceDossier: "Onderzoeksdossier (Engelstalig)",
+  linkedin: "LinkedIn",
+  github: "GitHub",
   /** Shown in the footer of every page. It must keep all four points: students, not medical professionals; no diagnosis or treatment; see a doctor or student support; emergency services. */
   disclaimer:
     "Wij zijn studenten, geen zorgprofessionals. CalmCampus stelt geen diagnose en behandelt niet. Gaat het niet goed met je, dan raden we je sterk aan om met een arts of je studentenondersteuning te praten. Heb je nu meteen hulp nodig, neem dan contact op met de lokale hulpdiensten.",

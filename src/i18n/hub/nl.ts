@@ -3,16 +3,16 @@
 import type en from "./en";
 
 const nl: typeof en = {
-  title: "CalmCampus: een rustige wekelijkse check-in, met privacy als uitgangspunt",
+  title: "CalmCampus in Leuven: een wekelijkse check-in voor universiteitsstudenten, privé op je telefoon",
   description:
-    "CalmCampus is een korte wekelijkse welzijnscheck-in voor studenten, zo gebouwd dat de antwoorden op de telefoon blijven. Voor universiteiten, voor bedrijven, en de app.",
+    "CalmCampus is een korte wekelijkse welzijnscheck-in voor universiteitsstudenten, gestart in Leuven. Hij duurt minder dan een minuut en de antwoorden blijven op de telefoon. Voor universiteiten, voor bedrijven, en de app.",
   ogDescription:
     "Een korte wekelijkse check-in waarbij je antwoorden op je telefoon blijven. Voor universiteiten, voor bedrijven, en de app.",
   orgDescription:
-    "Een wekelijkse welzijnscheck-in voor studenten, waarbij de antwoorden op de telefoon blijven. Geen medische dienst.",
+    "CalmCampus is een korte wekelijkse welzijnscheck-in voor universiteitsstudenten, gestart in Leuven. Hij duurt minder dan een minuut en de antwoorden blijven op de telefoon. Geen medische dienst.",
   hero: {
     tags: ["Welzijn, op je toestel", "Gestart op de KU Leuven KICK Challenge 2026"],
-    title: "Een rustige wekelijkse check-in. Je antwoorden blijven op je telefoon.",
+    title: "CalmCampus is een rustige wekelijkse check-in. Je antwoorden blijven op je telefoon.",
     lead: "CalmCampus is een korte check-in voor studenten, gebouwd rond privacy. We zijn een klein studententeam en we staan nog aan het begin. Kies waar je wilt beginnen.",
   },
   /** Heading of the three cards, read by screen readers only. */
