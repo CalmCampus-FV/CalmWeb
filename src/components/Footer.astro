@@ -3,10 +3,13 @@ import common from "../i18n/common";
 import { href, type Locale } from "../i18n";
 interface Props {
   lang: Locale;
+  path: string;
   work?: boolean;
 }
-const { lang, work } = Astro.props;
+const { lang, path, work } = Astro.props;
 const t = common[lang]!;
+// Every page ends with a #contact section except the 404 page, whose link goes to the home page's.
+const contact = path === "/404/" ? `${href(lang, "/")}#contact` : "#contact";
 ---
 
 <footer class="footer">
@@ -16,9 +19,10 @@ const t = common[lang]!;
       <a href={href(lang, "/universities/")}>{t.nav.universities}</a>
       <a href={href(lang, "/companies/")}>{t.nav.companies}</a>
       <a href={href(lang, "/app/")}>{t.nav.app}</a>
-      <a href="#contact">{t.getInTouch}</a>
+      <a href={contact}>{t.getInTouch}</a>
       <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">
         {t.evidenceDossier}
+        <span class="sr"> {t.opensInNewTab}</span>
       </a>
       <a href={href(lang, "/report/")}>{t.nav.report}</a>
       <a href="https://www.linkedin.com/company/calmcampus-fv" target="_blank" rel="noopener">

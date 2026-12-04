@@ -118,7 +118,7 @@ export default {
       },
       { title: "Safety", text: "How often does a check-in make someone feel worse, and how should we follow up?" },
     ],
-    foot: 'Nothing is scheduled and there are no results yet. Read our <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">evidence dossier</a> for the research behind this.',
+    foot: 'Nothing is scheduled and there are no results yet. Read our <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">evidence dossier<span class="sr"> (opens in a new tab)</span></a> for the research behind this.',
   },
   contact: {
     label: "Questions",
