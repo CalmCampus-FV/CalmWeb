@@ -883,7 +883,8 @@ main:focus {
 @media (max-width: 600px) {
   .footer-links {
     width: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Each column at least as wide as its longest word ("Onderzoeksdossier"). */
+    grid-template-columns: repeat(2, minmax(min-content, 1fr));
     gap: 0 16px;
   }
 }
