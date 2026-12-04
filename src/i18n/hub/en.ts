@@ -1,15 +1,16 @@
 // The hub (calmcampus.app/). Strings may hold inline HTML (<em>, <strong>, <a>).
 // Links to site pages are written in English ("/report/") and get the language prefix automatically.
 export default {
-  title: "CalmCampus: a calm weekly check-in, private by design",
+  title: "CalmCampus in Leuven: a private weekly check-in for university students",
   description:
-    "CalmCampus is a short weekly wellbeing check-in for students, built so answers stay on the phone. For universities, for companies, and the app.",
+    "CalmCampus is a short weekly wellbeing check-in for university students, started in Leuven. It takes less than a minute, and answers stay on the phone. For universities, for companies, and the app.",
   ogDescription:
     "A short weekly check-in where answers stay on your phone. For universities, for companies, and the app.",
-  orgDescription: "A weekly wellbeing check-in for students, with answers kept on the phone. Not a medical service.",
+  orgDescription:
+    "CalmCampus is a short weekly wellbeing check-in for university students, started in Leuven. It takes less than a minute, and answers stay on the phone. Not a medical service.",
   hero: {
     tags: ["Wellbeing, on-device", "Started at the KU Leuven KICK Challenge 2026"],
-    title: "A calm weekly check-in. Your answers stay on your phone.",
+    title: "CalmCampus is a calm weekly check-in. Your answers stay on your phone.",
     lead: "CalmCampus is a short check-in for students, built around privacy. We are a small student team, and we are early. Choose where you would like to start.",
   },
   /** Heading of the three cards, read by screen readers only. */
