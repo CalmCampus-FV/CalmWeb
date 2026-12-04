@@ -802,6 +802,15 @@ main:focus {
   font-size: 16px;
   color: var(--neutral-800);
 }
+/* Narrow phones: room for long Dutch words ("vertegenwoordigers") in a card title. */
+@media (max-width: 400px) {
+  .contact-card {
+    padding: 24px 22px;
+  }
+  .contact-card h3 {
+    font-size: 20px;
+  }
+}
 .contact .wrap {
   position: relative;
   z-index: 1;
