@@ -33,6 +33,7 @@ a {
 }
 a:hover {
   color: var(--terracotta-800);
+  text-decoration-thickness: 2px;
 }
 :focus-visible {
   outline: 2px solid var(--terracotta-700);
@@ -254,6 +255,10 @@ main:focus {
   font-size: 13px;
   letter-spacing: 0.04em;
   color: var(--neutral-800);
+}
+.nav-links .nav-lang a:hover,
+.nav-links a[aria-current="page"]:hover {
+  color: var(--terracotta-800);
 }
 .nav-links .nav-lang a[aria-current] {
   color: var(--ink);
@@ -690,6 +695,9 @@ main:focus {
 }
 .pilot-foot-dark a {
   color: var(--cream);
+}
+.pilot-foot-dark a:hover {
+  color: var(--sage-200);
 }
 
 /* Roadmap */
@@ -1408,6 +1416,22 @@ main:focus {
   }
 }
 
+/* Phones: main buttons run the full width with their label centred, so a label that wraps onto two
+   lines stays together with its arrow instead of leaving the arrow at the far edge. */
+@media (max-width: 600px) {
+  main .btn:not(.btn-sm) {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-wrap: balance;
+  }
+  main .btn:not(.btn-sm) svg {
+    display: inline-block;
+    margin-inline: 6px;
+    vertical-align: -3px;
+  }
+}
+
 /* Grids of three cards never leave one alone on a row: one column on phones, two with the last card
    across the row on tablets, three from 1000px. */
 @media (min-width: 560px) {
@@ -1436,4 +1460,41 @@ main:focus {
 }
 .notfound-other:first-of-type {
   margin-top: 40px;
+}
+
+/* Printing (or saving as PDF): browsers drop background colours, so light text on the dark sections would
+   vanish. Print everything dark on white, without the header, menu and decorative circles. */
+@media print {
+  *,
+  *::before,
+  *::after {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .nav,
+  .skip-link,
+  .circle,
+  .hero-visual,
+  .product-stage {
+    display: none !important;
+  }
+  .hero,
+  section {
+    padding: 24px 0 !important;
+  }
+  .card,
+  .ev,
+  .panel,
+  .privacy-item,
+  .contact-card,
+  .person {
+    border: 1px solid #bbb !important;
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
 }

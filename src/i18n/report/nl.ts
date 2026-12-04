@@ -121,7 +121,7 @@ const nl: typeof en = {
         text: "Hoe vaak voelt iemand zich slechter na een check-in, en hoe zouden we dat moeten opvolgen?",
       },
     ],
-    foot: 'Er is niets gepland en er zijn nog geen resultaten. Lees ons <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">onderzoeksdossier (in het Engels)</a> voor het onderzoek hierachter.',
+    foot: 'Er is niets gepland en er zijn nog geen resultaten. Lees ons <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">onderzoeksdossier (in het Engels)<span class="sr"> (opent in een nieuw tabblad)</span></a> voor het onderzoek hierachter.',
   },
   contact: {
     label: "Vragen",

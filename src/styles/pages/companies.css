@@ -123,6 +123,10 @@
   line-height: 22px;
   color: var(--terracotta-700);
 }
+.page-companies .cc-card-link:hover {
+  color: var(--terracotta-800);
+  text-decoration: underline;
+}
 .page-companies .cc-card-link .ico {
   display: inline-block;
   width: 16px;

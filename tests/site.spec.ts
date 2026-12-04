@@ -124,6 +124,11 @@ for (const lang of LANGS) {
           await page.keyboard.press("Escape");
           await expect(toggle).toHaveAttribute("aria-expanded", "false");
           await expect(links).toBeHidden();
+          await expect(toggle).toBeFocused();
+          // A tap outside the open menu closes it.
+          await toggle.click();
+          await page.mouse.click(10, page.viewportSize()!.height - 10);
+          await expect(toggle).toHaveAttribute("aria-expanded", "false");
           await toggle.click();
         } else {
           await expect(toggle).toBeHidden();
@@ -140,9 +145,11 @@ for (const lang of LANGS) {
           const link = page.locator(`.nav-lang a[hreflang="${other}"]`);
           await expect(link).toHaveAttribute("href", url(other, path));
         }
+        // Switching language keeps the section you were on.
         const next = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
+        await page.evaluate(() => history.replaceState(null, "", "#contact"));
         await page.locator(`.nav-lang a[hreflang="${next}"]`).click();
-        await expect(page).toHaveURL(url(next, path));
+        await expect(page).toHaveURL(url(next, path) + "#contact");
         await expect(page.locator("html")).toHaveAttribute("lang", next);
       });
     });
@@ -156,6 +163,9 @@ test("a missing address gets the branded 404 page, kept out of search results", 
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   await expect(page.locator('a[href="/fr/"]')).toBeVisible();
   await expect(page.locator('a[href="/nl/"]')).toBeVisible();
+  // There is no contact section here: "Get in touch" goes to the home page's.
+  await expect(page.locator('a[href="#contact"]')).toHaveCount(0);
+  await expect(page.locator('.nav a[href="/#contact"]')).toHaveCount(1);
 });
 
 test("structured data is valid on every page", async ({ page }) => {

@@ -129,7 +129,7 @@ const fr: typeof en = {
         text: "À quelle fréquence un bilan fait-il qu’une personne se sent plus mal, et comment faudrait-il assurer un suivi ?",
       },
     ],
-    foot: 'Rien n’est planifié et il n’y a pas encore de résultats. Pour la recherche sur laquelle tout cela s’appuie, lisez notre <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">dossier scientifique</a> (en anglais).',
+    foot: 'Rien n’est planifié et il n’y a pas encore de résultats. Pour la recherche sur laquelle tout cela s’appuie, lisez notre <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">dossier scientifique<span class="sr"> (s’ouvre dans un nouvel onglet)</span></a> (en anglais).',
   },
   contact: {
     label: "Questions",
