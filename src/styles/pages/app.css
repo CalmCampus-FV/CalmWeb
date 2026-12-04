@@ -58,6 +58,18 @@
 .page-app .privacy-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
 }
+/* Five cards: three above two from 900px, never four and a lone one. */
+@media (min-width: 900px) {
+  .page-app .privacy-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .page-app .privacy-grid > * {
+    grid-column: span 2;
+  }
+  .page-app .privacy-grid > :nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
 .page-app .app-dark-note {
   margin-top: 40px;
   font-size: 16px;

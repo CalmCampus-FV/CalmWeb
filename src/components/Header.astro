@@ -14,6 +14,8 @@ const links = [
   ["/app/", t.nav.app],
   ["/report/", t.nav.report],
 ] as const;
+// Every page ends with a #contact section except the 404 page, whose button goes to the home page's.
+const contact = path === "/404/" ? `${href(lang, "/")}#contact` : "#contact";
 ---
 
 <header class="nav">
@@ -62,26 +64,38 @@ const links = [
         </li>
       )}
     </ul>
-    <a href="#contact" class="btn btn-primary btn-sm">
+    <a href={contact} class="btn btn-primary btn-sm">
       {t.getInTouch}
     </a>
   </div>
 </header>
 
 <script>
-  // Mobile menu: the toggle button opens and closes the nav; a link click or Escape closes it.
+  // Mobile menu: the toggle button opens and closes the nav; a link click, a tap outside or Escape closes it.
   const btn = document.querySelector<HTMLButtonElement>(".nav-toggle");
-  const nav = document.querySelector(".nav");
+  const nav = document.querySelector<HTMLElement>(".nav");
   if (btn && nav) {
+    const isOpen = () => nav.classList.contains("open");
     const set = (open: boolean) => {
       nav.classList.toggle("open", open);
       btn.setAttribute("aria-expanded", String(open));
       btn.setAttribute("aria-label", (open ? btn.dataset.close : btn.dataset.open) ?? "");
     };
-    btn.addEventListener("click", () => set(!nav.classList.contains("open")));
+    btn.addEventListener("click", () => set(!isOpen()));
     document.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => set(false)));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") set(false);
+      if (e.key !== "Escape" || !isOpen()) return;
+      set(false);
+      btn.focus();
+    });
+    document.addEventListener("click", (e) => {
+      if (isOpen() && !nav.contains(e.target as Node)) set(false);
     });
   }
+  // Switching language keeps you on the same section (section ids are the same in every language).
+  document.querySelectorAll<HTMLAnchorElement>(".nav-lang a").forEach((a) =>
+    a.addEventListener("click", () => {
+      if (location.hash) a.hash = location.hash;
+    }),
+  );
 </script>

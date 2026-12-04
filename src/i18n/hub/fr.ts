@@ -2,16 +2,16 @@
 import type en from "./en";
 
 const fr: typeof en = {
-  title: "CalmCampus : un bilan hebdomadaire tout en douceur, pensé pour rester privé",
+  title: "CalmCampus à Leuven : un bilan hebdomadaire privé pour les étudiants universitaires",
   description:
-    "CalmCampus est un court bilan de bien-être hebdomadaire pour les étudiants, conçu pour que les réponses restent sur le téléphone. Pour les universités, pour les entreprises, et l’app.",
+    "CalmCampus est un court bilan de bien-être hebdomadaire pour les étudiants universitaires, lancé à Leuven. Il prend moins d’une minute, et les réponses restent sur le téléphone. Pour les universités, pour les entreprises, et l’app.",
   ogDescription:
     "Un court bilan hebdomadaire dont les réponses restent sur votre téléphone. Pour les universités, pour les entreprises, et l’app.",
   orgDescription:
-    "Un bilan de bien-être hebdomadaire pour les étudiants, dont les réponses restent sur le téléphone. Ce n’est pas un service médical.",
+    "CalmCampus est un court bilan de bien-être hebdomadaire pour les étudiants universitaires, lancé à Leuven. Il prend moins d’une minute, et les réponses restent sur le téléphone. Ce n’est pas un service médical.",
   hero: {
     tags: ["Bien-être, sur le téléphone", "Né au KU Leuven KICK Challenge 2026"],
-    title: "Un bilan hebdomadaire tout en douceur. Vos réponses restent sur votre téléphone.",
+    title: "CalmCampus est un bilan hebdomadaire tout en douceur. Vos réponses restent sur votre téléphone.",
     lead: "CalmCampus est un court bilan pour les étudiants, pensé autour de la vie privée. Nous sommes une petite équipe d’étudiants, et le projet n’en est qu’à ses débuts. Choisissez par où vous souhaitez commencer.",
   },
   /** Heading of the three cards, read by screen readers only. */

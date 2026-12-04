@@ -156,4 +156,12 @@ body.page-hub #report .section-head > .btn {
     justify-self: start;
     margin-top: 8px;
   }
+  /* The text runs across the card here, so the ring moves to the empty bottom corner. */
+  body.page-hub .person::before {
+    width: 200px;
+    height: 200px;
+    top: auto;
+    right: -90px;
+    bottom: -100px;
+  }
 }

@@ -61,7 +61,11 @@
 }
 /* Comfortable touch targets for the links in this page's content (44px). */
 @media (pointer: coarse) {
-  .page-universities main .ev-cite,
+  /* Inline-block, not flex: the label holds an <em> for the journal, and flex would split it into columns. */
+  .page-universities main .ev-cite {
+    display: inline-block;
+    padding: 12px 0;
+  }
   .page-universities .preview-list a {
     display: inline-flex;
     align-items: center;

@@ -7,7 +7,8 @@ import "../styles/site.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import common from "../i18n/common";
-import { href, OG_LOCALE, DEFAULT_LOCALE, type Locale } from "../i18n";
+import hub from "../i18n/hub";
+import { href, languagesOf, OG_LOCALE, DEFAULT_LOCALE, type Locale } from "../i18n";
 
 interface Props {
   lang: Locale;
@@ -21,7 +22,7 @@ interface Props {
   ogDescription?: string;
   /** Adds class="page-<name>" to <body> for the page's own stylesheet. */
   page?: string;
-  /** Structured data for search engines, rendered as JSON-LD. */
+  /** The page's own structured data, rendered as JSON-LD (the Organization and WebSite come from this layout). */
   jsonld?: object;
   /** Footer disclaimer for working people ("occupational support") instead of students. */
   workDisclaimer?: boolean;
@@ -33,6 +34,44 @@ const { lang, path, languages, title, description, ogTitle, ogDescription, page,
 const site = "https://calmcampus.app";
 const url = site + href(lang, path);
 const c = common[lang]!;
+
+// Who runs the site, on every indexable page, so search engines can tell this CalmCampus apart
+// from unrelated projects with the same name. Other pages point at these by @id.
+const h = hub[lang] ?? hub.en;
+const entity = noindex
+  ? undefined
+  : {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": `${site}/#organization`,
+          name: "CalmCampus",
+          alternateName: ["Calm Campus", "CalmCampus in Leuven", "calmcampus.app"],
+          url: `${site}/`,
+          logo: `${site}/assets/brand/first-sprout-favicon-512.png`,
+          description: h.orgDescription,
+          address: { "@type": "PostalAddress", addressLocality: "Leuven", addressCountry: "BE" },
+          sameAs: [
+            "https://www.linkedin.com/company/calmcampus-fv",
+            "https://github.com/CalmCampus-FV",
+            "https://huggingface.co/CalmCampus",
+          ],
+          email: "contact@calmcampus.app",
+          foundingDate: "2026",
+          founder: h.team.people.map((p) => ({ "@type": "Person", name: p.name, url: p.url, sameAs: [p.url] })),
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${site}/#website`,
+          name: "CalmCampus",
+          alternateName: ["Calm Campus", "calmcampus.app"],
+          url: `${site}/`,
+          inLanguage: languagesOf(hub),
+          publisher: { "@id": `${site}/#organization` },
+        },
+      ],
+    };
 
 // Breadcrumbs for search results ("calmcampus.app > Universities"), on every page except the home page.
 const crumbNames: Record<string, string> = {
@@ -95,6 +134,7 @@ const breadcrumb =
     {!noindex && <link rel="canonical" href={url} />}
     {languages.length > 1 && languages.map((l) => <link rel="alternate" hreflang={l} href={site + href(l, path)} />)}
     {languages.length > 1 && <link rel="alternate" hreflang="x-default" href={site + href(DEFAULT_LOCALE, path)} />}
+    {entity && <script type="application/ld+json" set:html={JSON.stringify(entity)} />}
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
     {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
     <link rel="preload" href="/assets/fonts/caprasimo-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -107,6 +147,6 @@ const breadcrumb =
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer lang={lang} work={workDisclaimer} />
+    <Footer lang={lang} path={path} work={workDisclaimer} />
   </body>
 </html>
