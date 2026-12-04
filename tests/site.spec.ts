@@ -71,7 +71,7 @@ for (const lang of LANGS) {
             if (e.scrollWidth > e.clientWidth + 1) out.push(`too wide: "${e.textContent!.trim().slice(0, 50)}"`);
           }
           for (const g of document.querySelectorAll<HTMLElement>(
-            "main :is(.cards, .privacy-grid, .evidence, .contact-cards, .preview-list, .people)",
+            "main :is(.cards, .privacy-grid, .evidence, .contact-cards, .preview-list, .people), .footer-links",
           )) {
             const kids = [...g.children].filter((k) => getComputedStyle(k).display !== "none");
             const top = (k: Element) => Math.round(k.getBoundingClientRect().top);

@@ -480,7 +480,10 @@ main:focus {
 .section-sand .card {
   background: var(--cream);
 }
-/* A card's closing button sits at the bottom, so buttons line up across a row. */
+/* A card's closing button sits at the bottom, so buttons line up across a row, at its own width. */
+.card > .btn {
+  align-self: flex-start;
+}
 .card > .btn:last-child {
   margin-top: auto;
 }
@@ -867,6 +870,23 @@ main:focus {
 }
 .footer-links a:hover {
   color: var(--terracotta-700);
+}
+/* Below 1000px the eight links no longer fit on one line: an even grid instead of a ragged wrap
+   that leaves one link alone (two columns on phones, four on tablets). */
+@media (max-width: 999px) {
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    column-gap: 32px;
+  }
+}
+@media (max-width: 600px) {
+  .footer-links {
+    width: 100%;
+    /* Each column at least as wide as its longest word ("Onderzoeksdossier"). */
+    grid-template-columns: repeat(2, minmax(min-content, 1fr));
+    gap: 0 16px;
+  }
 }
 .footer-copy {
   width: 100%;
@@ -1419,13 +1439,14 @@ main:focus {
 /* Phones: main buttons run the full width with their label centred, so a label that wraps onto two
    lines stays together with its arrow instead of leaving the arrow at the far edge. */
 @media (max-width: 600px) {
-  main .btn:not(.btn-sm) {
+  main .btn:not(.person-link) {
     display: block;
+    white-space: normal;
     width: 100%;
     text-align: center;
     text-wrap: balance;
   }
-  main .btn:not(.btn-sm) svg {
+  main .btn:not(.person-link) svg {
     display: inline-block;
     margin-inline: 6px;
     vertical-align: -3px;
