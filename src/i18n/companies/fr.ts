@@ -118,6 +118,34 @@ const fr: typeof en = {
     },
     foot: "Le compromis est réel : vous ne pourriez mesurer ni l’utilisation ni les résultats à partir de l’app elle-même. Un pilote apprendrait par d’autres moyens, décrits plus bas.",
   },
+  demos: {
+    label: "Démos",
+    title: "Préparées pour qu’une organisation les examine.",
+    lead: "Chaque démo montre à quoi le bilan pourrait ressembler pour une organisation : son nom, sa langue et l’aide vers laquelle les gens peuvent déjà se tourner. Elles fonctionnent dans votre navigateur, sans rien installer, et prennent quelques minutes.",
+    note: "Préparer une démo ne fait pas de nous des partenaires : aucune de ces organisations n’a donné son accord, n’utilise CalmCampus ni ne l’a soutenu. Les réponses données dans une démo restent dans votre navigateur.",
+    items: [
+      {
+        name: "BubblyDoo",
+        text: "Un bilan hebdomadaire tel qu’il pourrait se présenter pour l’équipe de BubblyDoo, qui oriente vers de l’aide au travail et en dehors. En anglais et en néerlandais.",
+        link: '<a href="https://biz.calmcampus.app/bubblydoo/">Ouvrir la démo BubblyDoo</a>',
+      },
+      {
+        name: "Liantis",
+        text: "Un bilan hebdomadaire pour les petites équipes, qui oriente vers le médecin généraliste et le service externe de prévention de l’entreprise. En néerlandais.",
+        link: '<a href="https://biz.calmcampus.app/for/liantis/" hreflang="nl">Ouvrir la démo Liantis</a>',
+      },
+      {
+        name: "Securex",
+        text: "Une option de bien-être en plus, qu’un conseiller en prévention ou une équipe RH pourrait proposer à des entreprises clientes. En néerlandais, en français et en anglais.",
+        link: '<a href="https://biz.calmcampus.app/for/securex/">Ouvrir la démo Securex</a>',
+      },
+      {
+        name: "Xerius",
+        text: "Un bilan pour les indépendants et les freelances, qui n’ont ni employeur ni service RH, que Xerius pourrait proposer à ses membres. En néerlandais, en français et en anglais.",
+        link: '<a href="https://biz.calmcampus.app/for/xerius/">Ouvrir la démo Xerius</a>',
+      },
+    ],
+  },
   research: {
     label: "Recherche",
     title: "Fondé sur la recherche. Honnête sur ses limites.",

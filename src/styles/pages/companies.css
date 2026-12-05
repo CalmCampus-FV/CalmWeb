@@ -150,3 +150,43 @@
 .page-companies .contact-card :focus-visible {
   outline-color: var(--terracotta-700);
 }
+
+/* Demos made for one organisation: four cards, in 1, 2 or 4 columns so none is left alone on a row. */
+.page-companies .preview-note {
+  font-size: 16px;
+  color: var(--neutral-800);
+  max-width: 70ch;
+  margin: -8px 0 24px;
+}
+.page-companies .cc-demos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+@media (min-width: 560px) {
+  .page-companies .cc-demos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1060px) {
+  .page-companies .cc-demos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.page-companies .cc-demos h3 {
+  font-size: 22px;
+}
+.page-companies .cc-demos a {
+  margin-top: auto;
+  padding: 6px 0;
+  font-weight: 600;
+}
+@media (pointer: coarse) {
+  .page-companies .cc-demos a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 0;
+  }
+}
