@@ -1434,6 +1434,10 @@ main:focus {
   .contact .wrap > .contact-cards {
     margin-top: 24px;
   }
+  /* Below a row of cards, the email button lines up with the cards' left edge, not the text column. */
+  .contact .wrap > .contact-cards ~ .btn {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Phones: main buttons run the full width with their label centred, so a label that wraps onto two
