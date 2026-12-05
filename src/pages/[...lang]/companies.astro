@@ -170,6 +170,26 @@ const jsonld = {
     </div>
   </section>
 
+  <section class="section" id="demos">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.demos.label}</div>
+        <h2>{t.demos.title}</h2>
+        <p class="lead">{t.demos.lead}</p>
+      </div>
+      <p class="preview-note">{t.demos.note}</p>
+      <ul class="cc-demos">
+        {t.demos.items.map((item) => (
+          <li class="card">
+            <h3>{item.name}</h3>
+            <p>{item.text}</p>
+            <Fragment set:html={localize(item.link, lang)} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="section section-sand" id="research">
     <div class="wrap">
       <div class="section-head">

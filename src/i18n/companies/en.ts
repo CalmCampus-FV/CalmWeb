@@ -118,6 +118,34 @@ export default {
     },
     foot: "The trade-off is real: you could not measure use or results from the app itself. A pilot would learn in other ways, described below.",
   },
+  demos: {
+    label: "Demos",
+    title: "Made for one organisation to review.",
+    lead: "Each demo shows how the check-in could look for one organisation: its name, its language and the support people can already turn to. They run in your browser, with nothing to install, and take a few minutes.",
+    note: "Making a demo is not a partnership: none of these organisations has agreed to anything, uses CalmCampus or has endorsed it. Answers given in a demo stay in your browser.",
+    items: [
+      {
+        name: "BubblyDoo",
+        text: "A weekly check-in as it could look for BubblyDoo's team, pointing to support at work and outside it. In English and Dutch.",
+        link: '<a href="https://biz.calmcampus.app/bubblydoo/">Open the BubblyDoo demo</a>',
+      },
+      {
+        name: "Liantis",
+        text: "A weekly check-in for small teams, pointing to the GP and the company's external prevention service. In Dutch.",
+        link: '<a href="https://biz.calmcampus.app/for/liantis/" hreflang="nl">Open the Liantis demo</a>',
+      },
+      {
+        name: "Securex",
+        text: "An extra wellbeing option that a prevention adviser or HR team could offer client companies. In Dutch, French and English.",
+        link: '<a href="https://biz.calmcampus.app/for/securex/">Open the Securex demo</a>',
+      },
+      {
+        name: "Xerius",
+        text: "A check-in for self-employed people and freelancers, who have no employer or HR team, that Xerius could offer its members. In Dutch, French and English.",
+        link: '<a href="https://biz.calmcampus.app/for/xerius/">Open the Xerius demo</a>',
+      },
+    ],
+  },
   research: {
     label: "Research",
     title: "Built on research. Honest about the gaps.",

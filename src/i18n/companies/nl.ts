@@ -120,6 +120,34 @@ const nl: typeof en = {
     },
     foot: "Die afweging is echt: je zou gebruik of resultaten niet via de app zelf kunnen meten. Een pilot zou op andere manieren lessen trekken, zoals hieronder beschreven.",
   },
+  demos: {
+    label: "Demo’s",
+    title: "Gemaakt voor één organisatie, om te bekijken.",
+    lead: "Elke demo toont hoe de check-in eruit kan zien voor één organisatie: met haar naam, haar taal en de hulp waar mensen nu al terechtkunnen. Ze werken in je browser, je hoeft niets te installeren, en ze duren een paar minuten.",
+    note: "Een demo maken is geen samenwerking: geen van deze organisaties heeft ergens mee ingestemd, gebruikt CalmCampus of heeft het gesteund. Antwoorden in een demo blijven in je browser.",
+    items: [
+      {
+        name: "BubblyDoo",
+        text: "Een wekelijkse check-in zoals die eruit kan zien voor het team van BubblyDoo, met verwijzingen naar hulp op het werk en daarbuiten. In het Engels en het Nederlands.",
+        link: '<a href="https://biz.calmcampus.app/bubblydoo/">Open de BubblyDoo-demo</a>',
+      },
+      {
+        name: "Liantis",
+        text: "Een wekelijkse check-in voor kleine teams, met verwijzingen naar de huisarts en de externe preventiedienst van het bedrijf. In het Nederlands.",
+        link: '<a href="https://biz.calmcampus.app/for/liantis/" hreflang="nl">Open de Liantis-demo</a>',
+      },
+      {
+        name: "Securex",
+        text: "Een extra welzijnsoptie die een preventieadviseur of HR-team aan klantbedrijven kan aanbieden. In het Nederlands, het Frans en het Engels.",
+        link: '<a href="https://biz.calmcampus.app/for/securex/">Open de Securex-demo</a>',
+      },
+      {
+        name: "Xerius",
+        text: "Een check-in voor zelfstandigen en freelancers, die geen werkgever of HR-dienst hebben, die Xerius aan zijn leden kan aanbieden. In het Nederlands, het Frans en het Engels.",
+        link: '<a href="https://biz.calmcampus.app/for/xerius/">Open de Xerius-demo</a>',
+      },
+    ],
+  },
   research: {
     label: "Onderzoek",
     title: "Gebouwd op onderzoek. Eerlijk over de hiaten.",
