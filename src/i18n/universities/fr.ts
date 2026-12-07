@@ -179,7 +179,7 @@ const fr: typeof en = {
           {
             stat: "De 0,82 à 0,57",
             word: true,
-            text: "Un modèle de dépression fondé sur le GPS semblait précis chez 57 étudiants (AUC 0,82), puis à peine meilleur que le hasard sur un échantillon de 5 262 (AUC 0,57). C’est pourquoi CalmCampus combinerait les données du téléphone avec les propres réponses de l’étudiant et lui montrerait cette vue d’ensemble, sans aucun diagnostic.",
+            text: "Un modèle de dépression fondé sur le GPS semblait précis chez 57 étudiants (AUC 0,82), puis à peine meilleur que le hasard sur un échantillon de 5 262 (AUC 0,57). C’est pourquoi CalmCampus ne s’appuierait pas uniquement sur les données du téléphone. Il les combinerait avec les propres réponses de l’étudiant et lui montrerait cette vue d’ensemble, sans aucun diagnostic.",
             source: 18,
             label: "Müller et al., <em>Scientific Reports</em>, 2021",
           },

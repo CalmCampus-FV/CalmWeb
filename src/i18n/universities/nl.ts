@@ -180,7 +180,7 @@ const nl: typeof en = {
           {
             stat: "0,82 naar 0,57",
             word: true,
-            text: "Een op gps gebaseerd depressiemodel leek nauwkeurig bij 57 studenten (AUC 0,82) en deed het maar iets beter dan toeval in een steekproef van 5.262 (AUC 0,57). Daarom zou CalmCampus telefoongegevens combineren met de eigen antwoorden van de student en dat algemene beeld aan de student zelf tonen, zonder diagnose.",
+            text: "Een op gps gebaseerd depressiemodel leek nauwkeurig bij 57 studenten (AUC 0,82) en deed het maar iets beter dan toeval in een steekproef van 5.262 (AUC 0,57). Daarom zou CalmCampus niet alleen op telefoongegevens vertrouwen. Het zou ze combineren met de eigen antwoorden van de student en dat algemene beeld aan de student zelf tonen, zonder diagnose.",
             source: 18,
             label: "Müller et al., <em>Scientific Reports</em>, 2021",
           },
