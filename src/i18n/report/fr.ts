@@ -69,7 +69,7 @@ const fr: typeof en = {
   data: {
     label: "Données et vie privée",
     title: "Ce que l’app utilise, et ce qu’elle ne touche jamais.",
-    lead: "Tout ce que traite la première version figure ici, avec l’endroit où c’est conservé.",
+    lead: "Tout ce que l’app est conçue pour traiter figure ici, avec l’endroit où ce serait conservé.",
     columns: { signal: "Donnée", why: "Pourquoi", where: "Où elle se trouve", status: "Statut" },
     rows: [
       {
@@ -86,7 +86,13 @@ const fr: typeof en = {
         status: "Jamais collecté",
         ok: false,
       },
-      { signal: "Localisation", why: "Pas nécessaire", where: "Non collectée", status: "Jamais collectée", ok: false },
+      {
+        signal: "Données de santé, temps d’écran, sommeil, pas et localisation",
+        why: "Compléteraient vos réponses pour donner une vue d’ensemble de votre semaine",
+        where: "Seraient traitées uniquement sur votre téléphone",
+        status: "Prévu",
+        ok: "planned",
+      },
       {
         signal: "Contacts ou calendrier",
         why: "Pas nécessaire",

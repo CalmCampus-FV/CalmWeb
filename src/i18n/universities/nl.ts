@@ -74,8 +74,8 @@ const nl: typeof en = {
       },
       {
         icon: "activity",
-        title: "Geen telefoongegevens in versie 1",
-        text: "De eerste iPhone-versie leest geen gezondheidsgegevens, slaap, stappen of locatie. Signalen zoals slaap komen alleen in de previews voor, als idee om te testen: standaard uit en alleen op de telefoon gelezen.",
+        title: "Telefoongegevens blijven op de telefoon",
+        text: "De iPhone-app is ontworpen om gezondheidsgegevens, schermtijd, slaap, stappen en locatie te lezen, met daarnaast hooguit vier korte vragen per week. Alles zou alleen op de telefoon verwerkt worden en niets zou het toestel verlaten. Het lezen van telefoongegevens is gepland, maar zit nog niet in de huidige versie.",
       },
     ],
   },
@@ -180,7 +180,7 @@ const nl: typeof en = {
           {
             stat: "0,82 naar 0,57",
             word: true,
-            text: "Een op gps gebaseerd depressiemodel leek nauwkeurig bij 57 studenten (AUC 0,82) en deed het maar iets beter dan toeval in een steekproef van 5.262 (AUC 0,57). Daarom leidt CalmCampus nooit uit telefoongegevens af hoe het met een student gaat. Het resultaat komt uit de eigen antwoorden van de student.",
+            text: "Een op gps gebaseerd depressiemodel leek nauwkeurig bij 57 studenten (AUC 0,82) en deed het maar iets beter dan toeval in een steekproef van 5.262 (AUC 0,57). Daarom zou CalmCampus telefoongegevens combineren met de eigen antwoorden van de student en dat algemene beeld aan de student zelf tonen, zonder diagnose.",
             source: 18,
             label: "Müller et al., <em>Scientific Reports</em>, 2021",
           },
@@ -199,7 +199,7 @@ const nl: typeof en = {
       items: [
         "CalmCampus is een welzijnstool, geen medisch hulpmiddel. Het stelt geen diagnose, behandelt niet en vervangt geen studentendiensten of professionele zorg.",
         "Geen enkele studie heeft CalmCampus al getest. De studies hierboven testten andere programma’s. Ze ondersteunen de redenering achter het ontwerp, niet het product.",
-        "We beweren niet dat de app burn-out of een andere aandoening kan herkennen. Hij stelt een paar vragen, meer niet.",
+        "We beweren niet dat de app burn-out of een andere aandoening kan herkennen. Hij is ontworpen om telefoongegevens te lezen, alleen op de telefoon zelf, en een paar vragen te stellen, meer niet.",
         "Waar digitale zelfhulp werkt, zijn de effecten bij studenten klein, en meer beweren we niet.",
       ],
     },

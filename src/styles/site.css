@@ -1137,6 +1137,10 @@ main:focus {
   background: var(--terracotta-200);
   color: #402310;
 }
+.status.planned {
+  background: var(--neutral-300);
+  color: var(--neutral-800);
+}
 @media (max-width: 720px) {
   .data-table,
   .data-table tbody,
