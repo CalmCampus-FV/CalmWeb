@@ -174,7 +174,7 @@ export default {
           {
             stat: "0.82 to 0.57",
             word: true,
-            text: "A GPS-based depression model looked accurate in 57 students (AUC 0.82) and was only slightly better than chance in a sample of 5,262 (AUC 0.57). That is why CalmCampus would combine phone data with the student's own answers and show that general picture back to them, without any diagnosis.",
+            text: "A GPS-based depression model looked accurate in 57 students (AUC 0.82) and was only slightly better than chance in a sample of 5,262 (AUC 0.57). That is why CalmCampus would not rely on phone data alone. It would combine it with the student's own answers and show that general picture back to them, without any diagnosis.",
             source: 18,
             label: "Müller et al., <em>Scientific Reports</em>, 2021",
           },
