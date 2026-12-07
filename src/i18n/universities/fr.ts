@@ -73,8 +73,8 @@ const fr: typeof en = {
       },
       {
         icon: "activity",
-        title: "Aucune donnée du téléphone dans la version 1",
-        text: "La première version pour iPhone ne lit ni données de santé, ni sommeil, ni pas, ni localisation. Des données comme le sommeil n’apparaissent que dans les aperçus, comme une idée à évaluer : désactivées par défaut et lues uniquement sur le téléphone.",
+        title: "Les données du téléphone y restent",
+        text: "L’app iPhone est conçue pour lire les données de santé, le temps d’écran, le sommeil, les pas et la localisation, avec au maximum quatre questions rapides par semaine. Tout serait traité uniquement sur le téléphone, et rien n’en sortirait. La lecture des données du téléphone est prévue, mais pas encore dans la version actuelle.",
       },
     ],
   },
@@ -179,7 +179,7 @@ const fr: typeof en = {
           {
             stat: "De 0,82 à 0,57",
             word: true,
-            text: "Un modèle de dépression fondé sur le GPS semblait précis chez 57 étudiants (AUC 0,82), puis à peine meilleur que le hasard sur un échantillon de 5 262 (AUC 0,57). C’est pourquoi CalmCampus ne déduit jamais l’état d’un étudiant à partir des données du téléphone. Le résultat vient de ses propres réponses.",
+            text: "Un modèle de dépression fondé sur le GPS semblait précis chez 57 étudiants (AUC 0,82), puis à peine meilleur que le hasard sur un échantillon de 5 262 (AUC 0,57). C’est pourquoi CalmCampus combinerait les données du téléphone avec les propres réponses de l’étudiant et lui montrerait cette vue d’ensemble, sans aucun diagnostic.",
             source: 18,
             label: "Müller et al., <em>Scientific Reports</em>, 2021",
           },
@@ -198,7 +198,7 @@ const fr: typeof en = {
       items: [
         "CalmCampus est un outil de bien-être, pas un dispositif médical. Il ne diagnostique ni ne traite, et ne remplace ni les services aux étudiants ni un suivi professionnel.",
         "Aucune étude n’a encore évalué CalmCampus. Les études ci-dessus portent sur d’autres programmes. Elles soutiennent le raisonnement derrière la conception, pas le produit.",
-        "Nous ne prétendons pas que l’app peut repérer un burn-out ou un quelconque trouble. Elle pose quelques questions, rien de plus.",
+        "Nous ne prétendons pas que l’app peut repérer un burn-out ou un quelconque trouble. Elle est conçue pour lire des données du téléphone, uniquement sur celui-ci, et poser quelques questions, rien de plus.",
         "Là où l’auto-assistance numérique fonctionne, ses effets chez les étudiants sont modestes, et nous ne prétendons pas davantage.",
       ],
     },

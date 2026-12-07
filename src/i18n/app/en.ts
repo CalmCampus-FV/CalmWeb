@@ -27,7 +27,7 @@ export default {
   how: {
     label: "How it works",
     title: "One check-in, step by step.",
-    lead: "This is the first version, and it is small on purpose. Here is everything it does.",
+    lead: "This is the weekly check-in, and it is small on purpose. The app is also designed to read phone data, only on the phone. Reading phone data is planned and isn't in the current version yet.",
     phone: {
       label:
         "A CalmCampus result screen: Worth a conversation. A few things stood out. Below it, a button to see support options and the line Saved on this phone only.",
@@ -142,7 +142,7 @@ export default {
       items: [
         "Diagnose, treat or give therapy. It does not replace a doctor or student services.",
         "Watch over you. Nobody sees your answers, so nobody will contact you about them.",
-        "Read your health data, sleep, steps or location.",
+        "Send phone data anywhere. The app is designed to read health data, screen time, sleep, steps and location, and all of it would stay on your phone.",
         "Send your answers to us, a university or an employer.",
       ],
     },

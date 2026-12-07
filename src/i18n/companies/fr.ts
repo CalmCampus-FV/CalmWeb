@@ -193,7 +193,7 @@ const fr: typeof en = {
       items: [
         "CalmCampus est un outil de bien-être, pas un dispositif médical. Il ne diagnostique ni ne traite quoi que ce soit.",
         "Il n’existe pas de version pour le monde du travail, et aucune entreprise n’utilise CalmCampus. Aucune étude n’a encore évalué l’app étudiante non plus.",
-        "Nous ne prétendons pas qu’elle réduit l’absentéisme, le stress ou le burn-out, ni qu’elle peut les repérer. Elle pose quelques questions, rien de plus.",
+        "Nous ne prétendons pas qu’elle réduit l’absentéisme, le stress ou le burn-out, ni qu’elle peut les repérer. Elle est conçue pour lire des données du téléphone, uniquement sur celui-ci, donc l’employeur ne les voit jamais, et poser quelques questions, rien de plus.",
         "Elle ne remplace ni la médecine du travail, ni un programme d’aide aux employés, ni un médecin, ni de meilleures conditions de travail.",
       ],
     },

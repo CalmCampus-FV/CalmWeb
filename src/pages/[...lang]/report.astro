@@ -114,7 +114,9 @@ const cols = t.data.columns;
                   {row.where}
                 </td>
                 <td role="cell" data-label={cols.status}>
-                  <span class:list={["status", row.ok ? "ok" : "no"]}>{row.status}</span>
+                  <span class:list={["status", row.ok === "planned" ? "planned" : row.ok ? "ok" : "no"]}>
+                    {row.status}
+                  </span>
                 </td>
               </tr>
             ))}

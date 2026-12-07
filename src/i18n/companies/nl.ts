@@ -195,7 +195,7 @@ const nl: typeof en = {
       items: [
         "CalmCampus is een welzijnstool, geen medisch hulpmiddel. Het stelt geen diagnose en behandelt niet.",
         "Er is geen versie voor de werkvloer, en geen enkel bedrijf gebruikt CalmCampus. Ook de studentenapp is nog door geen enkele studie getest.",
-        "We beweren niet dat de app verzuim, stress of burn-out vermindert, of dat hij een van die dingen kan herkennen. Hij stelt een paar vragen, meer niet.",
+        "We beweren niet dat de app verzuim, stress of burn-out vermindert, of dat hij een van die dingen kan herkennen. Hij is ontworpen om telefoongegevens te lezen, alleen op de telefoon zelf, zodat de werkgever ze nooit ziet, en een paar vragen te stellen, meer niet.",
         "Hij vervangt geen arbeidsarts, hulpprogramma voor medewerkers, dokter of betere werkomstandigheden.",
       ],
     },
