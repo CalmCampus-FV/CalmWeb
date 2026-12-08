@@ -15,6 +15,12 @@ Version 1.0, 9 October 2026. 35 sources, all verified. 31 are legally free to re
 - **Author lists completed** for Auerbach 2016, Mason 2025, Ebert 2019, Freeman 2017 and Hertenstein 2019, in APA 7 format: all authors when there are 20 or fewer, otherwise the first 19, an ellipsis, then the last author. Ebert 2019's author initials were corrected from Crossref and the paper (Martínez, K. U.; Kuechler, A.-M.).
 - Cover changed from "Draft 1" to "Version 1.0".
 
+## Changes in version 1.1 (December 2026)
+
+- Rebuilt from source (`dossier/`). Same 35 sources, numbers and citations; the text about CalmCampus now matches today's concept and wording rules. The dossier lists the changes at the end.
+- En and em dashes were replaced, also in the references: page ranges use "to", the title of Weisel 2019 has a colon, and the group author of Ebert 2019 a hyphen.
+- Nuijen 2025 still prints its DOI as in version 1.0, but the link behind it goes to the RIVM publication page (as in `index.csv`), because the DOI does not resolve.
+
 ## Corrections to the brief
 
 - **Lindsay et al. 2022** is real and the DOI is correct, but its title is "Psychological predictors of insomnia, anxiety and depression in university students: potential prevention targets". Its main focus is perfectionism, self-esteem and locus of control as predictors of insomnia. Insomnia predicting depression and anxiety is a secondary finding (β = 0.15 and 0.16). It is a Canadian sample (Queen's University), not European.
@@ -32,7 +38,7 @@ A second pass, made after the dossier was published, using sources that do not d
 - **Checked against abstracts only (paywalled):** Clement 2015, Hertenstein 2019 (OR 2.83 and 3.23, 13 studies), Melcher & Torous 2020, Liu 2026 (79 trials, 92 app conditions, adherence 61.8%, attrition 18.6% / 28.4%). All figures match.
 - **Website:** every percentage and large number on the hub and the impact report (`src/i18n/hub/`, `src/i18n/report/`) appears in `research_log.md` or `index.csv`.
 
-One open item: the RIVM report prints the DOI `10.21945/RIVM-2025-0106`, but it does not resolve at doi.org yet (404, handle not registered). It is cited as printed. The direct report link is https://www.rivm.nl/bibliotheek/rapporten/2025-0106.pdf. Re-test later and, if it stays unregistered, swap the URL in `index.csv` and the dossier. Update (December 2026): still unregistered, so `index.csv` now links to the RIVM publication page (the site follows); the DOI stays in its column as printed. `scripts/check-sources.py` reports it each week until it resolves; the dossier still needs the same swap in its next version.
+One open item: the RIVM report prints the DOI `10.21945/RIVM-2025-0106`, but it does not resolve at doi.org yet (404, handle not registered). It is cited as printed. The direct report link is https://www.rivm.nl/bibliotheek/rapporten/2025-0106.pdf. Re-test later and, if it stays unregistered, swap the URL in `index.csv` and the dossier. Update (December 2026): still unregistered, so `index.csv` now links to the RIVM publication page (the site follows); the DOI stays in its column as printed. `scripts/check-sources.py` reports it each week until it resolves; in dossier version 1.1 the link behind the printed DOI goes to the same page.
 
 ## Unverified (left out of the dossier)
 
@@ -62,7 +68,7 @@ The cover uses the supplied file `logos/svg/first-sprout-horizontal-color.svg` f
 
 ## Workplace sources, 30 November 2026
 
-Three sources (rows 38 to 40 in `index.csv`, claim area "i. Workplace mental health") were added for the companies page (`src/i18n/companies/`). They are **not in the dossier PDF yet**: the dossier (version 1.0, 35 sources) needs a new version that includes them.
+Three sources (rows 38 to 40 in `index.csv`, claim area "i. Workplace mental health") were added for the companies page (`src/i18n/companies/`). They are **not in the dossier**: versions 1.0 and 1.1 both have the same 35 sources.
 
 - **Carolan et al. 2017** (JMIR, doi:10.2196/jmir.7583): read through the Europe PMC REST record and full-text XML (PMC5550734, CC BY). The publisher page and the PMC web page refused automated access. All figures used (21 RCTs, g = 0.37 and 0.25) are in the abstract.
 - **EU-OSHA OSH Pulse 2022** (doi:10.2802/478476): every figure used (27%, Belgium 30%, Netherlands 28%, 46%, 50%, 58%, n = 27,250, EU27 n = 25,683) was checked in the full 51-page report PDF, including the country table for question C2 and the response breakdown for question E2. Not peer reviewed: a Flash Eurobarometer carried out by Ipsos for EU-OSHA.

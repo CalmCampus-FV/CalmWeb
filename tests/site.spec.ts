@@ -213,11 +213,30 @@ test("the companies page links to the general company demo, not the student one"
   }
 });
 
-test("no page links to the evidence dossier", async ({ page }) => {
-  for (const path of [...LANGS.flatMap((lang) => PAGES.map((p) => url(lang, p))), "/404.html"]) {
-    await page.goto(path);
-    await expect(page.locator('a[href*="dossier"]'), path).toHaveCount(0);
+test("the universities and report pages link to the evidence dossier", async ({ page, request }) => {
+  const label: Record<string, string> = {
+    en: "Read the evidence dossier (PDF, English)",
+    fr: "Lire le dossier de recherche (PDF, en anglais)",
+    nl: "Lees het onderzoeksdossier (pdf, Engelstalig)",
+  };
+  for (const lang of LANGS) {
+    for (const [path, area] of [
+      ["/universities/", "#research"],
+      ["/report/", "#principles"],
+    ] as const) {
+      await page.goto(url(lang, path));
+      const link = page.locator(`${area} a[href*="dossier"]`);
+      await expect(link, url(lang, path)).toHaveCount(1);
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("href", "/evidence-dossier.pdf");
+      await expect(link).toHaveText(label[lang]!);
+    }
   }
+  const pdf = await request.get("/evidence-dossier.pdf");
+  expect(pdf.status()).toBe(200);
+  expect(pdf.headers()["content-type"]).toContain("application/pdf");
+  // Universities should be able to find it: no noindex rule for it in vercel.json.
+  expect(JSON.stringify(vercel.headers)).not.toContain("noindex");
 });
 
 test("structured data is valid on every page", async ({ page }) => {

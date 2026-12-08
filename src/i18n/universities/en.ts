@@ -4,13 +4,13 @@
 export default {
   title: "CalmCampus for universities",
   description:
-    "A weekly wellbeing check-in where answers stay on the student's phone: the research behind it, previews to try, and what a pilot would involve.",
+    "A weekly wellbeing check-in where answers stay on the student's phone: the research behind it, previews to try, and how we could work with a university.",
   ogDescription:
-    "A weekly check-in where answers stay on the phone. Previews, research, and what a pilot with student services would involve.",
+    "A weekly check-in where answers stay on the phone. Previews, research, and how we could work with student services.",
   hero: {
     tags: ["For universities", "Began at the KU Leuven KICK Challenge 2026"],
     title: "A short weekly check-in that keeps students' answers private.",
-    lead: "CalmCampus is a small student project: a weekly wellbeing check-in where answers stay on the student's phone. We would like to test it carefully, with student services.",
+    lead: "CalmCampus is a small student project: a weekly wellbeing check-in where answers stay on the student's phone. If a university is interested, we would try it carefully, with student services.",
     ctaCall: "Book a 20-minute call",
     ctaPreview: "Try it in your browser",
     note: "No accounts, no analytics, nothing sent to the university.",
@@ -209,8 +209,8 @@ export default {
   },
   working: {
     label: "Working with universities",
-    title: "What a pilot would involve.",
-    lead: "Nothing is scheduled, and no institution has agreed to anything. CalmCampus began at the KU Leuven KICK Challenge 2026; that is where the idea started, not an endorsement by the university. If we work together, this is the order we would follow.",
+    title: "How we could work together.",
+    lead: "Nothing is scheduled, no test is planned and no institution has agreed to anything. CalmCampus began at the KU Leuven KICK Challenge 2026; that is where the idea started, not an endorsement by the university. If a university wanted to try it, this is the order we would follow.",
     steps: [
       { title: "Try a preview", text: "About five minutes in a browser, before we talk." },
       {

@@ -6,7 +6,7 @@ import Cite from "../../components/Cite.astro";
 import strings from "../../i18n/universities";
 import common from "../../i18n/common";
 import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
-import { BOOKING_URL } from "../../lib/links";
+import { BOOKING_URL, DOSSIER_URL } from "../../lib/links";
 
 export const getStaticPaths = () => langPaths(strings);
 const { lang } = Astro.props as { lang: Locale };
@@ -169,6 +169,9 @@ const jsonld = {
         <div class="label">{t.research.label}</div>
         <h2>{t.research.title}</h2>
         <p class="lead">{t.research.lead}</p>
+        <a href={DOSSIER_URL} class="btn btn-primary dossier-link" hreflang="en" type="application/pdf">
+          {c.dossier} <Icon name="arrow" />
+        </a>
       </div>
 
       {t.research.groups.map((group) => (
