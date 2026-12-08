@@ -6,13 +6,13 @@ import type en from "./en";
 const nl: typeof en = {
   title: "CalmCampus voor universiteiten",
   description:
-    "Een wekelijkse welzijnscheck-in waarbij de antwoorden op de telefoon blijven: het onderzoek erachter, previews om te proberen en wat een pilot zou inhouden.",
+    "Een wekelijkse welzijnscheck-in waarbij de antwoorden op de telefoon blijven: het onderzoek erachter, previews om te proberen en hoe we met een universiteit zouden kunnen samenwerken.",
   ogDescription:
-    "Een wekelijkse check-in waarbij de antwoorden op de telefoon blijven. Previews, onderzoek en wat een pilot met studentendiensten zou inhouden.",
+    "Een wekelijkse check-in waarbij de antwoorden op de telefoon blijven. Previews, onderzoek en hoe we met studentendiensten zouden kunnen samenwerken.",
   hero: {
     tags: ["Voor universiteiten", "Gestart op de KU Leuven KICK Challenge 2026"],
     title: "Een korte wekelijkse check-in die de antwoorden van studenten privé houdt.",
-    lead: "CalmCampus is een klein studentenproject: een wekelijkse welzijnscheck-in waarbij de antwoorden op de telefoon van de student blijven. We willen het graag zorgvuldig testen, samen met studentendiensten.",
+    lead: "CalmCampus is een klein studentenproject: een wekelijkse welzijnscheck-in waarbij de antwoorden op de telefoon van de student blijven. Als een universiteit interesse heeft, proberen we het zorgvuldig uit, samen met studentendiensten.",
     ctaCall: "Plan een gesprek van 20 minuten",
     ctaPreview: "Probeer het in je browser",
     note: "Geen accounts, geen analytics, niets wordt naar de universiteit gestuurd.",
@@ -215,8 +215,8 @@ const nl: typeof en = {
   },
   working: {
     label: "Samenwerken met universiteiten",
-    title: "Wat een pilot zou inhouden.",
-    lead: "Er is niets gepland en geen enkele instelling heeft ergens mee ingestemd. CalmCampus is gestart op de KU Leuven KICK Challenge 2026; daar is het idee ontstaan, het is geen steunbetuiging van de universiteit. Als we samenwerken, volgen we deze volgorde.",
+    title: "Hoe we zouden kunnen samenwerken.",
+    lead: "Er is niets gepland, er is geen test voorzien en geen enkele instelling heeft ergens mee ingestemd. CalmCampus is gestart op de KU Leuven KICK Challenge 2026; daar is het idee ontstaan, het is geen steunbetuiging van de universiteit. Als een universiteit het wil uitproberen, volgen we deze volgorde.",
     steps: [
       { title: "Probeer een preview", text: "Ongeveer vijf minuten in een browser, voordat we praten." },
       {

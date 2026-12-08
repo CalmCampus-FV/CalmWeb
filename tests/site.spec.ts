@@ -216,7 +216,7 @@ test("the companies page links to the general company demo, not the student one"
 test("the universities and report pages link to the evidence dossier", async ({ page, request }) => {
   const label: Record<string, string> = {
     en: "Read the evidence dossier (PDF, English)",
-    fr: "Lire le dossier scientifique (PDF, en anglais)",
+    fr: "Lire le dossier de recherche (PDF, en anglais)",
     nl: "Lees het onderzoeksdossier (pdf, Engelstalig)",
   };
   for (const lang of LANGS) {
