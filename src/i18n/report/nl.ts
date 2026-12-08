@@ -88,7 +88,7 @@ const nl: typeof en = {
         ok: false,
       },
       {
-        signal: "Gezondheidsgegevens, schermtijd, slaap, stappen en locatie",
+        signal: "Gezondheidsgegevens (slaap, stappen) en schermtijd",
         why: "Zouden je eigen antwoorden aanvullen tot een algemeen beeld van je week",
         where: "Zouden alleen op je telefoon verwerkt worden",
         status: "Gepland",

@@ -142,7 +142,7 @@ export default {
       items: [
         "Diagnose, treat or give therapy. It does not replace a doctor or student services.",
         "Watch over you. Nobody sees your answers, so nobody will contact you about them.",
-        "Send phone data anywhere. The app is designed to read health data, screen time, sleep, steps and location, and all of it would stay on your phone.",
+        "Send phone data anywhere. The app is designed to read health data, such as sleep and steps, and screen time, and all of it would stay on your phone.",
         "Send your answers to us, a university or an employer.",
       ],
     },
