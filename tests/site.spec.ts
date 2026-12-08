@@ -178,7 +178,23 @@ test("every booking button opens the booking page in a new tab", async ({ page }
         await expect(button).toHaveAttribute("target", "_blank");
         await expect(button).toHaveAttribute("rel", "noopener");
       }
-      await expect(page.locator('#contact a[href="mailto:contact@calmcampus.app"]')).toHaveCount(1);
+    }
+  }
+});
+
+test("the contact section shows the right email address on every page", async ({ page }) => {
+  const emails: Record<string, string> = {
+    "/companies/": "florian@calmcampus.app",
+    "/universities/": "helene@calmcampus.app",
+  };
+  for (const lang of LANGS) {
+    for (const path of PAGES) {
+      const email = emails[path] ?? "contact@calmcampus.app";
+      await page.goto(url(lang, path));
+      const link = page.locator('#contact a[href^="mailto:"]');
+      await expect(link, url(lang, path)).toHaveCount(1);
+      await expect(link).toHaveAttribute("href", `mailto:${email}`);
+      await expect(link).toHaveText(email);
     }
   }
 });
