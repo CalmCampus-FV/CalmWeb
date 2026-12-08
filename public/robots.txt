@@ -1,5 +1,5 @@
-# Search engines may crawl everything; pages that should stay out of results carry
-# <meta name="robots" content="noindex"> (the university previews and the forms).
+# Search engines may crawl everything here. The 404 page carries <meta name="robots" content="noindex">.
+# The demos (uni.calmcampus.app, biz.calmcampus.app) and the forms (form.calmcampus.app) live on their own subdomains, which send their own noindex headers.
 # Cloudflare adds its own content signals above this file.
 User-agent: *
 Allow: /

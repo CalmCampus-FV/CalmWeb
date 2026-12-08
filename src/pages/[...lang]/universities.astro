@@ -6,6 +6,7 @@ import Cite from "../../components/Cite.astro";
 import strings from "../../i18n/universities";
 import common from "../../i18n/common";
 import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
+import { BOOKING_URL } from "../../lib/links";
 
 export const getStaticPaths = () => langPaths(strings);
 const { lang } = Astro.props as { lang: Locale };
@@ -47,8 +48,9 @@ const jsonld = {
         <h1>{t.hero.title}</h1>
         <p class="lead">{t.hero.lead}</p>
         <div class="hero-ctas">
-          <a href="#contact" class="btn btn-primary">
+          <a href={BOOKING_URL} class="btn btn-primary" target="_blank" rel="noopener">
             {t.hero.ctaCall} <Icon name="arrow" />
+            <span class="sr"> {c.opensInNewTab}</span>
           </a>
           <a href="#previews" class="btn btn-secondary">
             {t.hero.ctaPreview}
@@ -167,11 +169,6 @@ const jsonld = {
         <div class="label">{t.research.label}</div>
         <h2>{t.research.title}</h2>
         <p class="lead">{t.research.lead}</p>
-        <a href="/evidence-dossier.pdf" class="btn btn-primary dossier-btn" target="_blank" rel="noopener">
-          {t.research.dossier}
-          <span class="sr"> {c.opensInNewTab}</span> <Icon name="arrow" />
-        </a>
-        <p class="dossier-meta">{t.research.dossierMeta}</p>
       </div>
 
       {t.research.groups.map((group) => (
@@ -265,9 +262,15 @@ const jsonld = {
           </div>
         ))}
       </div>
-      <a href="mailto:contact@calmcampus.app" class="btn btn-cream">
-        <Icon name="mail" /> contact@calmcampus.app
-      </a>
+      <div class="contact-ctas">
+        <a href={BOOKING_URL} class="btn btn-cream" target="_blank" rel="noopener">
+          {t.contact.book} <Icon name="arrow" />
+          <span class="sr"> {c.opensInNewTab}</span>
+        </a>
+        <a href="mailto:contact@calmcampus.app" class="btn btn-cream-outline">
+          <Icon name="mail" /> contact@calmcampus.app
+        </a>
+      </div>
     </div>
   </section>
 </Base>

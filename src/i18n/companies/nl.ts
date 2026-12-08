@@ -70,7 +70,7 @@ const nl: typeof en = {
       },
       {
         title: "Eén volgende stap",
-        text: "De app toont waarop de persoon ja heeft geantwoord en geeft aan waar ondersteuning te vinden is, als die persoon dat wil. Het is geen score en geen diagnose.",
+        text: "De app toont waarop de persoon ja heeft geantwoord en wijst, als die persoon dat wil, de weg naar ondersteuning die al bestaat. Het is geen score en geen diagnose.",
       },
       {
         title: "Hun weken, op hun telefoon",
@@ -85,7 +85,7 @@ const nl: typeof en = {
         "<strong>Dezelfde privacy.</strong> Het privacyontwerp hieronder zou voor een werkgever niet veranderen.",
       ],
     },
-    foot: "De app is er voor iPhone, in het Engels, Frans en Nederlands. Hij staat nog niet in de App Store. De browserdemo van de check-in voor studenten is in het Engels of Frans en kan afwijken van de app.",
+    foot: "De app is voor iPhone, in het Engels, Frans en Nederlands. Hij staat nog niet in de App Store. De browserdemo van de check-in voor studenten is in het Engels of Frans en kan afwijken van de app.",
     demo: "Probeer de check-in voor studenten in je browser",
   },
   privacy: {
@@ -96,7 +96,7 @@ const nl: typeof en = {
       {
         icon: "phone",
         title: "Alleen op de telefoon",
-        text: "Antwoorden worden op de telefoon van de persoon bewaard. De app maakt geen netwerkverbindingen, en er is geen server die antwoorden bijhoudt.",
+        text: "Antwoorden worden op de telefoon van de persoon bewaard. De app maakt zelf geen netwerkverbindingen, en er is geen server die antwoorden bijhoudt.",
       },
       {
         icon: "eye-off",
@@ -123,12 +123,12 @@ const nl: typeof en = {
   demos: {
     label: "Demo’s",
     title: "Gemaakt voor één organisatie, om te bekijken.",
-    lead: "Elke demo toont hoe de check-in eruit kan zien voor één organisatie: met haar naam, haar taal en de hulp waar mensen nu al terechtkunnen. Ze werken in je browser, je hoeft niets te installeren, en ze duren een paar minuten.",
+    lead: "Elke demo toont hoe de check-in eruit zou kunnen zien voor één organisatie: met haar naam, haar taal en de hulp waar mensen nu al terechtkunnen. Ze werken in je browser, je hoeft niets te installeren, en ze duren een paar minuten.",
     note: "Een demo maken is geen samenwerking: geen van deze organisaties heeft ergens mee ingestemd, gebruikt CalmCampus of heeft het gesteund. Antwoorden in een demo blijven in je browser.",
     items: [
       {
         name: "BubblyDoo",
-        text: "Een wekelijkse check-in zoals die eruit kan zien voor het team van BubblyDoo, met verwijzingen naar hulp op het werk en daarbuiten. In het Engels en het Nederlands.",
+        text: "Een wekelijkse check-in zoals die eruit zou kunnen zien voor het team van BubblyDoo, met verwijzingen naar hulp op het werk en daarbuiten. In het Engels en het Nederlands.",
         link: '<a href="https://biz.calmcampus.app/bubblydoo/">Open de BubblyDoo-demo</a>',
       },
       {
@@ -138,12 +138,12 @@ const nl: typeof en = {
       },
       {
         name: "Securex",
-        text: "Een extra welzijnsoptie die een preventieadviseur of HR-team aan klantbedrijven kan aanbieden. In het Nederlands, het Frans en het Engels.",
+        text: "Een extra welzijnsoptie die een preventieadviseur of HR-team aan klantbedrijven zou kunnen aanbieden. In het Nederlands, het Frans en het Engels.",
         link: '<a href="https://biz.calmcampus.app/for/securex/">Open de Securex-demo</a>',
       },
       {
         name: "Xerius",
-        text: "Een check-in voor zelfstandigen en freelancers, die geen werkgever of HR-dienst hebben, die Xerius aan zijn leden kan aanbieden. In het Nederlands, het Frans en het Engels.",
+        text: "Een check-in voor zelfstandigen en freelancers, die geen werkgever of HR-dienst hebben, die Xerius aan zijn leden zou kunnen aanbieden. In het Nederlands, het Frans en het Engels.",
         link: '<a href="https://biz.calmcampus.app/for/xerius/">Open de Xerius-demo</a>',
       },
     ],
@@ -152,9 +152,6 @@ const nl: typeof en = {
     label: "Onderzoek",
     title: "Gebouwd op onderzoek. Eerlijk over de hiaten.",
     lead: "Digitale welzijnsprogramma’s kunnen mensen op het werk een beetje helpen. De meeste apps verliezen hun gebruikers snel, en veel apps delen gegevens die ze niet zouden mogen delen. CalmCampus is rond die bevindingen ontworpen, maar is zelf nog niet getest.",
-    dossier: "Lees het onderzoeksdossier (pdf, Engels)",
-    dossierMeta:
-      "Het dossier behandelt onze 35 bronnen over studenten en apps. De bronnen over werk op deze pagina zijn gelinkt vanuit elke kaart hieronder en komen in de volgende versie van het dossier.",
     work: {
       title: "Wat digitale ondersteuning op het werk kan doen",
       evidence: [
@@ -195,7 +192,7 @@ const nl: typeof en = {
       items: [
         "CalmCampus is een welzijnstool, geen medisch hulpmiddel. Het stelt geen diagnose en behandelt niet.",
         "Er is geen versie voor de werkvloer, en geen enkel bedrijf gebruikt CalmCampus. Ook de studentenapp is nog door geen enkele studie getest.",
-        "We beweren niet dat de app verzuim, stress of burn-out vermindert, of dat hij een van die dingen kan herkennen. Hij is ontworpen om telefoongegevens te lezen, alleen op de telefoon zelf, zodat de werkgever ze nooit ziet, en een paar vragen te stellen, meer niet.",
+        "We beweren niet dat de app verzuim, stress of burn-out vermindert, of dat hij een van die dingen kan herkennen. Hij is ontworpen om telefoongegevens te lezen, alleen op de telefoon zelf, zodat de werkgever ze nooit zou zien, en een paar vragen te stellen, meer niet.",
         "Hij vervangt geen arbeidsarts, hulpprogramma voor medewerkers, dokter of betere werkomstandigheden.",
       ],
     },
@@ -258,7 +255,8 @@ const nl: typeof en = {
   contact: {
     label: "Contact",
     title: "Een gesprek van 20 minuten is genoeg om te beginnen.",
-    lead: "Zorg je voor het welzijn van medewerkers? Schrijf ons. We beantwoorden elk bericht.",
+    book: "Plan een gesprek van 20 minuten",
+    lead: "Zorg je voor het welzijn van medewerkers? Plan een moment dat je past, of schrijf ons. We beantwoorden elk bericht.",
     cards: [
       {
         title: "HR en people managers",

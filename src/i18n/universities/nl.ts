@@ -117,10 +117,7 @@ const nl: typeof en = {
   research: {
     label: "Onderzoek",
     title: "Gebouwd op onderzoek. Ontworpen om getest te worden.",
-    lead: "Ons onderzoeksdossier bespreekt 35 studies en rapporten. De nood is goed gedocumenteerd. Wat nog openligt, is of CalmCampus zelf iemand helpt, en dat willen we graag testen.",
-    dossier: "Lees het volledige onderzoeksdossier (pdf, Engels)",
-    dossierMeta:
-      "16 pagina’s voor studentendiensten, ethische commissies en onderzoekers. Elke bron is gelinkt en nagekeken aan de hand van de gegevens van de uitgever of de repository.",
+    lead: "We hebben 35 studies en rapporten bekeken. De nood is goed gedocumenteerd. Wat nog openligt, is of CalmCampus zelf iemand helpt, en dat willen we graag testen.",
     groups: [
       {
         title: "De nood, in gepubliceerde studies",
@@ -257,7 +254,8 @@ const nl: typeof en = {
   contact: {
     label: "Contact",
     title: "Een gesprek van 20 minuten is genoeg om te beginnen.",
-    lead: "Schrijf ons en we zoeken een moment. We beantwoorden elk bericht.",
+    book: "Plan een gesprek van 20 minuten",
+    lead: "Plan een moment dat je past, of schrijf ons. We beantwoorden elk bericht.",
     cards: [
       {
         title: "Studentendiensten",

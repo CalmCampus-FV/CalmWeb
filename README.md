@@ -6,7 +6,7 @@
 ![Languages: EN FR NL](https://img.shields.io/badge/languages-EN%20%C2%B7%20FR%20%C2%B7%20NL-blue.svg)
 ![No trackers](https://img.shields.io/badge/trackers-none-brightgreen.svg)
 
-**The website of CalmCampus**, a privacy-first wellness companion for university students: the marketing site (hub, universities, companies (CalmTeams by CalmCampus), app), the impact report and the evidence dossier behind their claims. Live at [**calmcampus.app**](https://calmcampus.app/).
+**The website of CalmCampus**, a privacy-first wellness companion for university students: the marketing site (hub, universities, companies (CalmTeams by CalmCampus), app) and the impact report. Live at [**calmcampus.app**](https://calmcampus.app/).
 
 <p align="center">
   <img src="public/assets/og-image.png" width="600" alt="CalmCampus: A weekly check-in that stays on your phone">
@@ -20,7 +20,7 @@
 | [`src/i18n/`](src/i18n/) | The text. One folder per page (plus `common/` for the header and footer) with `en.ts`, `fr.ts`, `nl.ts`. `index.ts` has the language helpers |
 | [`src/layouts/`](src/layouts/), [`src/components/`](src/components/) | `Base.astro` (head, header, footer), `Header`, `Footer`, `Icon`, `Cite` (a link to a source in `research/index.csv`) |
 | [`src/styles/`](src/styles/) | `tokens.css` (design tokens, fonts), `site.css` (shared styles), `pages/<page>.css` (one page's own rules) |
-| [`public/`](public/) | Files served as they are: `assets/` (brand, fonts, `icons.svg`, og image), `evidence-dossier.pdf`, `robots.txt` |
+| [`public/`](public/) | Files served as they are: `assets/` (brand, fonts, `icons.svg`, og image), `evidence-dossier.pdf` (unlinked), `robots.txt` |
 | [`research/`](research/) | The evidence behind the site's claims: source index (`index.csv`, one row per source), `NOTES.md`, `research_log.md`, `download_papers.sh` |
 | [`scripts/`](scripts/) | `check-site.py` (the check CI runs on the built site) and `check-sources.py` (the weekly check that every source still resolves) |
 | [`tests/`](tests/) | Playwright browser tests with axe accessibility checks (`site.spec.ts`) |
@@ -98,8 +98,8 @@ Corrections to a claim or source are especially welcome, see [CONTRIBUTING.md](C
 
 ## Team
 
-- **Florian Braùn**, co-founder, product and engineering (Engineering Technology): [braunf.com](https://braunf.com)
-- **Hélène David**, co-founder, business and partnerships (Economics and Business): [helene-david.com](https://helene-david.com)
+- **Florian Braùn**, co-founder, product and engineering, studies Applied Computer Science (AI & Data Engineering): [braunf.com](https://braunf.com)
+- **Hélène David**, co-founder, business, studies International Business Management (Marketing): [helene-david.com](https://helene-david.com)
 
 ## License
 

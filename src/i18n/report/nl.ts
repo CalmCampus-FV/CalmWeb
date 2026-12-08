@@ -60,7 +60,7 @@ const nl: typeof en = {
         title: "Eerst testen, dan opschalen",
         text: "We onderbouwen onze aanpak met gepubliceerd onderzoek en zeggen duidelijk wat niet bewezen is.",
         bullets: [
-          "35 studies en rapporten doorgenomen in ons onderzoeksdossier",
+          "35 studies en rapporten doorgenomen",
           "We willen graag testen of de app helpt",
           "We willen resultaten openlijk delen, ook ongunstige",
         ],
@@ -127,7 +127,7 @@ const nl: typeof en = {
         text: "Hoe vaak voelt iemand zich slechter na een check-in, en hoe zouden we dat moeten opvolgen?",
       },
     ],
-    foot: 'Er is niets gepland en er zijn nog geen resultaten. Lees ons <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">onderzoeksdossier (in het Engels)<span class="sr"> (opent in een nieuw tabblad)</span></a> voor het onderzoek hierachter.',
+    foot: "Er is niets gepland en er zijn nog geen resultaten.",
   },
   contact: {
     label: "Vragen",

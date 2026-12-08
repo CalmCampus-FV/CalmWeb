@@ -68,7 +68,7 @@ export default {
       },
       {
         title: "One next step",
-        text: "The app shows what the person answered yes to and suggests where support is, if they want it. It is not a score and not a diagnosis.",
+        text: "The app shows what the person answered yes to and, if they want, points to support that already exists. It is not a score and not a diagnosis.",
       },
       {
         title: "Their weeks, on their phone",
@@ -94,7 +94,7 @@ export default {
       {
         icon: "phone",
         title: "On the phone only",
-        text: "Answers are stored on the person's phone. The app makes no network calls, and there is no server holding answers.",
+        text: "Answers are stored on the person's phone. The app makes no network calls of its own, and there is no server holding answers.",
       },
       {
         icon: "eye-off",
@@ -150,9 +150,6 @@ export default {
     label: "Research",
     title: "Built on research. Honest about the gaps.",
     lead: "Digital wellbeing programmes can help people at work a little. Most apps lose their users quickly, and many share data they should not. CalmCampus is designed around those findings, but it has not been tested itself.",
-    dossier: "Read the evidence dossier (PDF)",
-    dossierMeta:
-      "The dossier covers our 35 student and app sources. The workplace sources on this page are linked from each card below and will be added to its next version.",
     work: {
       title: "What digital support at work can do",
       evidence: [
@@ -193,7 +190,7 @@ export default {
       items: [
         "CalmCampus is a wellness tool, not a medical device. It does not diagnose or treat anything.",
         "There is no workplace version, and no company uses CalmCampus. No study has tested the student app yet either.",
-        "We do not claim it reduces absence, stress or burnout, or that it can spot any of them. It is designed to read phone data, only on the phone, so the employer never sees it, and ask a few questions, nothing more.",
+        "We do not claim it reduces absence, stress or burnout, or that it can spot any of them. It is designed to read phone data, only on the phone, so the employer would never see it, and ask a few questions, nothing more.",
         "It does not replace occupational health, an assistance programme, a doctor or better working conditions.",
       ],
     },
@@ -256,7 +253,8 @@ export default {
   contact: {
     label: "Get in touch",
     title: "A 20-minute call is enough to start.",
-    lead: "If you look after staff wellbeing, write to us. We reply to every message.",
+    book: "Book a 20-minute call",
+    lead: "If you look after staff wellbeing, book a time that suits you, or write to us. We reply to every message.",
     cards: [
       {
         title: "HR and people leads",
