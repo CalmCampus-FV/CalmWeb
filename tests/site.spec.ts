@@ -213,7 +213,8 @@ test("the companies page links to the general company demo, not the student one"
   }
 });
 
-test("the universities and report pages link to the evidence dossier", async ({ page, request }) => {
+test("the universities and report pages link to the evidence dossier on docs.calmcampus.app", async ({ page }) => {
+  const dossier = "https://docs.calmcampus.app/evidence-dossier.pdf";
   const label: Record<string, string> = {
     en: "Read the evidence dossier (PDF, English)",
     fr: "Lire le dossier de recherche (PDF, en anglais)",
@@ -228,14 +229,14 @@ test("the universities and report pages link to the evidence dossier", async ({ 
       const link = page.locator(`${area} a[href*="dossier"]`);
       await expect(link, url(lang, path)).toHaveCount(1);
       await expect(link).toBeVisible();
-      await expect(link).toHaveAttribute("href", "/evidence-dossier.pdf");
+      await expect(link).toHaveAttribute("href", dossier);
       await expect(link).toHaveText(label[lang]!);
     }
   }
-  const pdf = await request.get("/evidence-dossier.pdf");
-  expect(pdf.status()).toBe(200);
-  expect(pdf.headers()["content-type"]).toContain("application/pdf");
-  // Universities should be able to find it: no noindex rule for it in vercel.json.
+  // The old address redirects there (the preview server does not apply vercel.json), and the PDF is not in this repo.
+  expect(vercel.redirects).toContainEqual({ source: "/evidence-dossier.pdf", destination: dossier, permanent: true });
+  expect(fs.existsSync(new URL("../public/evidence-dossier.pdf", import.meta.url))).toBe(false);
+  // No noindex rule in vercel.json.
   expect(JSON.stringify(vercel.headers)).not.toContain("noindex");
 });
 
