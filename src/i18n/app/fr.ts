@@ -29,7 +29,7 @@ const fr: typeof en = {
   how: {
     label: "Comment ça marche",
     title: "Un bilan, étape par étape.",
-    lead: "C’est la première version, et elle est volontairement simple. Voici tout ce qu’elle fait.",
+    lead: "Voici le bilan hebdomadaire, volontairement simple. L’app est aussi conçue pour lire des données du téléphone, uniquement sur celui-ci. La lecture des données du téléphone est prévue, mais pas encore dans la version actuelle.",
     phone: {
       label:
         "Un écran de résultat CalmCampus : Une conversation utile. Quelques choses ressortent. En dessous, un bouton Voir les soutiens possibles et la mention Enregistré uniquement sur ce téléphone.",
@@ -144,7 +144,7 @@ const fr: typeof en = {
       items: [
         "Poser un diagnostic, soigner ou faire de la thérapie. Elle ne remplace ni un médecin ni les services aux étudiants.",
         "Vous surveiller. Personne ne voit vos réponses, donc personne ne vous contactera à leur sujet.",
-        "Lire vos données de santé, votre sommeil, vos pas ou votre localisation.",
+        "Envoyer les données de votre téléphone où que ce soit. L’app est conçue pour lire les données de santé, comme le sommeil et les pas, et le temps d’écran, et tout resterait sur votre téléphone.",
         "Envoyer vos réponses, que ce soit à nous, à une université ou à un employeur.",
       ],
     },

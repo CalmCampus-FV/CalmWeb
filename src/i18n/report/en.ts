@@ -1,5 +1,8 @@
 // The impact report (calmcampus.app/report/). Strings may hold inline HTML (<em>, <strong>, <a>).
 // Links to site pages are written in English ("/report/") and get the language prefix automatically.
+/** A row of the data table. ok sets the status colour: true green, false pink, "planned" grey. */
+type DataRow = { signal: string; why: string; where: string; status: string; ok: boolean | "planned" };
+
 export default {
   title: "Impact report | CalmCampus",
   description:
@@ -64,7 +67,7 @@ export default {
   data: {
     label: "Data and privacy",
     title: "What the app uses, and what it never touches.",
-    lead: "Everything the first version handles is listed here, with where it lives.",
+    lead: "Everything the app is designed to handle is listed here, with where it would live.",
     columns: { signal: "Signal", why: "Why", where: "Where it lives", status: "Status" },
     rows: [
       {
@@ -81,7 +84,13 @@ export default {
         status: "Never collected",
         ok: false,
       },
-      { signal: "Location", why: "Not needed", where: "Not collected", status: "Never collected", ok: false },
+      {
+        signal: "Health data (sleep, steps) and screen time",
+        why: "Would add to your own answers for a general picture of your week",
+        where: "Would be processed only on your phone",
+        status: "Planned",
+        ok: "planned",
+      },
       {
         signal: "Contacts or calendar",
         why: "Not needed",
@@ -103,7 +112,7 @@ export default {
         status: "Not built in",
         ok: false,
       },
-    ],
+    ] satisfies DataRow[] as DataRow[],
   },
   measure: {
     label: "What we would like to test",

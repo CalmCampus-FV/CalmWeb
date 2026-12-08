@@ -31,7 +31,7 @@ const nl: typeof en = {
   how: {
     label: "Hoe het werkt",
     title: "Eén check-in, stap voor stap.",
-    lead: "Dit is de eerste versie, en die is bewust klein. Hier is alles wat ze doet.",
+    lead: "Dit is de wekelijkse check-in, en die is bewust klein. De app is ook ontworpen om telefoongegevens te lezen, alleen op de telefoon zelf. Het lezen van telefoongegevens is gepland, maar zit nog niet in de huidige versie.",
     phone: {
       label:
         "Een resultaatscherm van CalmCampus: Een gesprek waard. Een paar dingen vielen op. Daaronder een knop om te zien waar je terechtkunt en de zin Alleen op deze telefoon bewaard.",
@@ -150,7 +150,7 @@ const nl: typeof en = {
       items: [
         "Een diagnose stellen, behandelen of therapie geven. De app vervangt geen arts of studentendiensten.",
         "Je in de gaten houden. Niemand ziet je antwoorden, dus niemand zal je erover contacteren.",
-        "Je gezondheidsgegevens, slaap, stappen of locatie uitlezen.",
+        "Telefoongegevens doorsturen. De app is ontworpen om gezondheidsgegevens, zoals slaap en stappen, en schermtijd te lezen, en alles zou op je telefoon blijven.",
         "Je antwoorden naar ons, een universiteit of een werkgever sturen.",
       ],
     },

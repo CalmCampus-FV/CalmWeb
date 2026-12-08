@@ -193,7 +193,7 @@ export default {
       items: [
         "CalmCampus is a wellness tool, not a medical device. It does not diagnose or treat anything.",
         "There is no workplace version, and no company uses CalmCampus. No study has tested the student app yet either.",
-        "We do not claim it reduces absence, stress or burnout, or that it can spot any of them. It asks a few questions and nothing more.",
+        "We do not claim it reduces absence, stress or burnout, or that it can spot any of them. It is designed to read phone data, only on the phone, so the employer never sees it, and ask a few questions, nothing more.",
         "It does not replace occupational health, an assistance programme, a doctor or better working conditions.",
       ],
     },

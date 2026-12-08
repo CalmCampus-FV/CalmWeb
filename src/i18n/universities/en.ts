@@ -68,8 +68,8 @@ export default {
       },
       {
         icon: "activity",
-        title: "No phone data in version 1",
-        text: "The first iPhone version does not read health data, sleep, steps or location. Signals such as sleep appear only in the previews, as an idea to test: off by default and read only on the phone.",
+        title: "Phone data stays on the phone",
+        text: "The iPhone app is designed to read health data, such as sleep and steps, and screen time, plus at most four quick questions a week. All of it would be processed only on the phone, and nothing would leave the device. Reading phone data is planned and isn't in the current version yet.",
       },
     ],
   },
@@ -174,7 +174,7 @@ export default {
           {
             stat: "0.82 to 0.57",
             word: true,
-            text: "A GPS-based depression model looked accurate in 57 students (AUC 0.82) and was only slightly better than chance in a sample of 5,262 (AUC 0.57). That is why CalmCampus never infers how a student is doing from phone data. The result comes from their own answers.",
+            text: "A GPS-based depression model looked accurate in 57 students (AUC 0.82) and was only slightly better than chance in a sample of 5,262 (AUC 0.57). That is why CalmCampus would not rely on phone data alone. It would combine it with the student's own answers and show that general picture back to them, without any diagnosis.",
             source: 18,
             label: "Müller et al., <em>Scientific Reports</em>, 2021",
           },
@@ -193,7 +193,7 @@ export default {
       items: [
         "CalmCampus is a wellness tool, not a medical device. It does not diagnose or treat, and it does not replace student services or professional care.",
         "No study has tested CalmCampus yet. The studies above tested other programmes. They support the reasoning behind the design, not the product.",
-        "We do not claim the app can spot burnout or any condition. It asks a few questions and nothing more.",
+        "We do not claim the app can spot burnout or any condition. It is designed to read phone data, only on the phone, and ask a few questions, nothing more.",
         "Where digital self-help works, effects in students are small, and we do not claim more.",
       ],
     },

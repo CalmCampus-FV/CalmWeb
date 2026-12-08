@@ -70,7 +70,7 @@ const nl: typeof en = {
   data: {
     label: "Gegevens en privacy",
     title: "Wat de app gebruikt, en wat hij nooit aanraakt.",
-    lead: "Alles wat de eerste versie verwerkt, staat hier, met de plek waar het bewaard wordt.",
+    lead: "Alles wat de app volgens het ontwerp zou verwerken, staat hier, met de plek waar het bewaard zou worden.",
     columns: { signal: "Gegeven", why: "Waarom", where: "Waar het staat", status: "Status" },
     rows: [
       {
@@ -87,7 +87,13 @@ const nl: typeof en = {
         status: "Nooit verzameld",
         ok: false,
       },
-      { signal: "Locatie", why: "Niet nodig", where: "Niet verzameld", status: "Nooit verzameld", ok: false },
+      {
+        signal: "Gezondheidsgegevens (slaap, stappen) en schermtijd",
+        why: "Zouden je eigen antwoorden aanvullen tot een algemeen beeld van je week",
+        where: "Zouden alleen op je telefoon verwerkt worden",
+        status: "Gepland",
+        ok: "planned",
+      },
       {
         signal: "Contacten of agenda",
         why: "Niet nodig",
