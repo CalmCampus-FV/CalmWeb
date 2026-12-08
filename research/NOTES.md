@@ -17,16 +17,17 @@ Version 1.0, 9 October 2026. 35 sources, all verified. 31 are legally free to re
 
 ## Changes in version 1.1 (December 2026)
 
-- Rebuilt from source (`dossier/`). Same 35 sources, numbers and citations; the text about CalmCampus now matches today's concept and wording rules. The dossier lists the changes at the end.
+- Rebuilt from source (HTML and CSS). Same 35 sources, numbers and citations; the text about CalmCampus now matches today's concept and wording rules. The dossier lists the changes at the end.
 - En and em dashes were replaced, also in the references: page ranges use "to", the title of Weisel 2019 has a colon, and the group author of Ebert 2019 a hyphen.
 - Nuijen 2025 still prints its DOI as in version 1.0, but the link behind it goes to the RIVM publication page (as in `index.csv`), because the DOI does not resolve.
+- December 2026: the dossier and its source moved to the CalmDocs repo, served at https://docs.calmcampus.app/evidence-dossier.pdf.
 
 ## Corrections to the brief
 
 - **Lindsay et al. 2022** is real and the DOI is correct, but its title is "Psychological predictors of insomnia, anxiety and depression in university students: potential prevention targets". Its main focus is perfectionism, self-esteem and locus of control as predictors of insomnia. Insomnia predicting depression and anxiety is a secondary finding (β = 0.15 and 0.16). It is a Canadian sample (Queen's University), not European.
-- **Auerbach et al. 2018** is in the *Journal of Abnormal Psychology* 127(7), 623–638, doi:10.1037/abn0000362. The 35% figure (lifetime) and n = 13,984 are both confirmed in the abstract. The matching 12-month figure is 31%.
+- **Auerbach et al. 2018** is in the *Journal of Abnormal Psychology* 127(7), 623 to 638, doi:10.1037/abn0000362. The 35% figure (lifetime) and n = 13,984 are both confirmed in the abstract. The matching 12-month figure is 31%.
 - **RIVM/Trimbos 2025** is a government report, not peer reviewed: Nuijen et al., RIVM-rapport 2025-0106, doi:10.21945/RIVM-2025-0106.
-- **StudentLife (Wang et al. 2014)** is a conference paper in the UbiComp '14 proceedings, pages 3–14. It had 48 students in one class at one college.
+- **StudentLife (Wang et al. 2014)** is a conference paper in the UbiComp '14 proceedings, pages 3 to 14. It had 48 students in one class at one college.
 
 ## Independent re-check, 18 October 2026
 

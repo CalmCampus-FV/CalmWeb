@@ -20,15 +20,15 @@
 | [`src/i18n/`](src/i18n/) | The text. One folder per page (plus `common/` for the header and footer) with `en.ts`, `fr.ts`, `nl.ts`. `index.ts` has the language helpers |
 | [`src/layouts/`](src/layouts/), [`src/components/`](src/components/) | `Base.astro` (head, header, footer), `Header`, `Footer`, `Icon`, `Cite` (a link to a source in `research/index.csv`) |
 | [`src/styles/`](src/styles/) | `tokens.css` (design tokens, fonts), `site.css` (shared styles), `pages/<page>.css` (one page's own rules) |
-| [`public/`](public/) | Files served as they are: `assets/` (brand, fonts, `icons.svg`, og image), `evidence-dossier.pdf` (the evidence dossier, version 1.1, linked from `/universities/` and `/report/`), `robots.txt` |
-| [`research/`](research/) | The evidence behind the site's claims: source index (`index.csv`, one row per source), `NOTES.md`, `research_log.md`, `download_papers.sh`. `dossier/` is the HTML and CSS source of the evidence dossier, `archive/` keeps version 1.0 (not served) |
-| [`scripts/`](scripts/) | `check-site.py` (the check CI runs on the built site) and `check-sources.py` (the weekly check that every source still resolves), `build-dossier.sh` (renders `research/dossier/` to `public/evidence-dossier.pdf` with WeasyPrint) |
+| [`public/`](public/) | Files served as they are: `assets/` (brand, fonts, `icons.svg`, og image), `robots.txt` |
+| [`research/`](research/) | The evidence behind the site's claims: source index (`index.csv`, one row per source), `NOTES.md`, `research_log.md`, `download_papers.sh` |
+| [`scripts/`](scripts/) | `check-site.py` (the check CI runs on the built site) and `check-sources.py` (the weekly check that every source still resolves) |
 | [`tests/`](tests/) | Playwright browser tests with axe accessibility checks (`site.spec.ts`) |
 | [`.github/`](.github/) | CI and the weekly source check (`workflows/`), Dependabot, issue and pull request templates |
 | [`vercel.json`](vercel.json) | Hosting: build, redirects, security headers (including the CSP) |
 | `astro.config.mjs`, `lighthouserc.json`, `playwright.config.ts` | Build, Lighthouse and browser test settings |
 
-This repo holds the website only. The rest of CalmCampus lives in its own repos: the iOS app in [CalmApp](https://github.com/CalmCampus-FV/CalmApp), the university demos in [CalmUni](https://github.com/CalmCampus-FV/CalmUni) (uni.calmcampus.app), the company demos in [CalmBiz](https://github.com/CalmCampus-FV/CalmBiz) (biz.calmcampus.app), the forms platform in [CalmForms](https://github.com/CalmCampus-FV/CalmForms) (form.calmcampus.app), and the research and design archive in [CalmCampus](https://github.com/CalmCampus-FV/CalmCampus).
+This repo holds the website only. The rest of CalmCampus lives in its own repos: the iOS app in [CalmApp](https://github.com/CalmCampus-FV/CalmApp), the university demos in [CalmUni](https://github.com/CalmCampus-FV/CalmUni) (uni.calmcampus.app), the company demos in [CalmBiz](https://github.com/CalmCampus-FV/CalmBiz) (biz.calmcampus.app), the forms platform in [CalmForms](https://github.com/CalmCampus-FV/CalmForms) (form.calmcampus.app), the generated PDFs, including the evidence dossier, in [CalmDocs](https://github.com/CalmCampus-FV/CalmDocs) (docs.calmcampus.app), and the research and design archive in [CalmCampus](https://github.com/CalmCampus-FV/CalmCampus).
 
 ## How the site is built
 
@@ -68,6 +68,7 @@ Links have been sent out on older addresses. `vercel.json` redirects them, keepi
 - `/quivr/`, `/demo/`, `/epfl/`, `/unil/` (for example `/quivr/?lang=en`) go to the same path on uni.calmcampus.app, which CalmUni serves.
 - `/f/` and `/forms/` go to form.calmcampus.app, which CalmForms serves.
 - `/report.html` (the impact report's first address) goes to `/report/`.
+- `/evidence-dossier.pdf` goes to https://docs.calmcampus.app/evidence-dossier.pdf, which CalmDocs serves.
 
 cc.braunf.com, the old address, redirects to calmcampus.app (and `/f/*`, `/forms/*` to form.calmcampus.app) by Cloudflare rules in the braunf.com zone, path and query string preserved. calmcampus.app and www.calmcampus.app point at Vercel; DNS is in Cloudflare.
 
