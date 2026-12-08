@@ -85,8 +85,9 @@ const nl: typeof en = {
         "<strong>Dezelfde privacy.</strong> Het privacyontwerp hieronder zou voor een werkgever niet veranderen.",
       ],
     },
-    foot: "De app is voor iPhone, in het Engels, Frans en Nederlands. Hij staat nog niet in de App Store. De browserdemo van de check-in voor studenten is in het Engels of Frans en kan afwijken van de app.",
-    demo: "Probeer de check-in voor studenten in je browser",
+    foot: "De app is voor iPhone, in het Engels, Frans en Nederlands. Hij staat nog niet in de App Store. De browserdemo toont werkgevers hoe een check-in voor medewerkers eruit zou kunnen zien, en kan afwijken van de app.",
+    demo: "Probeer de demo voor medewerkers in je browser",
+    demoUrl: "https://biz.calmcampus.app/demo/?lang=nl",
   },
   privacy: {
     label: "Privacy",
@@ -122,10 +123,15 @@ const nl: typeof en = {
   },
   demos: {
     label: "Demo’s",
-    title: "Gemaakt voor één organisatie, om te bekijken.",
-    lead: "Elke demo toont hoe de check-in eruit zou kunnen zien voor één organisatie: met haar naam, haar taal en de hulp waar mensen nu al terechtkunnen. Ze werken in je browser, je hoeft niets te installeren, en ze duren een paar minuten.",
+    title: "Bekijk hoe het eruit zou kunnen zien.",
+    lead: "Begin met de algemene demo. Elk van de andere toont hoe de check-in eruit zou kunnen zien voor één organisatie: met haar naam, haar taal en de hulp waar mensen nu al terechtkunnen. Ze werken in je browser, je hoeft niets te installeren, en ze duren een paar minuten.",
     note: "Een demo maken is geen samenwerking: geen van deze organisaties heeft ergens mee ingestemd, gebruikt CalmCampus of heeft het gesteund. Antwoorden in een demo blijven in je browser.",
     items: [
+      {
+        name: "Algemene demo",
+        text: "Een wekelijkse check-in voor medewerkers, die toont hoe CalmTeams by CalmCampus eruit zou kunnen zien voor elke werkgever. In het Nederlands, het Frans en het Engels.",
+        link: '<a href="https://biz.calmcampus.app/demo/?lang=nl" hreflang="nl">Open de demo</a>',
+      },
       {
         name: "BubblyDoo",
         text: "Een wekelijkse check-in zoals die eruit zou kunnen zien voor het team van BubblyDoo, met verwijzingen naar hulp op het werk en daarbuiten. In het Engels en het Nederlands.",

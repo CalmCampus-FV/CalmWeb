@@ -83,8 +83,9 @@ const fr: typeof en = {
         "<strong>La même vie privée.</strong> La protection de la vie privée décrite plus bas ne changerait pas pour un employeur.",
       ],
     },
-    foot: "L’app est conçue pour iPhone, en anglais, en français et en néerlandais. Elle n’est pas encore sur l’App Store. La démo du bilan étudiant dans le navigateur peut différer de l’app.",
-    demo: "Essayer le bilan étudiant dans le navigateur",
+    foot: "L’app est conçue pour iPhone, en anglais, en français et en néerlandais. Elle n’est pas encore sur l’App Store. La démo dans le navigateur montre aux employeurs à quoi pourrait ressembler un bilan pour le personnel, et elle peut différer de l’app.",
+    demo: "Essayer la démo pour le personnel dans le navigateur",
+    demoUrl: "https://biz.calmcampus.app/demo/?lang=fr",
   },
   privacy: {
     label: "Vie privée",
@@ -120,10 +121,15 @@ const fr: typeof en = {
   },
   demos: {
     label: "Démos",
-    title: "Préparées pour qu’une organisation les examine.",
-    lead: "Chaque démo montre à quoi le bilan pourrait ressembler pour une organisation : son nom, sa langue et l’aide vers laquelle les gens peuvent déjà se tourner. Elles fonctionnent dans votre navigateur, sans rien installer, et prennent quelques minutes.",
+    title: "Voyez à quoi cela pourrait ressembler.",
+    lead: "Commencez par la démo générale. Chacune des autres montre à quoi le bilan pourrait ressembler pour une organisation : son nom, sa langue et l’aide vers laquelle les gens peuvent déjà se tourner. Elles fonctionnent dans votre navigateur, sans rien installer, et prennent quelques minutes.",
     note: "Préparer une démo ne fait pas de nous des partenaires : aucune de ces organisations n’a donné son accord, n’utilise CalmCampus ni ne l’a soutenu. Les réponses données dans une démo restent dans votre navigateur.",
     items: [
+      {
+        name: "Démo générale",
+        text: "Un bilan hebdomadaire pour le personnel, qui montre à quoi CalmTeams by CalmCampus pourrait ressembler pour n’importe quel employeur. En néerlandais, en français et en anglais.",
+        link: '<a href="https://biz.calmcampus.app/demo/?lang=fr" hreflang="fr">Ouvrir la démo</a>',
+      },
       {
         name: "BubblyDoo",
         text: "Un bilan hebdomadaire tel qu’il pourrait se présenter pour l’équipe de BubblyDoo, qui oriente vers de l’aide au travail et en dehors. En anglais et en néerlandais.",

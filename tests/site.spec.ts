@@ -199,6 +199,20 @@ test("the contact section shows the right email address on every page", async ({
   }
 });
 
+test("the companies page links to the general company demo, not the student one", async ({ page }) => {
+  const demo: Record<string, string> = {
+    en: "https://biz.calmcampus.app/demo/",
+    fr: "https://biz.calmcampus.app/demo/?lang=fr",
+    nl: "https://biz.calmcampus.app/demo/?lang=nl",
+  };
+  for (const lang of LANGS) {
+    await page.goto(url(lang, "/companies/"));
+    await expect(page.locator("#how .cc-demo a")).toHaveAttribute("href", demo[lang]!);
+    await expect(page.locator("#demos .cc-demos > li").first().locator("a")).toHaveAttribute("href", demo[lang]!);
+    await expect(page.locator('a[href*="uni.calmcampus.app/demo"]')).toHaveCount(0);
+  }
+});
+
 test("no page links to the evidence dossier", async ({ page }) => {
   for (const path of [...LANGS.flatMap((lang) => PAGES.map((p) => url(lang, p))), "/404.html"]) {
     await page.goto(path);

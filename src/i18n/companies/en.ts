@@ -83,8 +83,9 @@ export default {
         "<strong>Same privacy.</strong> The privacy design below would not change for an employer.",
       ],
     },
-    foot: "The app is for iPhone, in English, French and Dutch. It is not on the App Store yet. The browser demo of the student check-in may differ from the app.",
-    demo: "Try the student check-in in your browser",
+    foot: "The app is for iPhone, in English, French and Dutch. It is not on the App Store yet. The browser demo shows employers how a check-in for staff could look, and it may differ from the app.",
+    demo: "Try the staff check-in demo in your browser",
+    demoUrl: "https://biz.calmcampus.app/demo/",
   },
   privacy: {
     label: "Privacy",
@@ -120,10 +121,15 @@ export default {
   },
   demos: {
     label: "Demos",
-    title: "Made for one organisation to review.",
-    lead: "Each demo shows how the check-in could look for one organisation: its name, its language and the support people can already turn to. They run in your browser, with nothing to install, and take a few minutes.",
+    title: "See how it could look.",
+    lead: "Start with the general demo. Each of the others shows how the check-in could look for one organisation: its name, its language and the support people can already turn to. They run in your browser, with nothing to install, and take a few minutes.",
     note: "Making a demo is not a partnership: none of these organisations has agreed to anything, uses CalmCampus or has endorsed it. Answers given in a demo stay in your browser.",
     items: [
+      {
+        name: "General demo",
+        text: "A weekly check-in for staff that shows how CalmTeams by CalmCampus could look for any employer. In Dutch, French and English.",
+        link: '<a href="https://biz.calmcampus.app/demo/">Open the demo</a>',
+      },
       {
         name: "BubblyDoo",
         text: "A weekly check-in as it could look for BubblyDoo's team, pointing to support at work and outside it. In English and Dutch.",
