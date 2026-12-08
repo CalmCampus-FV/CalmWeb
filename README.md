@@ -20,9 +20,9 @@
 | [`src/i18n/`](src/i18n/) | The text. One folder per page (plus `common/` for the header and footer) with `en.ts`, `fr.ts`, `nl.ts`. `index.ts` has the language helpers |
 | [`src/layouts/`](src/layouts/), [`src/components/`](src/components/) | `Base.astro` (head, header, footer), `Header`, `Footer`, `Icon`, `Cite` (a link to a source in `research/index.csv`) |
 | [`src/styles/`](src/styles/) | `tokens.css` (design tokens, fonts), `site.css` (shared styles), `pages/<page>.css` (one page's own rules) |
-| [`public/`](public/) | Files served as they are: `assets/` (brand, fonts, `icons.svg`, og image), `evidence-dossier.pdf` (unlinked), `robots.txt` |
-| [`research/`](research/) | The evidence behind the site's claims: source index (`index.csv`, one row per source), `NOTES.md`, `research_log.md`, `download_papers.sh` |
-| [`scripts/`](scripts/) | `check-site.py` (the check CI runs on the built site) and `check-sources.py` (the weekly check that every source still resolves) |
+| [`public/`](public/) | Files served as they are: `assets/` (brand, fonts, `icons.svg`, og image), `evidence-dossier.pdf` (the evidence dossier, version 1.1, linked from `/universities/` and `/report/`), `robots.txt` |
+| [`research/`](research/) | The evidence behind the site's claims: source index (`index.csv`, one row per source), `NOTES.md`, `research_log.md`, `download_papers.sh`. `dossier/` is the HTML and CSS source of the evidence dossier, `archive/` keeps version 1.0 (not served) |
+| [`scripts/`](scripts/) | `check-site.py` (the check CI runs on the built site) and `check-sources.py` (the weekly check that every source still resolves), `build-dossier.sh` (renders `research/dossier/` to `public/evidence-dossier.pdf` with WeasyPrint) |
 | [`tests/`](tests/) | Playwright browser tests with axe accessibility checks (`site.spec.ts`) |
 | [`.github/`](.github/) | CI and the weekly source check (`workflows/`), Dependabot, issue and pull request templates |
 | [`vercel.json`](vercel.json) | Hosting: build, redirects, security headers (including the CSP) |

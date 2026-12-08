@@ -22,6 +22,8 @@ const fr: typeof en = {
   disclaimerWork:
     "Nous sommes des étudiants, pas des professionnels de la santé. CalmCampus ne diagnostique ni ne traite quoi que ce soit. Si vous traversez une période difficile, nous vous conseillons vivement d’en parler à un médecin, aux RH ou à la médecine du travail. Si vous avez besoin d’aide tout de suite, contactez les services d’urgence de votre pays.",
   opensInNewTab: "(s’ouvre dans un nouvel onglet)",
+  /** The link to the evidence dossier on the universities and report pages. The PDF is in English only. */
+  dossier: "Lire le dossier scientifique (PDF, en anglais)",
   /** Describes the social sharing image (public/assets/og-image.png). */
   ogImageAlt: "CalmCampus : un bilan hebdomadaire qui reste sur votre téléphone",
 };

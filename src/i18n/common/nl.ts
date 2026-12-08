@@ -24,6 +24,8 @@ const nl: typeof en = {
   disclaimerWork:
     "Wij zijn studenten, geen zorgprofessionals. CalmCampus stelt geen diagnose en behandelt niet. Gaat het niet goed met je, dan raden we je sterk aan om met een arts, HR of de arbeidsarts te praten. Heb je nu meteen hulp nodig, neem dan contact op met de lokale hulpdiensten.",
   opensInNewTab: "(opent in een nieuw tabblad)",
+  /** The link to the evidence dossier on the universities and report pages. The PDF is in English only. */
+  dossier: "Lees het onderzoeksdossier (pdf, Engelstalig)",
   /** Describes the social sharing image (public/assets/og-image.png). */
   ogImageAlt: "CalmCampus: een wekelijkse check-in die op je telefoon blijft",
 };

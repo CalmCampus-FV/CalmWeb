@@ -56,6 +56,7 @@ const fr: typeof en = {
       {
         icon: "activity",
         terra: false,
+        dossier: true, // shows the link to the evidence dossier
         title: "Tester avant de grandir",
         text: "Notre approche s’appuie sur la recherche publiée, et nous disons clairement ce qui n’est pas démontré.",
         bullets: [

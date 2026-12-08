@@ -3,11 +3,14 @@ import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import "../../styles/pages/report.css";
 import strings from "../../i18n/report";
+import common from "../../i18n/common";
 import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
+import { DOSSIER_URL } from "../../lib/links";
 
 export const getStaticPaths = () => langPaths(strings);
 const { lang } = Astro.props as { lang: Locale };
 const t = strings[lang]!;
+const c = common[lang] ?? common.en;
 const site = "https://calmcampus.app";
 
 const jsonld = {
@@ -68,6 +71,11 @@ const cols = t.data.columns;
                 </li>
               ))}
             </ul>
+            {card.dossier && (
+              <a href={DOSSIER_URL} class="btn btn-secondary dossier-link" hreflang="en" type="application/pdf">
+                {c.dossier} <Icon name="arrow" />
+              </a>
+            )}
           </div>
         ))}
       </div>

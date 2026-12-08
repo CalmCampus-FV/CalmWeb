@@ -3,6 +3,9 @@
   display: inline-block;
   margin-top: 14px;
 }
+.page-universities .dossier-link {
+  margin-top: 24px;
+}
 .page-universities .preview-main {
   display: flex;
   flex-wrap: wrap;

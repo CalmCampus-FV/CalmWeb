@@ -54,6 +54,7 @@ export default {
       {
         icon: "activity",
         terra: false,
+        dossier: true, // shows the link to the evidence dossier
         title: "Test before we scale",
         text: "We back our approach with published research and we say plainly what is not proven.",
         bullets: [

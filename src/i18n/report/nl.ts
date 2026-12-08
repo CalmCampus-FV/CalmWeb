@@ -57,6 +57,7 @@ const nl: typeof en = {
       {
         icon: "activity",
         terra: false,
+        dossier: true, // shows the link to the evidence dossier
         title: "Eerst testen, dan opschalen",
         text: "We onderbouwen onze aanpak met gepubliceerd onderzoek en zeggen duidelijk wat niet bewezen is.",
         bullets: [
