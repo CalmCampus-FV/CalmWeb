@@ -1,4 +1,4 @@
-/* CalmCampus site — built from the brand pack ("Warm ground, two leaves").
+/* CalmCampus site: built from the brand pack ("Warm ground, two leaves").
    Cream is the page, ink is the text, terracotta acts, sage soothes.
    Headings: Caprasimo (never paragraphs, never caps). Everything else: Figtree. */
 
@@ -841,6 +841,21 @@ main:focus {
   background: var(--cream-100);
   color: var(--terracotta-800);
 }
+/* The second button next to .btn-cream on the terracotta background. */
+.btn-cream-outline {
+  border-color: var(--cream);
+  color: var(--cream);
+}
+.btn-cream-outline:hover {
+  background: var(--terracotta-700);
+  color: var(--cream);
+}
+/* Booking and email buttons side by side; stacked when they do not fit. */
+.contact-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
 /* Footer */
 .footer {
@@ -871,8 +886,8 @@ main:focus {
 .footer-links a:hover {
   color: var(--terracotta-700);
 }
-/* Below 1000px the eight links no longer fit on one line: an even grid instead of a ragged wrap
-   that leaves one link alone (two columns on phones, four on tablets). */
+/* Below 1000px the seven links no longer fit on one line: a grid instead of a ragged wrap. The four
+   site pages, then contact and our profiles: two rows on tablets, two columns on phones. */
 @media (max-width: 999px) {
   .footer-links {
     display: grid;
@@ -883,7 +898,9 @@ main:focus {
 @media (max-width: 600px) {
   .footer-links {
     width: 100%;
-    /* Each column at least as wide as its longest word ("Onderzoeksdossier"). */
+    grid-auto-flow: column;
+    grid-template-rows: repeat(4, auto);
+    /* Each column at least as wide as its longest word. */
     grid-template-columns: repeat(2, minmax(min-content, 1fr));
     gap: 0 16px;
   }
@@ -1028,15 +1045,6 @@ main:focus {
 .ev-word {
   font-size: 32px;
   padding-top: 6px;
-}
-.dossier-btn {
-  margin-top: 28px;
-}
-.dossier-meta {
-  margin-top: 14px;
-  font-size: 15px;
-  color: var(--neutral-800);
-  max-width: 60ch;
 }
 .claims {
   margin-top: 8px;
@@ -1438,8 +1446,8 @@ main:focus {
   .contact .wrap > .contact-cards {
     margin-top: 24px;
   }
-  /* Below a row of cards, the email button lines up with the cards' left edge, not the text column. */
-  .contact .wrap > .contact-cards ~ .btn {
+  /* Below a row of cards, the buttons line up with the cards' left edge, not the text column. */
+  .contact .wrap > .contact-cards ~ .contact-ctas {
     grid-column: 1 / -1;
   }
 }
@@ -1458,6 +1466,12 @@ main:focus {
     display: inline-block;
     margin-inline: 6px;
     vertical-align: -3px;
+  }
+}
+/* Narrowest phones: the email address stays on one line with its icon. */
+@media (max-width: 374px) {
+  .contact .btn {
+    padding-inline: 12px;
   }
 }
 

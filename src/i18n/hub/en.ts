@@ -37,7 +37,11 @@ export default {
     title: "Answers stay on the phone.",
     lead: "No accounts and no analytics. Nothing about an individual reaches a university or an employer.",
     items: [
-      { icon: "phone", title: "On-device only", text: "Check-in answers are stored on the phone." },
+      {
+        icon: "phone",
+        title: "On-device only",
+        text: "Check-in answers stay on the phone. Phone data such as sleep, steps and screen time would too: reading it is planned.",
+      },
       { icon: "lock", title: "No analytics", text: "No trackers and no ad networks." },
       { icon: "check", title: "Wellbeing, not diagnosis", text: "CalmCampus does not diagnose or treat anything." },
     ],
@@ -56,7 +60,7 @@ export default {
       {
         name: "Florian Braùn",
         role: "Co-founder · Product and engineering",
-        study: "Engineering Technology",
+        study: "Applied Computer Science (AI & Data Engineering)",
         url: "https://braunf.com",
         site: "braunf.com",
         initials: "FB",
@@ -65,7 +69,7 @@ export default {
       {
         name: "Hélène David",
         role: "Co-founder · Business and partnerships",
-        study: "Economics and Business",
+        study: "International Business Management (Marketing)",
         url: "https://helene-david.com",
         site: "helene-david.com",
         initials: "HD",

@@ -34,7 +34,7 @@ export default {
       step: "Your result",
       pill: "Worth a conversation",
       question: "A few things stood out",
-      body: "This could be a good moment to talk to someone before things build up.",
+      body: "This could be a good moment to talk to someone.",
       button: "See support options",
       saved: "Saved on this phone only.",
     },
@@ -52,7 +52,7 @@ export default {
         text: "The app counts your yes answers and shows one of four short messages, with one next step. It is not a score, a grade or a diagnosis.",
       },
       {
-        title: "Find support if you want it",
+        title: "See existing support, if you want to",
         text: "In the Support tab, pick your institution to see its student services: KU Leuven, KU Leuven Kulak, UGent, UAntwerpen, VUB or UHasselt. Helplines for anyone in Belgium are always there. You can open it any time, without doing a check-in first.",
       },
       {
@@ -75,7 +75,7 @@ export default {
         {
           yes: "Two",
           message: "Worth a conversation",
-          suggests: "A good moment to talk to someone before things build up.",
+          suggests: "A good moment to talk to someone.",
         },
         {
           yes: "Three or four",

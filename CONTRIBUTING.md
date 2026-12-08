@@ -8,7 +8,7 @@ Open an issue first for anything larger than a typo, a broken link or a source c
 
 ## Ground rules
 
-- **Every claim has a source.** If you add or change a number, add or update its row in `research/index.csv` and the dossier in the same pull request.
+- **Every claim has a source.** If you add or change a number, add or update its row in `research/index.csv` in the same pull request.
 - **Wellness wording, not medical claims.** Say "supports", not "detects" or "diagnoses". No testimonials or figures we can't source.
 - **No trackers.** No analytics, third-party scripts, embeds or fonts loaded from other hosts. CI fails if a page, stylesheet or script pulls in anything external.
 - **Static Astro site.** No client-side framework and no new dependencies unless we agree on one in an issue first. No inline scripts or styles (the CSP blocks them); page-specific CSS goes in `src/styles/pages/<page>.css`.

@@ -1,14 +1,15 @@
 # CalmCampus
 
-> CalmCampus is a short weekly wellbeing check-in for university students, built so that answers stay on the student's phone. It was started by two students at the KU Leuven KICK Challenge 2026. It is a wellbeing tool, not a medical service: it does not diagnose or treat anything. The iPhone app is coming soon and is not available yet.
+> CalmCampus is a short weekly wellbeing check-in for university students, built so that answers stay on the student's phone. It was started by two students at the KU Leuven KICK Challenge 2026. It is a wellbeing tool, not a medical service: it does not diagnose or treat anything. We are students, not medical professionals, and we strongly suggest speaking to a doctor or student support if you are struggling. The iPhone app is coming soon and is not available yet.
 
 Key facts:
 
 - The check-in is four yes or no questions once a week (sleep, planning, getting started, avoiding people or plans). Every question can be skipped.
 - Answers are stored on the phone only. No account, no analytics, no trackers. Nothing about an individual reaches a university or an employer.
-- The result is a short message and, when helpful, a pointer to student support services. It is not a score or a diagnosis.
+- The iPhone app is designed to also read health data (sleep, steps) and screen time, processed only on the phone. Reading phone data is planned and not in the current version yet.
+- The result is a short message and, if the student wants, a pointer to support that already exists. It is not a score or a diagnosis.
 - The site is available in English, French (/fr/) and Dutch (/nl/).
-- Team: Florian Braùn (Engineering Technology) and Hélène David (Economics and Business).
+- Team: Florian Braùn (Applied Computer Science (AI & Data Engineering)) and Hélène David (International Business Management (Marketing)).
 - Contact: contact@calmcampus.app
 
 ## Pages
@@ -19,9 +20,8 @@ Key facts:
 - [The app](https://calmcampus.app/app/): how the weekly check-in works, the four results, privacy and FAQ
 - [Impact report](https://calmcampus.app/report/): principles, what data the first version uses, and what we would like to test (there are no results yet)
 
-## Evidence
+## Research
 
-- [Evidence dossier (PDF)](https://calmcampus.app/evidence-dossier.pdf): the published research the site's claims rely on
 - [Source code and research](https://github.com/CalmCampus-FV): GitHub organisation
 
 ## Optional

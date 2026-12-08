@@ -38,7 +38,7 @@ const nl: typeof en = {
       step: "Je resultaat",
       pill: "Een gesprek waard",
       question: "Een paar dingen vielen op",
-      body: "Dit kan een goed moment zijn om met iemand te praten voor het zich opstapelt.",
+      body: "Dit kan een goed moment zijn om met iemand te praten.",
       button: "Bekijk waar je terechtkunt",
       saved: "Alleen op deze telefoon bewaard.",
     },
@@ -56,7 +56,7 @@ const nl: typeof en = {
         text: "De app telt je ja-antwoorden en toont een van vier korte berichten, met één volgende stap. Het is geen score, geen cijfer en geen diagnose.",
       },
       {
-        title: "Vind ondersteuning als je dat wilt",
+        title: "Bekijk de ondersteuning die er al is, als je dat wilt",
         text: "Kies in het tabblad Ondersteuning je instelling om de studentendiensten te zien: KU Leuven, KU Leuven Kulak, UGent, UAntwerpen, VUB of UHasselt. Hulplijnen voor iedereen in België staan er altijd. Je kunt het altijd openen, ook zonder eerst een check-in te doen.",
       },
       {
@@ -83,7 +83,7 @@ const nl: typeof en = {
         {
           yes: "Twee",
           message: "Een gesprek waard",
-          suggests: "Een goed moment om met iemand te praten voor het zich opstapelt.",
+          suggests: "Een goed moment om met iemand te praten.",
         },
         {
           yes: "Drie of vier",
@@ -91,7 +91,7 @@ const nl: typeof en = {
           suggests: "Een huisarts of je studentenondersteuning kan samen met jou naar het geheel kijken.",
         },
       ],
-      foot: "Een overgeslagen vraag telt nooit als ja. Sla je alle vier over, dan zegt de app dat dat prima is en toont ze toch waar je terechtkunt.",
+      foot: "Een overgeslagen vraag telt nooit als ja. Sla je alle vier over, dan zegt de app dat dat prima is en toont hij toch waar je terechtkunt.",
     },
   },
   data: {
@@ -164,7 +164,7 @@ const nl: typeof en = {
     title: "Nog niet beschikbaar.",
     when: {
       title: "Wanneer kan ik de app krijgen?",
-      text: 'De app komt naar iPhone, eerst via TestFlight en later in de App Store. Ze is nog niet beschikbaar, en we hebben nog geen datum. Wil je weten wanneer je de app kunt proberen? Schrijf naar <a href="mailto:contact@calmcampus.app">contact@calmcampus.app</a>.',
+      text: 'De app komt naar iPhone, eerst via TestFlight en later in de App Store. Hij is nog niet beschikbaar, en we hebben nog geen datum. Wil je weten wanneer je de app kunt proberen? Schrijf naar <a href="mailto:contact@calmcampus.app">contact@calmcampus.app</a>.',
     },
     demo: {
       title: "Wil je een kijkje nemen in je browser?",
@@ -200,7 +200,7 @@ const nl: typeof en = {
       {
         q: "Waarom een vraag over slaap?",
         a: [
-          "Slaap merk je makkelijk op en verandert vaak als een week zwaar wordt. Studies leggen een verband tussen slecht slapen en later een sombere stemming en angst, zowel bij universiteitsstudenten (",
+          "Slaap merk je makkelijk op, en hij verandert vaak als een week zwaar wordt. Studies leggen een verband tussen slecht slapen en later een sombere stemming en angst, zowel bij universiteitsstudenten (",
           { cite: 11, label: "Lindsay et al., 2022" },
           ") als in de algemene bevolking (",
           { cite: 12, label: "Hertenstein et al., 2019" },

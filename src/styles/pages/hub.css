@@ -140,6 +140,8 @@ body.page-hub #report .section-head > .btn {
   body.page-hub .person {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
+    /* The study row takes the spare height, so names, roles and links line up across the two cards. */
+    grid-template-rows: auto auto 1fr auto;
     column-gap: 32px;
     align-items: start;
     padding: 40px;

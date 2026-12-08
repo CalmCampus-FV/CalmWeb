@@ -41,7 +41,7 @@ const fr: typeof en = {
       {
         icon: "phone",
         title: "Uniquement sur l’appareil",
-        text: "Les réponses aux bilans sont enregistrées sur le téléphone.",
+        text: "Les réponses aux bilans restent sur le téléphone. Les données du téléphone, comme le sommeil, les pas et le temps d’écran, y resteraient aussi : leur lecture est prévue.",
       },
       { icon: "lock", title: "Pas d’outil d’analyse", text: "Pas de traceurs, pas de régies publicitaires." },
       {
@@ -65,7 +65,7 @@ const fr: typeof en = {
       {
         name: "Florian Braùn",
         role: "Cofondateur · Produit et technique",
-        study: "Sciences de l’ingénieur industriel",
+        study: "Informatique appliquée (IA et ingénierie des données)",
         url: "https://braunf.com",
         site: "braunf.com",
         initials: "FB",
@@ -74,7 +74,7 @@ const fr: typeof en = {
       {
         name: "Hélène David",
         role: "Cofondatrice · Business et partenariats",
-        study: "Économie et gestion",
+        study: "International Business Management (marketing)",
         url: "https://helene-david.com",
         site: "helene-david.com",
         initials: "HD",
