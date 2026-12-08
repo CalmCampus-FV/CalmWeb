@@ -85,7 +85,7 @@ export default {
         ok: false,
       },
       {
-        signal: "Health data, screen time, sleep, steps and location",
+        signal: "Health data (sleep, steps) and screen time",
         why: "Would add to your own answers for a general picture of your week",
         where: "Would be processed only on your phone",
         status: "Planned",

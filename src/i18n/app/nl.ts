@@ -150,7 +150,7 @@ const nl: typeof en = {
       items: [
         "Een diagnose stellen, behandelen of therapie geven. De app vervangt geen arts of studentendiensten.",
         "Je in de gaten houden. Niemand ziet je antwoorden, dus niemand zal je erover contacteren.",
-        "Telefoongegevens doorsturen. De app is ontworpen om gezondheidsgegevens, schermtijd, slaap, stappen en locatie te lezen, en alles zou op je telefoon blijven.",
+        "Telefoongegevens doorsturen. De app is ontworpen om gezondheidsgegevens, zoals slaap en stappen, en schermtijd te lezen, en alles zou op je telefoon blijven.",
         "Je antwoorden naar ons, een universiteit of een werkgever sturen.",
       ],
     },

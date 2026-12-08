@@ -69,7 +69,7 @@ export default {
       {
         icon: "activity",
         title: "Phone data stays on the phone",
-        text: "The iPhone app is designed to read health data, screen time, sleep, steps and location, plus at most four quick questions a week. All of it would be processed only on the phone, and nothing would leave the device. Reading phone data is planned and isn't in the current version yet.",
+        text: "The iPhone app is designed to read health data, such as sleep and steps, and screen time, plus at most four quick questions a week. All of it would be processed only on the phone, and nothing would leave the device. Reading phone data is planned and isn't in the current version yet.",
       },
     ],
   },

@@ -144,7 +144,7 @@ const fr: typeof en = {
       items: [
         "Poser un diagnostic, soigner ou faire de la thérapie. Elle ne remplace ni un médecin ni les services aux étudiants.",
         "Vous surveiller. Personne ne voit vos réponses, donc personne ne vous contactera à leur sujet.",
-        "Envoyer les données de votre téléphone où que ce soit. L’app est conçue pour lire les données de santé, le temps d’écran, le sommeil, les pas et la localisation, et tout resterait sur votre téléphone.",
+        "Envoyer les données de votre téléphone où que ce soit. L’app est conçue pour lire les données de santé, comme le sommeil et les pas, et le temps d’écran, et tout resterait sur votre téléphone.",
         "Envoyer vos réponses, que ce soit à nous, à une université ou à un employeur.",
       ],
     },

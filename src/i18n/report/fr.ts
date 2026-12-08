@@ -87,7 +87,7 @@ const fr: typeof en = {
         ok: false,
       },
       {
-        signal: "Données de santé, temps d’écran, sommeil, pas et localisation",
+        signal: "Données de santé (sommeil, pas) et temps d’écran",
         why: "Compléteraient vos réponses pour donner une vue d’ensemble de votre semaine",
         where: "Seraient traitées uniquement sur votre téléphone",
         status: "Prévu",
