@@ -151,7 +151,8 @@
   outline-color: var(--terracotta-700);
 }
 
-/* Demos made for one organisation: four cards, in 1, 2 or 4 columns so none is left alone on a row. */
+/* Demos: the general one across the first row, then four made for one organisation, in 1, 2 or 4 columns
+   so none is left alone on a row. */
 .page-companies .preview-note {
   font-size: 16px;
   color: var(--neutral-800);
@@ -173,6 +174,10 @@
   .page-companies .cc-demos {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+.page-companies .cc-demos > :first-child {
+  grid-column: 1 / -1;
+  background: var(--sage-200);
 }
 .page-companies .cc-demos h3 {
   font-size: 22px;
