@@ -36,7 +36,7 @@ const fr: typeof en = {
       step: "Ton résultat",
       pill: "Une conversation utile",
       question: "Quelques choses ressortent",
-      body: "Ce pourrait être un bon moment pour parler à quelqu’un avant que les choses ne s’accumulent.",
+      body: "Ce pourrait être un bon moment pour parler à quelqu’un.",
       button: "Voir les soutiens possibles",
       saved: "Enregistré uniquement sur ce téléphone.",
     },
@@ -54,7 +54,7 @@ const fr: typeof en = {
         text: "L’app compte vos réponses « oui » et affiche l’un de quatre courts messages, avec une piste pour la suite. Ce n’est ni un score, ni une note, ni un diagnostic.",
       },
       {
-        title: "Trouvez du soutien si vous le souhaitez",
+        title: "Voir le soutien qui existe déjà, si vous le souhaitez",
         text: "Dans l’onglet Soutien, choisissez votre établissement pour voir ses services aux étudiants : KU Leuven, KU Leuven Kulak, UGent, UAntwerpen, VUB ou UHasselt. Les lignes d’écoute pour toute personne en Belgique y figurent toujours. Vous pouvez l’ouvrir à tout moment, sans faire de bilan au préalable.",
       },
       {
@@ -70,13 +70,13 @@ const fr: typeof en = {
         {
           yes: "Aucune",
           message: "Stable",
-          suggests: "Si quelque chose change, du soutien est là quand vous en avez besoin.",
+          suggests: "Si quelque chose change, du soutien est là quand vous le souhaitez.",
         },
         { yes: "Une", message: "Une pause utile", suggests: "C’est courant. En parler allège souvent les choses." },
         {
           yes: "Deux",
           message: "Une conversation utile",
-          suggests: "Un bon moment pour en parler à quelqu’un, avant que les choses ne s’accumulent.",
+          suggests: "Un bon moment pour en parler à quelqu’un.",
         },
         {
           yes: "Trois ou quatre",

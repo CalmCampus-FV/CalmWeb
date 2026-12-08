@@ -111,10 +111,7 @@ export default {
   research: {
     label: "Research",
     title: "Built on research. Designed to be tested.",
-    lead: "Our evidence dossier reviews 35 studies and reports. The need is well documented. What is still open is whether CalmCampus itself helps anyone, and that is what we would like to test.",
-    dossier: "Read the full evidence dossier (PDF)",
-    dossierMeta:
-      "16 pages for student services, ethics boards and researchers. Every source is linked and checked against its publisher or repository record.",
+    lead: "We reviewed 35 studies and reports. The need is well documented. What is still open is whether CalmCampus itself helps anyone, and that is what we would like to test.",
     groups: [
       {
         title: "The need, in published studies",
@@ -251,7 +248,8 @@ export default {
   contact: {
     label: "Get in touch",
     title: "A 20-minute call is enough to start.",
-    lead: "Write to us and we will find a time. We reply to every message.",
+    book: "Book a 20-minute call",
+    lead: "Book a time that suits you, or write to us. We reply to every message.",
     cards: [
       {
         title: "Student services",

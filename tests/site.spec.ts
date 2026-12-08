@@ -168,6 +168,28 @@ test("a missing address gets the branded 404 page, kept out of search results", 
   await expect(page.locator('.nav a[href="/#contact"]')).toHaveCount(1);
 });
 
+test("every booking button opens the booking page in a new tab", async ({ page }) => {
+  for (const lang of LANGS) {
+    for (const path of ["/universities/", "/companies/"]) {
+      await page.goto(url(lang, path));
+      for (const area of [".hero-ctas", "#contact .contact-ctas"]) {
+        const button = page.locator(`${area} > .btn`).first();
+        await expect(button).toHaveAttribute("href", "https://calendar.app.google/NNy3jPpwusD2g5699");
+        await expect(button).toHaveAttribute("target", "_blank");
+        await expect(button).toHaveAttribute("rel", "noopener");
+      }
+      await expect(page.locator('#contact a[href="mailto:contact@calmcampus.app"]')).toHaveCount(1);
+    }
+  }
+});
+
+test("no page links to the evidence dossier", async ({ page }) => {
+  for (const path of [...LANGS.flatMap((lang) => PAGES.map((p) => url(lang, p))), "/404.html"]) {
+    await page.goto(path);
+    await expect(page.locator('a[href*="dossier"]'), path).toHaveCount(0);
+  }
+});
+
 test("structured data is valid on every page", async ({ page }) => {
   for (const lang of LANGS) {
     for (const path of PAGES) {

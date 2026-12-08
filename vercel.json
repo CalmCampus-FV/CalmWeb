@@ -59,6 +59,15 @@
       ]
     },
     {
+      "source": "/evidence-dossier.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/_astro/(.*)",
       "headers": [
         {

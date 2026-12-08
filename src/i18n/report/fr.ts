@@ -59,7 +59,7 @@ const fr: typeof en = {
         title: "Tester avant de grandir",
         text: "Notre approche s’appuie sur la recherche publiée, et nous disons clairement ce qui n’est pas démontré.",
         bullets: [
-          "35 études et rapports passés en revue dans notre dossier scientifique",
+          "35 études et rapports passés en revue",
           "Nous aimerions vérifier si l’app aide vraiment",
           "Nous comptons partager les résultats ouvertement, y compris ceux qui nous sont défavorables",
         ],
@@ -135,7 +135,7 @@ const fr: typeof en = {
         text: "À quelle fréquence un bilan fait-il qu’une personne se sent plus mal, et comment faudrait-il assurer un suivi ?",
       },
     ],
-    foot: 'Rien n’est planifié et il n’y a pas encore de résultats. Pour la recherche sur laquelle tout cela s’appuie, lisez notre <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">dossier scientifique<span class="sr"> (s’ouvre dans un nouvel onglet)</span></a> (en anglais).',
+    foot: "Rien n’est planifié et il n’y a pas encore de résultats.",
   },
   contact: {
     label: "Questions",

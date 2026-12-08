@@ -54,10 +54,10 @@ export default {
       {
         icon: "activity",
         terra: false,
-        title: "Tested before we scale",
+        title: "Test before we scale",
         text: "We back our approach with published research and we say plainly what is not proven.",
         bullets: [
-          "35 studies and reports reviewed in our evidence dossier",
+          "35 studies and reports reviewed",
           "We would like to test whether the app helps",
           "We intend to share results openly, including unfavourable ones",
         ],
@@ -127,7 +127,7 @@ export default {
       },
       { title: "Safety", text: "How often does a check-in make someone feel worse, and how should we follow up?" },
     ],
-    foot: 'Nothing is scheduled and there are no results yet. Read our <a href="/evidence-dossier.pdf" target="_blank" rel="noopener">evidence dossier<span class="sr"> (opens in a new tab)</span></a> for the research behind this.',
+    foot: "Nothing is scheduled and there are no results yet.",
   },
   contact: {
     label: "Questions",

@@ -62,7 +62,7 @@ The cover uses the supplied file `logos/svg/first-sprout-horizontal-color.svg` f
 
 ## Workplace sources, 30 November 2026
 
-Three sources (rows 38 to 40 in `index.csv`, claim area "i. Workplace mental health") were added for the companies page (`src/i18n/companies/`). They are **not in the dossier PDF yet**: the dossier (version 1.0, 35 sources) needs a new version that includes them, and the companies page says so.
+Three sources (rows 38 to 40 in `index.csv`, claim area "i. Workplace mental health") were added for the companies page (`src/i18n/companies/`). They are **not in the dossier PDF yet**: the dossier (version 1.0, 35 sources) needs a new version that includes them.
 
 - **Carolan et al. 2017** (JMIR, doi:10.2196/jmir.7583): read through the Europe PMC REST record and full-text XML (PMC5550734, CC BY). The publisher page and the PMC web page refused automated access. All figures used (21 RCTs, g = 0.37 and 0.25) are in the abstract.
 - **EU-OSHA OSH Pulse 2022** (doi:10.2802/478476): every figure used (27%, Belgium 30%, Netherlands 28%, 46%, 50%, 58%, n = 27,250, EU27 n = 25,683) was checked in the full 51-page report PDF, including the country table for question C2 and the response breakdown for question E2. Not peer reviewed: a Flash Eurobarometer carried out by Ipsos for EU-OSHA.

@@ -116,10 +116,7 @@ const fr: typeof en = {
   research: {
     label: "Recherche",
     title: "Fondé sur la recherche. Conçu pour être évalué.",
-    lead: "Notre dossier scientifique passe en revue 35 études et rapports. Le besoin est bien documenté. Ce qui reste à savoir, c’est si CalmCampus aide réellement qui que ce soit, et c’est ce que nous aimerions évaluer.",
-    dossier: "Lire le dossier scientifique complet (PDF, en anglais)",
-    dossierMeta:
-      "16 pages pour les services aux étudiants, les comités d’éthique et les chercheurs. Chaque source est accompagnée d’un lien et vérifiée auprès de son éditeur ou de son dépôt.",
+    lead: "Nous avons passé en revue 35 études et rapports. Le besoin est bien documenté. Ce qui reste à savoir, c’est si CalmCampus aide réellement qui que ce soit, et c’est ce que nous aimerions évaluer.",
     groups: [
       {
         title: "Le besoin, dans les études publiées",
@@ -257,7 +254,8 @@ const fr: typeof en = {
   contact: {
     label: "Nous contacter",
     title: "Un appel de 20 minutes suffit pour commencer.",
-    lead: "Écrivez-nous et nous trouverons un moment. Nous répondons à chaque message.",
+    book: "Réserver un appel de 20 minutes",
+    lead: "Réservez un moment qui vous convient, ou écrivez-nous. Nous répondons à chaque message.",
     cards: [
       {
         title: "Services aux étudiants",

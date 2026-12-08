@@ -9,8 +9,8 @@ Astro, static output (`dist/`), built by Vercel. No client-side framework.
 - `src/pages/[...lang]/`: one template per page (`index.astro` hub, `universities`, `companies`, `app`, `report`). Each is built in English at `/` and in every other language that has a strings file, at `/fr/` and `/nl/`.
 - `src/i18n/<page>/{en,fr,nl}.ts`: all visible text of a page (`common/` is the header and footer). `en.ts` is the source; the other files must have exactly the same shape (`astro check` enforces it). `src/i18n/index.ts`: languages and helpers (`href`, `localize`, `langPaths`).
 - `src/layouts/Base.astro` (head, header, footer), `src/components/` (`Header`, `Footer`, `Icon`, `Cite`), `src/lib/sources.ts` (reads `research/index.csv`).
-- `src/styles/`: `tokens.css`, `site.css` (shared), `pages/<page>.css`. `public/`: served as is (`assets/` with brand, fonts, `icons.svg`; `evidence-dossier.pdf`; `robots.txt`). The sitemap is generated.
-- `research/`: `index.csv` (one row per cited source), `NOTES.md`, `research_log.md`, `download_papers.sh` (`papers/` is gitignored). The dossier PDF itself is `public/evidence-dossier.pdf`.
+- `src/styles/`: `tokens.css`, `site.css` (shared), `pages/<page>.css`. `public/`: served as is (`assets/` with brand, fonts, `icons.svg`; `evidence-dossier.pdf` (unlinked); `robots.txt`). The sitemap is generated.
+- `research/`: `index.csv` (one row per cited source), `NOTES.md`, `research_log.md`, `download_papers.sh` (`papers/` is gitignored). The dossier PDF itself is `public/evidence-dossier.pdf` (unlinked).
 - `scripts/check-site.py`: checks the built site. `tests/site.spec.ts`: Playwright browser tests (every page and language, 3 widths plus 320px, CSP, axe accessibility, layout: no word wider than its box and no lone card in a grid, menu, language switcher). `lighthouserc.json`: Lighthouse thresholds. `.github/dependabot.yml`: weekly update PRs into `dev`. `scripts/check-sources.py`: checks that every source in `research/index.csv` still resolves (weekly workflow `Sources` opens an issue when one breaks). `vercel.json`: build, redirects, headers (CSP).
 
 ## Commands

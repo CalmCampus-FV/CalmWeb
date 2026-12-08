@@ -42,7 +42,7 @@ const nl: typeof en = {
       {
         icon: "phone",
         title: "Alleen op het toestel",
-        text: "Antwoorden op de check-in worden op de telefoon bewaard.",
+        text: "Antwoorden op de check-in blijven op de telefoon. Telefoongegevens zoals slaap, stappen en schermtijd zouden daar ook blijven: het lezen ervan is gepland.",
       },
       { icon: "lock", title: "Geen analytics", text: "Geen trackers en geen advertentienetwerken." },
       { icon: "check", title: "Welzijn, geen diagnose", text: "CalmCampus stelt geen diagnose en behandelt niet." },
@@ -62,7 +62,7 @@ const nl: typeof en = {
       {
         name: "Florian Braùn",
         role: "Medeoprichter · Product en techniek",
-        study: "Industriële ingenieurswetenschappen",
+        study: "Toegepaste informatica (AI & data engineering)",
         url: "https://braunf.com",
         site: "braunf.com",
         initials: "FB",
@@ -70,8 +70,8 @@ const nl: typeof en = {
       },
       {
         name: "Hélène David",
-        role: "Medeoprichter · Business en partnerships",
-        study: "Economie en bedrijfskunde",
+        role: "Medeoprichter · Business",
+        study: "International Business Management (Marketing)",
         url: "https://helene-david.com",
         site: "helene-david.com",
         initials: "HD",

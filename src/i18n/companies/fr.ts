@@ -6,7 +6,7 @@ const osha = { id: 39, label: "EU-OSHA, OSH Pulse (Flash Eurobarometer), 2022" }
 const who = { id: 40, label: "World Health Organization, <em>Guidelines on mental health at work</em>, 2022" };
 
 const fr: typeof en = {
-  title: "CalmTeams by CalmCampus : un bilan hebdomadaire privé pour le personnel",
+  title: "CalmTeams by CalmCampus : un bilan hebdomadaire privé pour le personnel",
   description:
     "Pour les RH et le bien-être : un bilan hebdomadaire privé pourrait-il aider le personnel ? Les réponses restent sur le téléphone, l’employeur ne voit rien. Pas encore de version pour le travail.",
   ogDescription:
@@ -68,7 +68,7 @@ const fr: typeof en = {
       },
       {
         title: "Une piste pour la suite",
-        text: "L’app montre ce à quoi la personne a répondu oui et lui indique où trouver du soutien, si elle le souhaite. Ce n’est ni un score ni un diagnostic.",
+        text: "L’app montre ce à quoi la personne a répondu oui et, si elle le souhaite, lui indique le soutien qui existe déjà. Ce n’est ni un score ni un diagnostic.",
       },
       {
         title: "Ses semaines, sur son téléphone",
@@ -83,7 +83,7 @@ const fr: typeof en = {
         "<strong>La même vie privée.</strong> La protection de la vie privée décrite plus bas ne changerait pas pour un employeur.",
       ],
     },
-    foot: "L’app est disponible pour iPhone, en anglais, en français et en néerlandais. Elle n’est pas encore sur l’App Store. La démo du bilan étudiant dans le navigateur peut différer de l’app.",
+    foot: "L’app est conçue pour iPhone, en anglais, en français et en néerlandais. Elle n’est pas encore sur l’App Store. La démo du bilan étudiant dans le navigateur peut différer de l’app.",
     demo: "Essayer le bilan étudiant dans le navigateur",
   },
   privacy: {
@@ -94,7 +94,7 @@ const fr: typeof en = {
       {
         icon: "phone",
         title: "Uniquement sur le téléphone",
-        text: "Les réponses sont enregistrées sur le téléphone de la personne. L’app n’effectue aucune connexion réseau, et aucun serveur ne conserve de réponses.",
+        text: "Les réponses sont enregistrées sur le téléphone de la personne. L’app n’effectue aucune connexion réseau de son propre chef, et aucun serveur ne conserve de réponses.",
       },
       {
         icon: "eye-off",
@@ -121,8 +121,8 @@ const fr: typeof en = {
   demos: {
     label: "Démos",
     title: "Préparées pour qu’une organisation les examine.",
-    lead: "Chaque démo montre à quoi le bilan pourrait ressembler pour une organisation : son nom, sa langue et l’aide vers laquelle les gens peuvent déjà se tourner. Elles fonctionnent dans votre navigateur, sans rien installer, et prennent quelques minutes.",
-    note: "Préparer une démo ne fait pas de nous des partenaires : aucune de ces organisations n’a donné son accord, n’utilise CalmCampus ni ne l’a soutenu. Les réponses données dans une démo restent dans votre navigateur.",
+    lead: "Chaque démo montre à quoi le bilan pourrait ressembler pour une organisation : son nom, sa langue et l’aide vers laquelle les gens peuvent déjà se tourner. Elles fonctionnent dans votre navigateur, sans rien installer, et prennent quelques minutes.",
+    note: "Préparer une démo ne fait pas de nous des partenaires : aucune de ces organisations n’a donné son accord, n’utilise CalmCampus ni ne l’a soutenu. Les réponses données dans une démo restent dans votre navigateur.",
     items: [
       {
         name: "BubblyDoo",
@@ -150,9 +150,6 @@ const fr: typeof en = {
     label: "Recherche",
     title: "Fondé sur la recherche. Honnête sur ses limites.",
     lead: "Les programmes numériques de bien-être peuvent aider un peu les personnes au travail. La plupart des apps perdent vite leurs utilisateurs, et beaucoup partagent des données qu’elles ne devraient pas. CalmCampus est conçu en tenant compte de ces constats, mais il n’a pas encore été évalué lui-même.",
-    dossier: "Lire le dossier scientifique (PDF, en anglais)",
-    dossierMeta:
-      "Le dossier couvre nos 35 sources sur les étudiants et les apps. Les sources sur le monde du travail citées sur cette page sont accessibles depuis chaque carte ci-dessous et seront ajoutées à sa prochaine version.",
     work: {
       title: "Ce que le soutien numérique au travail peut apporter",
       evidence: [
@@ -193,7 +190,7 @@ const fr: typeof en = {
       items: [
         "CalmCampus est un outil de bien-être, pas un dispositif médical. Il ne diagnostique ni ne traite quoi que ce soit.",
         "Il n’existe pas de version pour le monde du travail, et aucune entreprise n’utilise CalmCampus. Aucune étude n’a encore évalué l’app étudiante non plus.",
-        "Nous ne prétendons pas qu’elle réduit l’absentéisme, le stress ou le burn-out, ni qu’elle peut les repérer. Elle est conçue pour lire des données du téléphone, uniquement sur celui-ci, donc l’employeur ne les voit jamais, et poser quelques questions, rien de plus.",
+        "Nous ne prétendons pas que l’app réduit l’absentéisme, le stress ou le burn-out, ni qu’elle peut les repérer. Elle est conçue pour lire des données du téléphone, uniquement sur celui-ci, de sorte que l’employeur ne les verrait jamais, et pour poser quelques questions, rien de plus.",
         "Elle ne remplace ni la médecine du travail, ni un programme d’aide aux employés, ni un médecin, ni de meilleures conditions de travail.",
       ],
     },
@@ -256,7 +253,8 @@ const fr: typeof en = {
   contact: {
     label: "Nous contacter",
     title: "Un appel de 20 minutes suffit pour commencer.",
-    lead: "Si vous veillez au bien-être du personnel, écrivez-nous. Nous répondons à chaque message.",
+    book: "Réserver un appel de 20 minutes",
+    lead: "Si vous veillez au bien-être du personnel, réservez un moment qui vous convient, ou écrivez-nous. Nous répondons à chaque message.",
     cards: [
       {
         title: "Responsables RH et du personnel",

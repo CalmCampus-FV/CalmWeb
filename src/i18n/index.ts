@@ -45,7 +45,7 @@ export function href(lang: Locale, path: string): string {
   return lang === DEFAULT_LOCALE ? path : `/${lang}${path}`;
 }
 
-/** Page paths that exist in every language. Links to anything else (assets, the dossier, other sites) stay as they are. */
+/** Page paths that exist in every language. Links to anything else (assets, other sites) stay as they are. */
 const PAGES = /^\/(?:universities\/|companies\/|app\/|report\/)?(?:[#?].*)?$/;
 
 /** Prefix the site-page links inside a translated HTML string with its language. */
