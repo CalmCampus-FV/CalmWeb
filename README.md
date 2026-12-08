@@ -98,8 +98,8 @@ Corrections to a claim or source are especially welcome, see [CONTRIBUTING.md](C
 
 ## Team
 
-- **Florian Braùn**, co-founder, product and engineering (Applied Computer Science (AI & Data Engineering)): [braunf.com](https://braunf.com)
-- **Hélène David**, co-founder, business and partnerships (International Business Management (Marketing)): [helene-david.com](https://helene-david.com)
+- **Florian Braùn**, co-founder, product and engineering, studies Applied Computer Science (AI & Data Engineering): [braunf.com](https://braunf.com)
+- **Hélène David**, co-founder, business, studies International Business Management (Marketing): [helene-david.com](https://helene-david.com)
 
 ## License
 
