@@ -73,7 +73,7 @@ const fr: typeof en = {
       },
       {
         name: "Hélène David",
-        role: "Cofondatrice · Business et partenariats",
+        role: "Cofondatrice · Business",
         study: "International Business Management (marketing)",
         url: "https://helene-david.com",
         site: "helene-david.com",

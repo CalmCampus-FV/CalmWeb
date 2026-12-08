@@ -68,7 +68,7 @@ export default {
       },
       {
         name: "Hélène David",
-        role: "Co-founder · Business and partnerships",
+        role: "Co-founder · Business",
         study: "International Business Management (Marketing)",
         url: "https://helene-david.com",
         site: "helene-david.com",
