@@ -23,3 +23,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Smaller than a normal button, so the long label stays short on the narrowest phones. */
+.page-report .card > .dossier-link {
+  margin-top: 12px;
+  font-size: 15px;
+  padding: 13px 20px;
+}

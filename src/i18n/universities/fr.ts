@@ -5,13 +5,13 @@ import type en from "./en";
 const fr: typeof en = {
   title: "CalmCampus pour les universités",
   description:
-    "Un bilan de bien-être hebdomadaire dont les réponses restent sur le téléphone : la recherche, des aperçus à essayer et ce qu’impliquerait un projet pilote.",
+    "Un bilan de bien-être hebdomadaire dont les réponses restent sur le téléphone : la recherche, des aperçus à essayer et comment nous pourrions travailler avec une université.",
   ogDescription:
-    "Un bilan hebdomadaire dont les réponses restent sur le téléphone. Aperçus, recherche et ce qu’impliquerait un projet pilote avec les services aux étudiants.",
+    "Un bilan hebdomadaire dont les réponses restent sur le téléphone. Aperçus, recherche et comment nous pourrions travailler avec les services aux étudiants.",
   hero: {
     tags: ["Pour les universités", "Né au KU Leuven KICK Challenge 2026"],
     title: "Un court bilan hebdomadaire où les réponses des étudiants restent privées.",
-    lead: "CalmCampus est un petit projet d’étudiants : un bilan de bien-être hebdomadaire dont les réponses restent sur le téléphone de l’étudiant. Nous aimerions l’évaluer avec soin, avec les services aux étudiants.",
+    lead: "CalmCampus est un petit projet d’étudiants : un bilan de bien-être hebdomadaire dont les réponses restent sur le téléphone de l’étudiant. Si une université est intéressée, nous l’essaierions avec soin, avec les services aux étudiants.",
     ctaCall: "Réserver un appel de 20 minutes",
     ctaPreview: "L’essayer dans le navigateur",
     note: "Pas de compte, pas d’outil d’analyse, rien n’est envoyé à l’université.",
@@ -215,8 +215,8 @@ const fr: typeof en = {
   },
   working: {
     label: "Travailler avec les universités",
-    title: "Ce qu’impliquerait un projet pilote.",
-    lead: "Rien n’est planifié, et aucun établissement n’a donné son accord à quoi que ce soit. CalmCampus est né au KU Leuven KICK Challenge 2026 : c’est là que l’idée a vu le jour, ce n’est pas un soutien de l’université. Si nous travaillons ensemble, voici les étapes que nous suivrions.",
+    title: "Comment nous pourrions travailler ensemble.",
+    lead: "Rien n’est planifié, aucun test n’est prévu et aucun établissement n’a donné son accord à quoi que ce soit. CalmCampus est né au KU Leuven KICK Challenge 2026 : c’est là que l’idée a vu le jour, ce n’est pas un soutien de l’université. Si une université voulait l’essayer, voici les étapes que nous suivrions.",
     steps: [
       { title: "Essayer un aperçu", text: "Environ cinq minutes dans un navigateur, avant d’en parler." },
       {

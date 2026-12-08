@@ -23,6 +23,8 @@ export default {
   disclaimerWork:
     "We are students, not medical professionals. CalmCampus does not diagnose or treat anything. We strongly suggest speaking to a doctor, HR or occupational health if you are struggling. If you need help right now, please contact your local emergency services.",
   opensInNewTab: "(opens in a new tab)",
+  /** The link to the evidence dossier on the universities and report pages. The PDF is in English only. */
+  dossier: "Read the evidence dossier (PDF, English)",
   /** Describes the social sharing image (public/assets/og-image.png). */
   ogImageAlt: "CalmCampus: a weekly check-in that stays on your phone",
 };

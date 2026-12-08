@@ -15,13 +15,14 @@ Key facts:
 ## Pages
 
 - [Home](https://calmcampus.app/): what CalmCampus is and where to start
-- [For universities](https://calmcampus.app/universities/): for student services and researchers, the research behind it and how a pilot could work
+- [For universities](https://calmcampus.app/universities/): for student services and researchers, the research behind it and how we could work with a university
 - [For companies (CalmTeams by CalmCampus)](https://calmcampus.app/companies/): an idea for a workplace version; no workplace version exists yet
 - [The app](https://calmcampus.app/app/): how the weekly check-in works, the four results, privacy and FAQ
 - [Impact report](https://calmcampus.app/report/): principles, what data the first version uses, and what we would like to test (there are no results yet)
 
 ## Research
 
+- [Evidence dossier (PDF, English)](https://calmcampus.app/evidence-dossier.pdf): what 35 published studies and reports say about the ideas behind CalmCampus, where the evidence is thin, and what is still untested
 - [Source code and research](https://github.com/CalmCampus-FV): GitHub organisation
 
 ## Optional
