@@ -14,7 +14,7 @@ The text is outlined from the site's own fonts (Caprasimo for "CalmTeams", Figtr
 "by CalmCampus"), shaped with HarfBuzz so the fonts' kerning applies. The SVGs hold only paths and circles:
 no fonts, styles, scripts or metadata.
 """
-import base64, io, json, pathlib, subprocess, tempfile
+import base64, io, json, math, pathlib, subprocess, tempfile
 
 import uharfbuzz as hb
 from fontTools.pens.boundsPen import BoundsPen
@@ -31,22 +31,29 @@ TITLE = "CalmTeams by CalmCampus"
 
 # Colours: the CalmCampus tokens (src/styles/tokens.css).
 CREAM, CREAM_100, INK = "#f5ead8", "#f9f4ed", "#201e1d"
-SAGE, SAGE_300, TERRACOTTA = "#7a8a5e", "#ccdbb2", "#c67139"
+SAGE, SAGE_300, SAGE_700, TERRACOTTA = "#7a8a5e", "#ccdbb2", "#56633f", "#c67139"
 NEUTRAL_300, NEUTRAL_800 = "#dcd3c4", "#474238"
 
-# The mark, in a 100 by 100 box. The two rings' centre lines touch at (90, 50): 50 + 40 = 68 + 22.
-OUTER = dict(cx=50, r=40, w=8)
-INNER = dict(cx=68, r=22, w=6)
-DOT = dict(cx=80, r=7)  # right edge 87 = inner ring's inner edge (68 + 22 - 3)
+# The mark, in a 100 by 100 box, measured from the brand sheet (docs/brand/calmteams-5f.png).
+# Both rings reach x = 94 on the right, so they share the tangent there: 50 + 41 + 3 = 64 + 27 + 3.
+# The inner ring's outer radius (30) is about two thirds of the outer ring's (44).
+# The dot (diameter 28, about a third of the outer ring) sits over the inner ring: its right edge
+# is on the ring's centre line, 77 + 14 = 64 + 27.
+GEOMETRY = dict(outer=(50, 41, 6), inner=(64, 27, 6), dot=(77, 14))
 MARK_TOP, MARK_BOTTOM = 6, 94  # visible extent (outer ring's outer edge)
 
-# Lockup proportions, in units where the wordmark is set at 100.
+# Lockup proportions, in units where the wordmark is set at 100, measured from the sheet.
 WORD_SIZE = 100
-MARK_TO_CAP = 2.2  # mark height / wordmark cap height
-BYLINE_X_TO_WORD_X = 0.35  # byline x-height / wordmark x-height
-BYLINE_GAP = 0.40  # wordmark baseline to byline cap top, in wordmark cap heights
-TEXT_GAP = 0.30  # mark to text, in mark heights (horizontal lockup)
-STACK_GAP = 0.20  # mark to wordmark cap top, in mark heights (stacked lockup)
+MARK_TO_CAP = 1.73  # horizontal: mark height / wordmark cap height
+BYLINE_X_TO_WORD_X = 0.33  # byline x-height / wordmark x-height
+BYLINE_GAP = 0.32  # horizontal: wordmark baseline to byline cap top, in wordmark cap heights
+TEXT_GAP = 0.28  # horizontal: mark to text, in mark heights
+BLOCK_DROP = 0.05  # horizontal: the text block sits this much (in mark heights) below the mark's centre
+STACK_MARK_TO_CAP = 2.13  # stacked: mark height / wordmark cap height
+STACK_GAP = 0.50  # stacked: mark to wordmark cap top, in mark heights
+STACK_BYLINE_GAP = 0.40  # stacked: wordmark baseline to byline cap top, in wordmark cap heights
+WORD_TRACKING = 0.025  # letter spacing of "CalmTeams", in em (as on the sheet)
+BYLINE_TRACKING = 0.04  # letter spacing of "by CalmCampus", in em (as on the sheet)
 PAD = 4
 
 
@@ -71,8 +78,8 @@ class Face:
         self.glyphs = self.font.getGlyphSet()
         self.order = self.font.getGlyphOrder()
 
-    def text(self, s, size, x, baseline):
-        """Outlined text with its left ink edge at x: (path data, ink bounds)."""
+    def text(self, s, size, x, baseline, tracking=0.0):
+        """Outlined text with its left ink edge at x: (path data, ink bounds). Tracking is in em."""
         buf = hb.Buffer()
         buf.add_str(s)
         buf.guess_segment_properties()
@@ -81,7 +88,7 @@ class Face:
         placed, pen_x = [], 0
         for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
             placed.append((self.order[info.codepoint], pen_x + pos.x_offset, pos.y_offset))
-            pen_x += pos.x_advance
+            pen_x += pos.x_advance + tracking * self.upm
         bounds = BoundsPen(self.glyphs)
         for name, gx, gy in placed:
             self.glyphs[name].draw(TransformPen(bounds, (1, 0, 0, 1, gx, gy)))
@@ -98,20 +105,14 @@ CAPRASIMO = Face(FONTS / "caprasimo-latin.woff2")
 FIGTREE = Face(FONTS / "figtree-latin.woff2", wght=500)
 
 
-def mark(x, y, scale, outer, inner, dot, dot_ring=False, outer_w=None, inner_w=None, dot_r=None, dot_cx=None):
-    """The mark's 100 by 100 box placed at (x, y) and scaled."""
-    ow, iw = outer_w or OUTER["w"], inner_w or INNER["w"]
-    dr = dot_r or DOT["r"]
-    dcx = dot_cx if dot_cx is not None else DOT["cx"]
+def mark(x, y, scale, outer, inner, dot, geometry=GEOMETRY):
+    """The mark's 100 by 100 box placed at (x, y) and scaled. Colours: outer ring, inner ring, dot."""
+    (ocx, orr, ow), (icx, ir, iw), (dcx, dr) = geometry["outer"], geometry["inner"], geometry["dot"]
     parts = [
-        f'<circle cx="{OUTER["cx"]}" cy="50" r="{OUTER["r"]}" fill="none" stroke="{outer}" stroke-width="{fmt(ow)}"/>',
-        f'<circle cx="{INNER["cx"]}" cy="50" r="{INNER["r"]}" fill="none" stroke="{inner}" stroke-width="{fmt(iw)}"/>',
+        f'<circle cx="{fmt(ocx)}" cy="50" r="{fmt(orr)}" fill="none" stroke="{outer}" stroke-width="{fmt(ow)}"/>',
+        f'<circle cx="{fmt(icx)}" cy="50" r="{fmt(ir)}" fill="none" stroke="{inner}" stroke-width="{fmt(iw)}"/>',
+        f'<circle cx="{fmt(dcx)}" cy="50" r="{fmt(dr)}" fill="{dot}"/>',
     ]
-    if dot_ring:  # an outline ring with the dot's outer edge, so the background shows through
-        sw = 2.5
-        parts.append(f'<circle cx="{fmt(dcx)}" cy="50" r="{fmt(dr - sw / 2)}" fill="none" stroke="{dot}" stroke-width="{sw}"/>')
-    else:
-        parts.append(f'<circle cx="{fmt(dcx)}" cy="50" r="{fmt(dr)}" fill="{dot}"/>')
     if (x, y, scale) == (0, 0, 1):
         return "\n  ".join(parts)
     inner_svg = "\n    ".join(parts)
@@ -129,15 +130,14 @@ def svg_doc(vb, body, w=None, h=None):
 
 # Sizes derived from the proportions.
 CAP = CAPRASIMO.cap * WORD_SIZE
-MARK_H = MARK_TO_CAP * CAP
-MARK_SCALE = MARK_H / (MARK_BOTTOM - MARK_TOP)
 BYLINE_SIZE = BYLINE_X_TO_WORD_X * CAPRASIMO.xh * WORD_SIZE / FIGTREE.xh
 BYLINE_CAP = FIGTREE.cap * BYLINE_SIZE
 
 
-def mark_box(x_left, y_top):
-    """Translate for the mark so its visible extent starts at (x_left, y_top)."""
-    return x_left - MARK_TOP * MARK_SCALE, y_top - MARK_TOP * MARK_SCALE
+def place_mark(x_left, y_top, height):
+    """Translate and scale for the mark so its visible extent starts at (x_left, y_top)."""
+    scale = height / (MARK_BOTTOM - MARK_TOP)
+    return x_left - MARK_TOP * scale, y_top - MARK_TOP * scale, scale
 
 
 def outer_bounds(*boxes):
@@ -146,23 +146,22 @@ def outer_bounds(*boxes):
     x1 = max(b[2] for b in boxes) + PAD
     y1 = max(b[3] for b in boxes) + PAD
     # Whole units, so the logo sits on the pixel grid at common sizes.
-    import math
-
     x0, y0, x1, y1 = math.floor(x0), math.floor(y0), math.ceil(x1), math.ceil(y1)
     return (x0, y0, x1 - x0, y1 - y0)
 
 
-def horizontal(word_fill, byline_fill, ring_colours, dot_ring=False):
-    mx, my = mark_box(0, 0)
+def horizontal(word_fill, byline_fill, ring_colours):
+    mark_h = MARK_TO_CAP * CAP
+    mx, my, scale = place_mark(0, 0, mark_h)
     block = CAP + BYLINE_GAP * CAP + BYLINE_CAP  # wordmark cap top to byline baseline
-    top = (MARK_H - block) / 2
-    tx = MARK_H + TEXT_GAP * MARK_H
-    word_d, word_ink = CAPRASIMO.text("CalmTeams", WORD_SIZE, tx, top + CAP)
-    by_d, by_ink = FIGTREE.text("by CalmCampus", BYLINE_SIZE, tx, top + block)
-    vb = outer_bounds((0, 0, MARK_H, MARK_H), word_ink, by_ink)
+    top = (mark_h - block) / 2 + BLOCK_DROP * mark_h
+    tx = mark_h + TEXT_GAP * mark_h
+    word_d, word_ink = CAPRASIMO.text("CalmTeams", WORD_SIZE, tx, top + CAP, WORD_TRACKING)
+    by_d, by_ink = FIGTREE.text("by CalmCampus", BYLINE_SIZE, tx, top + block, BYLINE_TRACKING)
+    vb = outer_bounds((0, 0, mark_h, mark_h), word_ink, by_ink)
     body = "\n  ".join(
         [
-            mark(mx, my, MARK_SCALE, *ring_colours, dot_ring=dot_ring),
+            mark(mx, my, scale, *ring_colours),
             f'<path fill="{word_fill}" d="{word_d}"/>',
             f'<path fill="{byline_fill}" d="{by_d}"/>',
         ]
@@ -171,18 +170,19 @@ def horizontal(word_fill, byline_fill, ring_colours, dot_ring=False):
 
 
 def stacked():
-    word_w = CAPRASIMO.text("CalmTeams", WORD_SIZE, 0, 0)[1][2]
-    by_w = FIGTREE.text("by CalmCampus", BYLINE_SIZE, 0, 0)[1][2]
-    width = max(word_w, by_w, MARK_H)
-    cx = width / 2
-    mx, my = mark_box(cx - MARK_H / 2, 0)
-    base = MARK_H + STACK_GAP * MARK_H + CAP
-    word_d, word_ink = CAPRASIMO.text("CalmTeams", WORD_SIZE, cx - word_w / 2, base)
-    by_d, by_ink = FIGTREE.text("by CalmCampus", BYLINE_SIZE, cx - by_w / 2, base + BYLINE_GAP * CAP + BYLINE_CAP)
-    vb = outer_bounds((cx - MARK_H / 2, 0, cx + MARK_H / 2, MARK_H), word_ink, by_ink)
+    mark_h = STACK_MARK_TO_CAP * CAP
+    word_w = CAPRASIMO.text("CalmTeams", WORD_SIZE, 0, 0, WORD_TRACKING)[1][2]
+    by_w = FIGTREE.text("by CalmCampus", BYLINE_SIZE, 0, 0, BYLINE_TRACKING)[1][2]
+    cx = max(word_w, by_w, mark_h) / 2
+    mx, my, scale = place_mark(cx - mark_h / 2, 0, mark_h)
+    base = mark_h + STACK_GAP * mark_h + CAP
+    word_d, word_ink = CAPRASIMO.text("CalmTeams", WORD_SIZE, cx - word_w / 2, base, WORD_TRACKING)
+    by_base = base + STACK_BYLINE_GAP * CAP + BYLINE_CAP
+    by_d, by_ink = FIGTREE.text("by CalmCampus", BYLINE_SIZE, cx - by_w / 2, by_base, BYLINE_TRACKING)
+    vb = outer_bounds((cx - mark_h / 2, 0, cx + mark_h / 2, mark_h), word_ink, by_ink)
     body = "\n  ".join(
         [
-            mark(mx, my, MARK_SCALE, SAGE_300, SAGE, TERRACOTTA),
+            mark(mx, my, scale, SAGE_300, SAGE, TERRACOTTA),
             f'<path fill="{INK}" d="{word_d}"/>',
             f'<path fill="{NEUTRAL_800}" d="{by_d}"/>',
         ]
@@ -190,39 +190,43 @@ def stacked():
     return svg_doc(vb, body)
 
 
-def mark_only(outer, inner, dot, **kw):
-    return svg_doc((MARK_TOP - PAD, MARK_TOP - PAD, 88 + 2 * PAD, 88 + 2 * PAD), mark(0, 0, 1, outer, inner, dot, **kw))
+def mark_only(outer, inner, dot):
+    side = MARK_BOTTOM - MARK_TOP + 2 * PAD
+    return svg_doc((MARK_TOP - PAD, MARK_TOP - PAD, side, side), mark(0, 0, 1, outer, inner, dot))
 
 
-ICON_RX = 0.224  # corner radius, as a share of the side (iOS style)
-ICON_SHARE = 0.62  # mark width, as a share of the side
-ICON_NUDGE = -0.01  # the rings and dot weigh to the right: move the mark left by 1% of the side
+ICON_RX = 0.227  # corner radius, as a share of the side (iOS style; the sheet measures 0.227)
+ICON_SHARE = 0.59  # mark width, as a share of the side (as on the sheet)
+ICON_NUDGE = 0  # the sheet centres the mark in the icon
 
 
-def icon(side=512, rounded=True, share=ICON_SHARE, **mark_kw):
-    extent = 88 if "outer_w" not in mark_kw else 80 + mark_kw["outer_w"]
-    scale = share * side / extent
+def icon(side=512, rounded=True, share=ICON_SHARE, geometry=GEOMETRY):
+    scale = share * side / (MARK_BOTTOM - MARK_TOP)
     x = side / 2 + ICON_NUDGE * side - 50 * scale
     y = side / 2 - 50 * scale
     rx = f' rx="{fmt(ICON_RX * side)}"' if rounded else ""
     body = f'<rect width="{side}" height="{side}"{rx} fill="{INK}"/>\n  ' + mark(
-        x, y, scale, SAGE_300, CREAM, TERRACOTTA, **mark_kw
+        x, y, scale, SAGE_300, CREAM, TERRACOTTA, geometry
     )
     return svg_doc((0, 0, side, side), body)
 
 
-# Small icon for 16 to 48 px: heavier rings and dot. The dot moves left so it still touches the inner ring.
-SMALL = dict(outer_w=11, inner_w=9, dot_r=8.5, dot_cx=INNER["cx"] + INNER["r"] - 9 / 2 - 8.5)
+# Small icon for 16 to 48 px: heavier rings and a bigger share, so no ring fills in and no gap closes.
+# Same outer edges as the big mark (both rings reach 94, the outer ring starts at 6); the dot's right
+# edge is still on the inner ring's centre line (74.5 + 15 = 64 + 25.5).
+SMALL = dict(outer=(50, 39, 10), inner=(64, 25.5, 9), dot=(74.5, 15))
+SMALL_SHARE = 0.74
 
 SVGS = {
     "calmteams-mark.svg": mark_only(SAGE_300, SAGE, TERRACOTTA),
     "calmteams-horizontal.svg": horizontal(INK, NEUTRAL_800, (SAGE_300, SAGE, TERRACOTTA)),
     "calmteams-stacked.svg": stacked(),
-    "calmteams-horizontal-dark.svg": horizontal(CREAM, NEUTRAL_300, (SAGE_300, SAGE, TERRACOTTA)),
-    "calmteams-horizontal-sage-mono.svg": horizontal(CREAM, CREAM, (CREAM, CREAM, CREAM), dot_ring=True),
-    "calmteams-mark-outline-black.svg": mark_only(INK, INK, INK, dot_ring=True, outer_w=5, inner_w=4),
+    # On near-black the sheet darkens the outer ring and lightens the inner one.
+    "calmteams-horizontal-dark.svg": horizontal(CREAM, NEUTRAL_300, (SAGE_700, SAGE, TERRACOTTA)),
+    "calmteams-horizontal-sage-mono.svg": horizontal(CREAM, CREAM, (CREAM, CREAM, CREAM)),
+    "calmteams-mark-outline-black.svg": mark_only(INK, INK, INK),
     "calmteams-icon.svg": icon(),
-    "calmteams-icon-small.svg": icon(share=0.74, **SMALL),
+    "calmteams-icon-small.svg": icon(share=SMALL_SHARE, geometry=SMALL),
 }
 
 
