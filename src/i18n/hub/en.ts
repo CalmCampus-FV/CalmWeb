@@ -49,7 +49,7 @@ export default {
   report: {
     label: "Impact report",
     title: "Our commitments to wellbeing.",
-    lead: "The principles CalmCampus is built on, what data the first version uses, and what we would like to test. There are no results yet.",
+    lead: "The principles CalmCampus is built on, what data the first version uses, and the questions that are still open. There are no results yet.",
     cta: "Read the impact report",
   },
   team: {

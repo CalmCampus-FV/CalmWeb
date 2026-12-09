@@ -18,7 +18,7 @@ Key facts:
 - [For universities](https://calmcampus.app/universities/): for student services and researchers, the research behind it and how we could work with a university
 - [For companies (CalmTeams by CalmCampus)](https://calmcampus.app/companies/): an idea for a workplace version; no workplace version exists yet
 - [The app](https://calmcampus.app/app/): how the weekly check-in works, the four results, privacy and FAQ
-- [Impact report](https://calmcampus.app/report/): principles, what data the first version uses, and what we would like to test (there are no results yet)
+- [Impact report](https://calmcampus.app/report/): principles, what data the first version uses, and the questions that are still open (there are no results yet)
 
 ## Research
 

@@ -116,8 +116,8 @@ const nl: typeof en = {
   },
   research: {
     label: "Onderzoek",
-    title: "Gebouwd op onderzoek. Ontworpen om getest te worden.",
-    lead: "We hebben 35 studies en rapporten bekeken. De nood is goed gedocumenteerd. Wat nog openligt, is of CalmCampus zelf iemand helpt, en dat willen we graag testen.",
+    title: "Gebouwd op onderzoek. Eerlijk over de hiaten.",
+    lead: "We hebben 35 studies en rapporten bekeken. De nood is goed gedocumenteerd. Wat nog openligt, is of CalmCampus zelf iemand helpt.",
     groups: [
       {
         title: "De nood, in gepubliceerde studies",
@@ -201,7 +201,7 @@ const nl: typeof en = {
       ],
     },
     plan: {
-      title: "Wat we graag zouden testen",
+      title: "Open vragen",
       note: "Alleen vragen. Er zijn nog geen resultaten, en elke studie zou samen met onderzoekers en ethische adviseurs worden opgezet.",
       items: [
         "<strong>Betrokkenheid.</strong> Houden studenten een wekelijkse check-in een heel semester vol?",
@@ -228,11 +228,11 @@ const nl: typeof en = {
         text: "De naam van je universiteit, de taal (Engels, Frans of Nederlands) en jullie ondersteuningsdiensten. Je team leest elke tekst na voordat een student hem ziet.",
       },
       {
-        title: "Eerst ethiek en gegevensbescherming",
+        title: "Eerst ethiek en privacy",
         text: "We bekijken ethiek, privacy en gegevensbescherming samen en spreken de onderzoeksvragen af, nog voor er studenten bij betrokken worden.",
       },
       {
-        title: "Testen met studenten",
+        title: "Als studenten het gebruiken",
         text: "Daarna delen we wat we vinden, met jullie en publiek, ook resultaten die niet in ons voordeel uitvallen.",
       },
     ],
@@ -243,7 +243,7 @@ const nl: typeof en = {
           icon: "check",
           text: "Een check-in onder de naam van je universiteit, die studenten naar jullie eigen ondersteuningsdiensten verwijst.",
         },
-        { icon: "check", text: "De bevindingen van wat we samen testen, openlijk gedeeld." },
+        { icon: "check", text: "Wat we samen te weten komen, openlijk gedeeld." },
         {
           icon: "eye",
           text: "<strong>Geen antwoorden van studenten en geen individuele gegevens.</strong> Die blijven op elke telefoon. Niemand anders heeft ze: niet de universiteit, en niet ons team.",

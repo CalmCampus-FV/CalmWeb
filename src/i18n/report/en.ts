@@ -8,11 +8,12 @@ export default {
   description:
     "The principles CalmCampus is built on: answers stay on your phone, no accounts, no analytics, wellbeing and not diagnosis. There are no results yet.",
   ogTitle: "CalmCampus impact report",
-  ogDescription: "The principles CalmCampus is built on, and what we would like to test. There are no results yet.",
+  ogDescription:
+    "The principles CalmCampus is built on, and the questions that are still open. There are no results yet.",
   hero: {
     tags: ["Impact report", "Updated December 2026"],
     title: "Our commitments to wellbeing.",
-    lead: "Technology should work for the person using it, not extract from them. These are the principles CalmCampus is built on, what data the first version uses, and what we would like to test. There are no results yet.",
+    lead: "Technology should work for the person using it, not extract from them. These are the principles CalmCampus is built on, what data the first version uses, and the questions that are still open. There are no results yet.",
   },
   principles: {
     label: "Principles",
@@ -55,11 +56,11 @@ export default {
         icon: "activity",
         terra: false,
         dossier: true, // shows the link to the evidence dossier
-        title: "Test before we scale",
+        title: "Honest about the gaps",
         text: "We back our approach with published research and we say plainly what is not proven.",
         bullets: [
           "35 studies and reports reviewed",
-          "We would like to test whether the app helps",
+          "We do not know yet whether the app helps",
           "We intend to share results openly, including unfavourable ones",
         ],
       },
@@ -116,9 +117,9 @@ export default {
     ] satisfies DataRow[] as DataRow[],
   },
   measure: {
-    label: "What we would like to test",
+    label: "Open questions",
     title: "Accountable to the evidence, not to engagement.",
-    lead: "Our measure of success would be people who feel better supported, not people who spend more time in the app. These are questions we would like to test, with the right partners.",
+    lead: "Our measure of success would be people who feel better supported, not people who spend more time in the app. These are questions that are still open.",
     items: [
       { title: "Engagement", text: "Do people keep the check-in going, and what makes them stop?" },
       { title: "Wellbeing", text: "What changes over a semester, compared with a comparison group?" },
