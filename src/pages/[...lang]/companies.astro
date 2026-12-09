@@ -35,6 +35,9 @@ const jsonld = {
   description={t.description}
   ogDescription={t.ogDescription}
   jsonld={jsonld}
+  brand="calmteams"
+  ogImage="/assets/brand/calmteams-og.png"
+  ogImageAlt={t.title}
 >
   <section class="hero">
     <div class="circle circle-sage c1" aria-hidden="true"></div>
@@ -42,9 +45,15 @@ const jsonld = {
     <div class="circle circle-ring c3" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
+        <img
+          class="cc-lockup"
+          src="/assets/brand/calmteams-horizontal.svg"
+          alt="CalmTeams by CalmCampus"
+          width="784"
+          height="163"
+        />
         <div class="hero-tags">
-          <span class="tag tag-sage">{t.hero.tags[0]}</span>
-          <span class="tag tag-terra">{t.hero.tags[1]}</span>
+          <span class="tag tag-terra">{t.hero.tag}</span>
         </div>
         <h1>{t.hero.title}</h1>
         <p class="lead">{t.hero.lead}</p>

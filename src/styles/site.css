@@ -872,6 +872,10 @@ main:focus {
   height: 32px;
   width: auto;
 }
+/* CalmTeams pages: the lockup carries a byline under the name, so it needs more height to stay readable. */
+.footer img.footer-calmteams {
+  height: 44px;
+}
 .footer-links {
   display: flex;
   flex-wrap: wrap;

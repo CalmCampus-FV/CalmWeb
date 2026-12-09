@@ -5,8 +5,10 @@ interface Props {
   lang: Locale;
   path: string;
   work?: boolean;
+  /** Which logo the footer shows: CalmCampus (default) or the CalmTeams by CalmCampus lockup. */
+  brand?: "calmcampus" | "calmteams";
 }
-const { lang, path, work } = Astro.props;
+const { lang, path, work, brand = "calmcampus" } = Astro.props;
 const t = common[lang]!;
 // Every page ends with a #contact section except the 404 page, whose link goes to the home page's.
 const contact = path === "/404/" ? `${href(lang, "/")}#contact` : "#contact";
@@ -14,7 +16,17 @@ const contact = path === "/404/" ? `${href(lang, "/")}#contact` : "#contact";
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <img src="/assets/brand/first-sprout-horizontal-color.svg" alt="CalmCampus" width="222" height="34" />
+    {brand === "calmteams" ? (
+      <img
+        class="footer-calmteams"
+        src="/assets/brand/calmteams-horizontal.svg"
+        alt="CalmTeams by CalmCampus"
+        width="784"
+        height="163"
+      />
+    ) : (
+      <img src="/assets/brand/first-sprout-horizontal-color.svg" alt="CalmCampus" width="222" height="34" />
+    )}
     <nav class="footer-links" aria-label={t.footerLabel}>
       <a href={href(lang, "/universities/")}>{t.nav.universities}</a>
       <a href={href(lang, "/companies/")}>{t.nav.companies}</a>

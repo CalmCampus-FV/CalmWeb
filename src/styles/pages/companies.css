@@ -2,6 +2,19 @@
 .page-companies .hero-visual {
   margin: 0;
 }
+/* The CalmTeams by CalmCampus lockup above the h1 (it replaces the brand-name chip). */
+.page-companies .cc-lockup {
+  display: block;
+  height: 52px;
+  width: auto;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+@media (max-width: 480px) {
+  .page-companies .cc-lockup {
+    height: 44px;
+  }
+}
 .page-companies .cc-caption {
   margin-top: 14px;
   text-align: center;

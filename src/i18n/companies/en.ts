@@ -12,7 +12,7 @@ export default {
   ogDescription:
     "Could a private weekly check-in help your staff? The research, the privacy design and how we could work with an employer. No workplace version exists yet.",
   hero: {
-    tags: ["CalmTeams by CalmCampus", "Early conversations, no workplace version yet"],
+    tag: "Early conversations, no workplace version yet",
     title: "Could a short weekly check-in help your staff?",
     lead: "CalmCampus is a weekly wellbeing check-in that takes less than a minute, and every answer stays on the phone. We built it for students. We would like to find out with HR, people and wellbeing leads whether a version for staff is worth building.",
     ctaCall: "Book a 20-minute call",
