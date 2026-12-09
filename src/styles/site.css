@@ -1333,7 +1333,17 @@ main:focus {
 .bullets li > span,
 .steps li > div {
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+/* Narrow phones: a very long word ("werknemersvertegenwoordigers") breaks with a hyphen instead of at a
+   random letter. Only words of 24 letters or more are hyphenated, so ordinary words stay whole. */
+@media (max-width: 359px) {
+  .panel li > span,
+  .bullets li > span,
+  .steps li > div {
+    hyphens: auto;
+    hyphenate-limit-chars: 24 10 10;
+  }
 }
 
 /* Link to the web demo under the app steps */

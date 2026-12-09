@@ -220,7 +220,7 @@ const fr: typeof en = {
       {
         q: "Est-il prouvé qu’elle aide ?",
         a: [
-          'Pas encore. CalmCampus n’a pas été évalué, et nous ne savons pas s’il aide. Le <a href="/report/">rapport d’impact</a> présente ce que nous aimerions découvrir.',
+          'Pas encore. CalmCampus n’a pas été évalué, et nous ne savons pas s’il aide. Le <a href="/report/">rapport d’impact</a> présente les questions encore ouvertes.',
         ],
       },
       {

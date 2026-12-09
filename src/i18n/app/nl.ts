@@ -226,7 +226,7 @@ const nl: typeof en = {
       {
         q: "Is aangetoond dat het helpt?",
         a: [
-          'Nog niet. CalmCampus is nog niet getest, en we weten niet of het helpt. In het <a href="/report/">impactrapport</a> staat wat we graag willen uitzoeken.',
+          'Nog niet. CalmCampus is nog niet getest, en we weten niet of het helpt. In het <a href="/report/">impactrapport</a> staan de vragen die nog openliggen.',
         ],
       },
       {

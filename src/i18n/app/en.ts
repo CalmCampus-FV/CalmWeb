@@ -218,7 +218,7 @@ export default {
       {
         q: "Has it been shown to help?",
         a: [
-          'Not yet. CalmCampus has not been tested, and we do not know whether it helps. The <a href="/report/">impact report</a> sets out what we would like to find out.',
+          'Not yet. CalmCampus has not been tested, and we do not know whether it helps. The <a href="/report/">impact report</a> sets out the questions that are still open.',
         ],
       },
       {
