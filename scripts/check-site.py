@@ -13,6 +13,8 @@
    in visible text.
 6. SEO: every page has a title, description and og:image; normal pages are indexable with the right
    canonical address and are all in the sitemap; the 404 page is noindex; the sitemap lists no missing page.
+7. Brand: the CalmTeams SVGs hold only shapes (no script, style, metadata, fonts or outside addresses)
+   and each is titled "CalmTeams by CalmCampus".
 """
 import pathlib, re, sys
 
@@ -143,6 +145,18 @@ for css in dist.rglob("*.css"):
 for js in dist.rglob("*.js"):
     for url in re.findall(r"""(?:import\s[^;]*from\s*|import\(|fetch\()\s*['"`](https?://[^'"`]+)""", js.read_text()):
         bad.append(f"{rel(js)}: external import/fetch {url}")
+
+# CalmTeams brand SVGs: shapes and outlined text only, shown through <img>.
+for svg in sorted((dist / "assets/brand").glob("calmteams-*.svg")):
+    text = svg.read_text()
+    for pat in (r"<script", r"<style", r"<metadata", r"font-family", r"<text\b", r"<image\b"):
+        if re.search(pat, text, re.I):
+            bad.append(f"{rel(svg)}: contains {pat}")
+    for url in re.findall(r"https?://[^\s\"'<>)]+", text):
+        if url != "http://www.w3.org/2000/svg":
+            bad.append(f"{rel(svg)}: outside address {url}")
+    if "<title>CalmTeams by CalmCampus</title>" not in text:
+        bad.append(f"{rel(svg)}: missing <title>CalmTeams by CalmCampus</title>")
 
 print("\n".join(bad) or f"ok ({len(pages)} pages)")
 sys.exit(1 if bad else 0)

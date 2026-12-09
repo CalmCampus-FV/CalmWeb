@@ -14,7 +14,7 @@ const nl: typeof en = {
   ogDescription:
     "Kan een private wekelijkse check-in je medewerkers helpen? Het onderzoek, het privacyontwerp en hoe we met een werkgever zouden kunnen samenwerken. Er bestaat nog geen versie voor de werkvloer.",
   hero: {
-    tags: ["CalmTeams by CalmCampus", "Eerste gesprekken, nog geen versie voor de werkvloer"],
+    tag: "Eerste gesprekken, nog geen versie voor de werkvloer",
     title: "Kan een korte wekelijkse check-in je medewerkers helpen?",
     lead: "CalmCampus is een wekelijkse welzijnscheck-in die minder dan een minuut duurt, en elk antwoord blijft op de telefoon. We hebben hem gebouwd voor studenten. Samen met HR-, people- en welzijnsverantwoordelijken willen we uitzoeken of een versie voor medewerkers de moeite waard is.",
     ctaCall: "Plan een gesprek van 20 minuten",
