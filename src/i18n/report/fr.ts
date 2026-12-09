@@ -7,11 +7,11 @@ const fr: typeof en = {
     "Les principes sur lesquels repose CalmCampus : les réponses restent sur votre téléphone, pas de compte, pas d’outil d’analyse, du bien-être et pas de diagnostic. Il n’y a pas encore de résultats.",
   ogTitle: "Rapport d’impact de CalmCampus",
   ogDescription:
-    "Les principes sur lesquels repose CalmCampus, et ce que nous aimerions évaluer. Il n’y a pas encore de résultats.",
+    "Les principes sur lesquels repose CalmCampus, et les questions encore ouvertes. Il n’y a pas encore de résultats.",
   hero: {
     tags: ["Rapport d’impact", "Mis à jour en décembre 2026"],
     title: "Nos engagements pour le bien-être.",
-    lead: "La technologie doit être au service de la personne qui l’utilise, et non l’exploiter. Voici les principes sur lesquels repose CalmCampus, les données qu’utilise la première version et ce que nous aimerions évaluer. Il n’y a pas encore de résultats.",
+    lead: "La technologie doit être au service de la personne qui l’utilise, et non l’exploiter. Voici les principes sur lesquels repose CalmCampus, les données qu’utilise la première version et les questions encore ouvertes. Il n’y a pas encore de résultats.",
   },
   principles: {
     label: "Principes",
@@ -57,11 +57,11 @@ const fr: typeof en = {
         icon: "activity",
         terra: false,
         dossier: true, // shows the link to the evidence dossier
-        title: "Tester avant de grandir",
+        title: "Honnêtes sur les limites",
         text: "Notre approche s’appuie sur la recherche publiée, et nous disons clairement ce qui n’est pas démontré.",
         bullets: [
           "35 études et rapports passés en revue",
-          "Nous aimerions vérifier si l’app aide vraiment",
+          "Nous ne savons pas encore si l’app aide vraiment",
           "Nous comptons partager les résultats ouvertement, y compris ceux qui nous sont défavorables",
         ],
       },
@@ -118,9 +118,9 @@ const fr: typeof en = {
     ],
   },
   measure: {
-    label: "Ce que nous aimerions évaluer",
+    label: "Questions ouvertes",
     title: "Jugés sur les preuves, pas sur l’engagement.",
-    lead: "Notre critère de réussite serait des personnes qui se sentent mieux soutenues, pas des personnes qui passent plus de temps dans l’app. Voici les questions que nous aimerions étudier, avec les bons partenaires.",
+    lead: "Notre critère de réussite serait des personnes qui se sentent mieux soutenues, pas des personnes qui passent plus de temps dans l’app. Voici des questions encore ouvertes.",
     items: [
       { title: "Engagement", text: "Les gens continuent-ils à faire leur bilan, et qu’est-ce qui les fait arrêter ?" },
       {

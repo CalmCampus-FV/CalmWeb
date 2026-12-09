@@ -115,8 +115,8 @@ const fr: typeof en = {
   },
   research: {
     label: "Recherche",
-    title: "Fondé sur la recherche. Conçu pour être évalué.",
-    lead: "Nous avons passé en revue 35 études et rapports. Le besoin est bien documenté. Ce qui reste à savoir, c’est si CalmCampus aide réellement qui que ce soit, et c’est ce que nous aimerions évaluer.",
+    title: "Fondé sur la recherche. Honnête sur ses limites.",
+    lead: "Nous avons passé en revue 35 études et rapports. Le besoin est bien documenté. Ce qui reste à savoir, c’est si CalmCampus aide réellement qui que ce soit.",
     groups: [
       {
         title: "Le besoin, dans les études publiées",
@@ -200,7 +200,7 @@ const fr: typeof en = {
       ],
     },
     plan: {
-      title: "Ce que nous aimerions évaluer",
+      title: "Questions ouvertes",
       note: "Des questions seulement. Il n’y a pas encore de résultats, et toute étude serait conçue avec des chercheurs et des conseillers en éthique.",
       items: [
         "<strong>Engagement.</strong> Les étudiants continuent-ils à faire un bilan hebdomadaire tout au long d’un semestre ?",
@@ -232,7 +232,7 @@ const fr: typeof en = {
         text: "Nous examinons ensemble l’éthique, la vie privée et la protection des données, et nous nous accordons sur les questions de recherche, avant d’impliquer le moindre étudiant.",
       },
       {
-        title: "Tester avec des étudiants",
+        title: "Si des étudiants l’utilisent",
         text: "Ensuite, nous partageons nos résultats avec vous et publiquement, y compris ceux qui ne nous sont pas favorables.",
       },
     ],
@@ -243,7 +243,7 @@ const fr: typeof en = {
           icon: "check",
           text: "Un bilan au nom de votre université, qui oriente les étudiants vers vos propres services de soutien.",
         },
-        { icon: "check", text: "Les résultats de ce que nous évaluons ensemble, partagés ouvertement." },
+        { icon: "check", text: "Ce que nous apprenons ensemble, partagé ouvertement." },
         {
           icon: "eye",
           text: "<strong>Aucune réponse d’étudiant ni donnée individuelle.</strong> Elles restent sur chaque téléphone. Personne d’autre n’y a accès : ni l’université, ni notre équipe.",

@@ -8,11 +8,11 @@ const nl: typeof en = {
     "De principes waarop CalmCampus gebouwd is: antwoorden blijven op je telefoon, geen accounts, geen analytics, welzijn en geen diagnose. Er zijn nog geen resultaten.",
   ogTitle: "Impactrapport van CalmCampus",
   ogDescription:
-    "De principes waarop CalmCampus gebouwd is, en wat we graag zouden testen. Er zijn nog geen resultaten.",
+    "De principes waarop CalmCampus gebouwd is, en de vragen die nog openliggen. Er zijn nog geen resultaten.",
   hero: {
     tags: ["Impactrapport", "Bijgewerkt in december 2026"],
     title: "Onze inzet voor welzijn.",
-    lead: "Technologie hoort te werken voor wie ze gebruikt, niet op die persoon te teren. Dit zijn de principes waarop CalmCampus gebouwd is, welke gegevens de eerste versie gebruikt en wat we graag zouden testen. Er zijn nog geen resultaten.",
+    lead: "Technologie hoort te werken voor wie ze gebruikt, niet op die persoon te teren. Dit zijn de principes waarop CalmCampus gebouwd is, welke gegevens de eerste versie gebruikt en de vragen die nog openliggen. Er zijn nog geen resultaten.",
   },
   principles: {
     label: "Principes",
@@ -58,11 +58,11 @@ const nl: typeof en = {
         icon: "activity",
         terra: false,
         dossier: true, // shows the link to the evidence dossier
-        title: "Eerst testen, dan opschalen",
+        title: "Eerlijk over de hiaten",
         text: "We onderbouwen onze aanpak met gepubliceerd onderzoek en zeggen duidelijk wat niet bewezen is.",
         bullets: [
           "35 studies en rapporten doorgenomen",
-          "We willen graag testen of de app helpt",
+          "We weten nog niet of de app helpt",
           "We willen resultaten openlijk delen, ook ongunstige",
         ],
       },
@@ -113,9 +113,9 @@ const nl: typeof en = {
     ],
   },
   measure: {
-    label: "Wat we graag zouden testen",
+    label: "Open vragen",
     title: "Verantwoording aan het bewijs, niet aan gebruikscijfers.",
-    lead: "Succes zou voor ons betekenen dat mensen zich beter ondersteund voelen, niet dat ze meer tijd in de app doorbrengen. Dit zijn vragen die we graag zouden testen, met de juiste partners.",
+    lead: "Succes zou voor ons betekenen dat mensen zich beter ondersteund voelen, niet dat ze meer tijd in de app doorbrengen. Dit zijn vragen die nog openliggen.",
     items: [
       { title: "Betrokkenheid", text: "Houden mensen de check-in vol, en waardoor stoppen ze?" },
       { title: "Welzijn", text: "Wat verandert er over een semester, in vergelijking met een vergelijkingsgroep?" },

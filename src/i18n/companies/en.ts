@@ -10,13 +10,13 @@ export default {
   description:
     "For HR and wellbeing leads: could a private weekly check-in help staff? Answers stay on the phone, the employer sees nothing. No workplace version exists yet.",
   ogDescription:
-    "Could a private weekly check-in help your staff? The research, the privacy design and what a first pilot could look like. No workplace version exists yet.",
+    "Could a private weekly check-in help your staff? The research, the privacy design and how we could work with an employer. No workplace version exists yet.",
   hero: {
     tags: ["CalmTeams by CalmCampus", "Early conversations, no workplace version yet"],
     title: "Could a short weekly check-in help your staff?",
     lead: "CalmCampus is a weekly wellbeing check-in that takes less than a minute, and every answer stays on the phone. We built it for students. We would like to find out with HR, people and wellbeing leads whether a version for staff is worth building.",
     ctaCall: "Book a 20-minute call",
-    ctaPilot: "What a pilot could look like",
+    ctaPilot: "How we could work together",
     note: "No employer dashboard. You would not see anyone's answers, not even averages.",
     phone: {
       label:
@@ -78,7 +78,7 @@ export default {
     panel: {
       title: "What a staff version would change",
       items: [
-        "<strong>Questions for work.</strong> Today's questions mention studies and classes. Questions for staff would need to be rewritten and tested with staff.",
+        "<strong>Questions for work.</strong> Today's questions mention studies and classes. Questions for staff would need to be rewritten, and checked with you before anyone sees them.",
         "<strong>Your support, not ours.</strong> The student app points to university support services. A staff version would point to what you already offer, such as occupational health or an assistance programme.",
         "<strong>Same privacy.</strong> The privacy design below would not change for an employer.",
       ],
@@ -117,7 +117,7 @@ export default {
       text: "One honest caveat: if someone backs up their iPhone, Apple includes app data in that backup. CalmCampus never receives a copy.",
       cite: { id: 37, label: "Apple Support" },
     },
-    foot: "The trade-off is real: you could not measure use or results from the app itself. A pilot would learn in other ways, described below.",
+    foot: "The trade-off is real: you could not measure use or results from the app itself. If we worked together, we would learn in other ways, described below.",
   },
   demos: {
     label: "Demos",
@@ -201,7 +201,7 @@ export default {
       ],
     },
     plan: {
-      title: "What a pilot would need to find out",
+      title: "Open questions",
       note: "Questions only. There are no results yet and nothing is scheduled.",
       items: [
         "<strong>Fit.</strong> Do staff want a weekly check-in at all, and from their employer?",
@@ -214,9 +214,9 @@ export default {
     },
   },
   pilot: {
-    label: "A first pilot",
-    title: "What a first pilot could look like.",
-    lead: "This is a proposal to shape together, not a package. Nothing is scheduled and no company has agreed to anything.",
+    label: "Working with companies",
+    title: "How we could work together.",
+    lead: "This is a proposal to shape together, not a package. Nothing is scheduled, no test is planned and no company has agreed to anything. If a company wanted to try it, this is the order we would follow.",
     steps: [
       {
         title: "A 20-minute call",
@@ -227,8 +227,8 @@ export default {
         text: "Agree on one team or site, a time frame, and which of your support services the app should point to. Bring in your data protection officer and your employee representatives early.",
       },
       {
-        title: "Adapt and test the wording",
-        text: "We rewrite the questions for work and test them with a few staff before anyone else sees them.",
+        title: "Adapt the wording, and check every text",
+        text: "We rewrite the questions for work, and your team checks every text before any staff member sees it.",
       },
       {
         title: "Voluntary use",
@@ -254,7 +254,7 @@ export default {
         "A promise of lower absence or better results. We cannot back that up.",
       ],
     },
-    foot: "Practical limits today: the app runs on iPhone only and is not on the App Store yet. We are students, so a pilot would be small and run at a pace we can keep up with.",
+    foot: "Practical limits today: the app runs on iPhone only and is not on the App Store yet. We are students, so if we worked with a company, it would be small and at a pace we can keep up with.",
   },
   contact: {
     label: "Get in touch",
