@@ -12,7 +12,7 @@ const fr: typeof en = {
   ogDescription:
     "Un bilan hebdomadaire privé pourrait-il aider votre personnel ? La recherche, la protection de la vie privée et comment nous pourrions travailler avec un employeur. Il n’existe pas encore de version pour le travail.",
   hero: {
-    tags: ["CalmTeams by CalmCampus", "Premiers échanges, pas encore de version pour le travail"],
+    tag: "Premiers échanges, pas encore de version pour le travail",
     title: "Un court bilan hebdomadaire pourrait-il aider votre personnel ?",
     lead: "CalmCampus est un bilan de bien-être hebdomadaire qui prend moins d’une minute, et chaque réponse reste sur le téléphone. Nous l’avons conçu pour les étudiants. Avec des responsables RH, du personnel et du bien-être, nous aimerions savoir si une version pour le personnel vaut la peine d’être développée.",
     ctaCall: "Réserver un appel de 20 minutes",

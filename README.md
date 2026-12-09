@@ -38,6 +38,7 @@ This repo holds the website only. The rest of CalmCampus lives in its own repos:
 - **Text lives apart from markup.** Each page's template reads its text from `src/i18n/<page>/<lang>.ts`. `en.ts` is the source; TypeScript (`astro check`) fails if a translation misses or adds a string. A page appears in a language as soon as its file for that language exists, and the header shows a language switcher.
 - **Citations come from the research index.** `<Cite id={1} lang={lang} />` links to row 1 of `research/index.csv`; the build fails if the row does not exist.
 - **Page-specific styles** go in `src/styles/pages/<page>.css`, every rule scoped to `body.page-<name>`.
+- **Two brands, one site.** The First Sprout is the CalmCampus logo everywhere. The companies page (`/companies/`, all languages) carries the CalmTeams by CalmCampus mark in its hero, footer, favicons and share image, through `brand="calmteams"`, `ogImage` and `ogImageAlt` on `Base.astro`; the nav keeps the CalmCampus logo. The files are `public/assets/brand/calmteams-*`, built by `docs/brand/build_calmteams_assets.py` from the site's fonts; `docs/brand/` also holds the brand sheet and a preview page, and is not deployed.
 - **No inline code.** The Content-Security-Policy in `vercel.json` only allows files from calmcampus.app. Astro is set to keep every stylesheet and script in its own file, and the site check fails on any inline `<script>` (JSON-LD data excepted), `<style>` or `style=""`.
 
 ## Run it locally

@@ -37,6 +37,10 @@ Work on a branch off `dev` and open the PR against `dev` (both `dev` and `main` 
 - No inline code: no `<script>` blocks other than Astro-processed ones (JSON-LD excepted), no `<style>` blocks in output, no `style=""` or `on*=""`. The CSP (`vercel.json`) blocks them in production; the site check fails on them.
 - Old addresses that were sent out must keep working: `/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/` redirect to uni.calmcampus.app, `/f/` and `/forms/` to form.calmcampus.app, `/report.html` to `/report/`, `/evidence-dossier.pdf` to docs.calmcampus.app. Don't remove those redirects, and don't create pages at those paths.
 
+## Brand
+
+The First Sprout stays the CalmCampus logo: the nav on every page, every other page's icons, the default share image, the manifest and the JSON-LD. The companies side, CalmTeams by CalmCampus, has its own mark ("5f Moving forward": two rings sharing a tangent and a terracotta dot), used on `/companies/` only (all languages): the hero lockup, the footer logo, the favicons and apple-touch-icon, and the share image. The files are `public/assets/brand/calmteams-*` (SVG lockups and icons with outlined text, PNG favicons, `calmteams-favicon.ico`, `calmteams-og.png`). A page opts in with `brand="calmteams"` on `<Base>` (icons and footer logo), plus `ogImage` and `ogImageAlt` for its share card; the default is `"calmcampus"`. The brand sheet, the generator (`build_calmteams_assets.py`, run it to rebuild every file) and a preview page are in `docs/brand/`, which is not deployed. Alt text for the logo is exactly "CalmTeams by CalmCampus".
+
 ## Principles
 
 - Claims on the site must trace to a source in `research/index.csv`; update the index (and the dossier, in CalmDocs, when it gets a new version) together with the page.

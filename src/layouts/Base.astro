@@ -28,12 +28,32 @@ interface Props {
   workDisclaimer?: boolean;
   /** Keep the page out of search results (the 404 page). */
   noindex?: boolean;
+  /** Which brand the page carries: icons and footer logo. CalmTeams by CalmCampus on /companies/ only. */
+  brand?: "calmcampus" | "calmteams";
+  /** Share image, a path under /assets (1200 by 630), and its alt text. */
+  ogImage?: string;
+  ogImageAlt?: string;
 }
-const { lang, path, languages, title, description, ogTitle, ogDescription, page, jsonld, workDisclaimer, noindex } =
-  Astro.props;
+const {
+  lang,
+  path,
+  languages,
+  title,
+  description,
+  ogTitle,
+  ogDescription,
+  page,
+  jsonld,
+  workDisclaimer,
+  noindex,
+  brand = "calmcampus",
+  ogImage = "/assets/og-image.png",
+  ogImageAlt,
+} = Astro.props;
 const site = "https://calmcampus.app";
 const url = site + href(lang, path);
 const c = common[lang]!;
+const imageAlt = ogImageAlt ?? c.ogImageAlt;
 
 // Who runs the site, on every indexable page, so search engines can tell this CalmCampus apart
 // from unrelated projects with the same name. Other pages point at these by @id.
@@ -112,24 +132,37 @@ const breadcrumb =
       .map((l) => (
         <meta property="og:locale:alternate" content={OG_LOCALE[l]} />
       ))}
-    <meta property="og:image" content={`${site}/assets/og-image.png`} />
+    <meta property="og:image" content={site + ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={c.ogImageAlt} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image:alt" content={c.ogImageAlt} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <meta
       name="robots"
       content={
         noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
       }
     />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/first-sprout-favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/first-sprout-favicon-48.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/first-sprout-favicon-192.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/assets/brand/first-sprout-favicon-512.png" />
-    <link rel="apple-touch-icon" href="/assets/brand/first-sprout-app-icon-180.png" />
+    {brand === "calmteams" ? (
+      <>
+        <link rel="icon" href="/assets/brand/calmteams-favicon.ico" sizes="48x48" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/calmteams-favicon-32.png" />
+        <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/calmteams-favicon-48.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/calmteams-favicon-192.png" />
+        <link rel="icon" type="image/png" sizes="512x512" href="/assets/brand/calmteams-favicon-512.png" />
+        <link rel="apple-touch-icon" href="/assets/brand/calmteams-app-icon-180.png" />
+      </>
+    ) : (
+      <>
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/first-sprout-favicon-32.png" />
+        <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/first-sprout-favicon-48.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/first-sprout-favicon-192.png" />
+        <link rel="icon" type="image/png" sizes="512x512" href="/assets/brand/first-sprout-favicon-512.png" />
+        <link rel="apple-touch-icon" href="/assets/brand/first-sprout-app-icon-180.png" />
+      </>
+    )}
     <link rel="manifest" href="/site.webmanifest" />
     {!noindex && <link rel="canonical" href={url} />}
     {languages.length > 1 && languages.map((l) => <link rel="alternate" hreflang={l} href={site + href(l, path)} />)}
@@ -147,6 +180,6 @@ const breadcrumb =
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer lang={lang} path={path} work={workDisclaimer} />
+    <Footer lang={lang} path={path} work={workDisclaimer} brand={brand} />
   </body>
 </html>

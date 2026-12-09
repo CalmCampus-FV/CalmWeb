@@ -261,3 +261,63 @@ test("old addresses are not pages (they redirect in vercel.json)", async ({ requ
     expect((await request.get(path)).status(), path).toBe(404);
   }
 });
+
+test("the companies page carries the CalmTeams brand; the nav stays CalmCampus", async ({ page, request }) => {
+  const og = "https://calmcampus.app/assets/brand/calmteams-og.png";
+  for (const lang of LANGS) {
+    const target = url(lang, "/companies/");
+    await page.goto(target);
+    const lockup = page.locator(".hero img.cc-lockup");
+    await expect(lockup, target).toHaveAttribute("alt", "CalmTeams by CalmCampus");
+    await expect(lockup).toHaveAttribute("src", "/assets/brand/calmteams-horizontal.svg");
+    expect(await lockup.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    const nav = page.locator(".nav-logo img");
+    await expect(nav).toHaveAttribute("src", "/assets/brand/first-sprout-horizontal-color.svg");
+    await expect(nav).toHaveAttribute("alt", "CalmCampus");
+    const footer = page.locator("footer img");
+    await expect(footer).toHaveAttribute("src", "/assets/brand/calmteams-horizontal.svg");
+    await expect(footer).toHaveAttribute("alt", "CalmTeams by CalmCampus");
+    const icons = await page
+      .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+      .evaluateAll((links) => links.map((l) => l.getAttribute("href") ?? ""));
+    expect(icons.length).toBe(6);
+    for (const icon of icons) expect(icon, target).toMatch(/^\/assets\/brand\/calmteams-/);
+    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+      "href",
+      "/assets/brand/calmteams-app-icon-180.png",
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", og);
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute("content", "1200");
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute("content", "630");
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute("content", /^CalmTeams by CalmCampus/);
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "CalmCampus");
+  }
+  const image = await request.get(new URL(og).pathname);
+  expect(image.status()).toBe(200);
+  expect(image.headers()["content-type"]).toBe("image/png");
+});
+
+test("every other page keeps the CalmCampus icons, share image and footer logo", async ({ page }) => {
+  for (const lang of LANGS) {
+    for (const path of PAGES.filter((p) => p !== "/companies/")) {
+      const target = url(lang, path);
+      await page.goto(target);
+      const icons = await page
+        .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+        .evaluateAll((links) => links.map((l) => l.getAttribute("href") ?? ""));
+      expect(icons, target).toContain("/assets/brand/first-sprout-app-icon-180.png");
+      expect(
+        icons.filter((i) => i.includes("calmteams")),
+        target,
+      ).toEqual([]);
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+        "content",
+        "https://calmcampus.app/assets/og-image.png",
+      );
+      await expect(page.locator("footer img")).toHaveAttribute(
+        "src",
+        "/assets/brand/first-sprout-horizontal-color.svg",
+      );
+    }
+  }
+});
