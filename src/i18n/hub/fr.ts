@@ -54,7 +54,7 @@ const fr: typeof en = {
   report: {
     label: "Rapport d’impact",
     title: "Nos engagements pour le bien-être.",
-    lead: "Les principes sur lesquels repose CalmCampus, les données qu’utilise la première version et ce que nous aimerions évaluer. Il n’y a pas encore de résultats.",
+    lead: "Les principes sur lesquels repose CalmCampus, les données qu’utilise la première version et les questions encore ouvertes. Il n’y a pas encore de résultats.",
     cta: "Lire le rapport d’impact",
   },
   team: {

@@ -12,13 +12,13 @@ const nl: typeof en = {
   description:
     "Voor HR en welzijn: kan een private wekelijkse check-in medewerkers helpen? Antwoorden blijven op de telefoon, de werkgever ziet niets. Nog geen versie voor de werkvloer.",
   ogDescription:
-    "Kan een private wekelijkse check-in je medewerkers helpen? Het onderzoek, het privacyontwerp en hoe een eerste pilot eruit zou kunnen zien. Er bestaat nog geen versie voor de werkvloer.",
+    "Kan een private wekelijkse check-in je medewerkers helpen? Het onderzoek, het privacyontwerp en hoe we met een werkgever zouden kunnen samenwerken. Er bestaat nog geen versie voor de werkvloer.",
   hero: {
     tags: ["CalmTeams by CalmCampus", "Eerste gesprekken, nog geen versie voor de werkvloer"],
     title: "Kan een korte wekelijkse check-in je medewerkers helpen?",
     lead: "CalmCampus is een wekelijkse welzijnscheck-in die minder dan een minuut duurt, en elk antwoord blijft op de telefoon. We hebben hem gebouwd voor studenten. Samen met HR-, people- en welzijnsverantwoordelijken willen we uitzoeken of een versie voor medewerkers de moeite waard is.",
     ctaCall: "Plan een gesprek van 20 minuten",
-    ctaPilot: "Hoe een pilot eruit zou kunnen zien",
+    ctaPilot: "Hoe we zouden kunnen samenwerken",
     note: "Geen dashboard voor de werkgever. Je zou niemands antwoorden zien, zelfs geen gemiddelden.",
     phone: {
       label:
@@ -80,7 +80,7 @@ const nl: typeof en = {
     panel: {
       title: "Wat een versie voor medewerkers zou veranderen",
       items: [
-        "<strong>Vragen over het werk.</strong> De huidige vragen gaan over studie en lessen. Vragen voor medewerkers zouden herschreven moeten worden en met medewerkers getest.",
+        "<strong>Vragen over het werk.</strong> De huidige vragen gaan over studie en lessen. Vragen voor medewerkers zouden herschreven moeten worden en samen met jou nagelezen, voordat iemand ze ziet.",
         "<strong>Jouw ondersteuning, niet de onze.</strong> De studentenapp verwijst naar de studentendiensten van de universiteit. Een versie voor medewerkers zou verwijzen naar wat jij al aanbiedt, zoals de arbeidsarts of een hulpprogramma voor medewerkers.",
         "<strong>Dezelfde privacy.</strong> Het privacyontwerp hieronder zou voor een werkgever niet veranderen.",
       ],
@@ -119,7 +119,7 @@ const nl: typeof en = {
       text: "Eén eerlijke kanttekening: als iemand een back-up van zijn iPhone maakt, neemt Apple de gegevens van apps daarin op. CalmCampus krijgt nooit een kopie.",
       cite: { id: 37, label: "Apple Support" },
     },
-    foot: "Die afweging is echt: je zou gebruik of resultaten niet via de app zelf kunnen meten. Een pilot zou op andere manieren lessen trekken, zoals hieronder beschreven.",
+    foot: "Die afweging is echt: je zou gebruik of resultaten niet via de app zelf kunnen meten. Als we zouden samenwerken, zouden we op andere manieren lessen trekken, zoals hieronder beschreven.",
   },
   demos: {
     label: "Demo’s",
@@ -203,7 +203,7 @@ const nl: typeof en = {
       ],
     },
     plan: {
-      title: "Wat een pilot zou moeten uitzoeken",
+      title: "Open vragen",
       note: "Alleen vragen. Er zijn nog geen resultaten en er is niets gepland.",
       items: [
         "<strong>Behoefte.</strong> Willen medewerkers überhaupt een wekelijkse check-in, en dan nog van hun werkgever?",
@@ -216,9 +216,9 @@ const nl: typeof en = {
     },
   },
   pilot: {
-    label: "Een eerste pilot",
-    title: "Hoe een eerste pilot eruit zou kunnen zien.",
-    lead: "Dit is een voorstel om samen vorm te geven, geen pakket. Er is niets gepland en geen enkel bedrijf heeft ergens mee ingestemd.",
+    label: "Samenwerken met bedrijven",
+    title: "Hoe we zouden kunnen samenwerken.",
+    lead: "Dit is een voorstel om samen vorm te geven, geen pakket. Er is niets gepland, er is geen test voorzien en geen enkel bedrijf heeft ergens mee ingestemd. Als een bedrijf het wil uitproberen, volgen we deze volgorde.",
     steps: [
       {
         title: "Een gesprek van 20 minuten",
@@ -229,8 +229,8 @@ const nl: typeof en = {
         text: "We kiezen samen één team of vestiging, een periode en de ondersteuningsdiensten waarnaar de app moet verwijzen. Betrek je functionaris voor gegevensbescherming en je werknemersvertegenwoordigers al vroeg.",
       },
       {
-        title: "De formulering aanpassen en testen",
-        text: "We herschrijven de vragen voor het werk en testen ze met een paar medewerkers voordat iemand anders ze ziet.",
+        title: "De formulering aanpassen, en elke tekst nalezen",
+        text: "We herschrijven de vragen voor het werk, en je team leest elke tekst na voordat een medewerker hem ziet.",
       },
       {
         title: "Vrijwillig gebruik",
@@ -256,7 +256,7 @@ const nl: typeof en = {
         "Een belofte van minder verzuim of betere resultaten. Dat kunnen we niet onderbouwen.",
       ],
     },
-    foot: "Praktische beperkingen vandaag: de app werkt alleen op iPhone en staat nog niet in de App Store. We zijn studenten, dus een pilot zou klein zijn en lopen in een tempo dat we kunnen bijhouden.",
+    foot: "Praktische beperkingen vandaag: de app werkt alleen op iPhone en staat nog niet in de App Store. We zijn studenten, dus als we met een bedrijf zouden samenwerken, zou dat kleinschalig zijn en in een tempo dat we kunnen bijhouden.",
   },
   contact: {
     label: "Contact",

@@ -110,8 +110,8 @@ export default {
   },
   research: {
     label: "Research",
-    title: "Built on research. Designed to be tested.",
-    lead: "We reviewed 35 studies and reports. The need is well documented. What is still open is whether CalmCampus itself helps anyone, and that is what we would like to test.",
+    title: "Built on research. Honest about the gaps.",
+    lead: "We reviewed 35 studies and reports. The need is well documented. What is still open is whether CalmCampus itself helps anyone.",
     groups: [
       {
         title: "The need, in published studies",
@@ -195,7 +195,7 @@ export default {
       ],
     },
     plan: {
-      title: "What we would like to test",
+      title: "Open questions",
       note: "Questions only. There are no results yet, and any study would be designed with researchers and ethics advisers.",
       items: [
         "<strong>Engagement.</strong> Do students keep a weekly check-in going across a semester?",
@@ -226,7 +226,7 @@ export default {
         text: "We look at ethics, privacy and data protection together, and agree on the research questions, before anything involves students.",
       },
       {
-        title: "Test with students",
+        title: "If students use it",
         text: "Then we share what we find with you and openly, including results that do not favour us.",
       },
     ],
@@ -237,7 +237,7 @@ export default {
           icon: "check",
           text: "A check-in under your university's name that points students to your own support services.",
         },
-        { icon: "check", text: "The findings of what we test together, shared openly." },
+        { icon: "check", text: "What we find out together, shared openly." },
         {
           icon: "eye",
           text: "<strong>No student answers or individual data.</strong> They stay on each phone. Nobody else has them: not the university, and not our team.",

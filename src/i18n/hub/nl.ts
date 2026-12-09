@@ -51,7 +51,7 @@ const nl: typeof en = {
   report: {
     label: "Impactrapport",
     title: "Onze inzet voor welzijn.",
-    lead: "De principes waarop CalmCampus gebouwd is, welke gegevens de eerste versie gebruikt en wat we graag zouden testen. Er zijn nog geen resultaten.",
+    lead: "De principes waarop CalmCampus gebouwd is, welke gegevens de eerste versie gebruikt en de vragen die nog openliggen. Er zijn nog geen resultaten.",
     cta: "Lees het impactrapport",
   },
   team: {

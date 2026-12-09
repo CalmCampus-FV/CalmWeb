@@ -10,13 +10,13 @@ const fr: typeof en = {
   description:
     "Pour les RH et le bien-être : un bilan hebdomadaire privé pourrait-il aider le personnel ? Les réponses restent sur le téléphone, l’employeur ne voit rien. Pas encore de version pour le travail.",
   ogDescription:
-    "Un bilan hebdomadaire privé pourrait-il aider votre personnel ? La recherche, la protection de la vie privée et ce à quoi pourrait ressembler un premier pilote. Il n’existe pas encore de version pour le travail.",
+    "Un bilan hebdomadaire privé pourrait-il aider votre personnel ? La recherche, la protection de la vie privée et comment nous pourrions travailler avec un employeur. Il n’existe pas encore de version pour le travail.",
   hero: {
     tags: ["CalmTeams by CalmCampus", "Premiers échanges, pas encore de version pour le travail"],
     title: "Un court bilan hebdomadaire pourrait-il aider votre personnel ?",
     lead: "CalmCampus est un bilan de bien-être hebdomadaire qui prend moins d’une minute, et chaque réponse reste sur le téléphone. Nous l’avons conçu pour les étudiants. Avec des responsables RH, du personnel et du bien-être, nous aimerions savoir si une version pour le personnel vaut la peine d’être développée.",
     ctaCall: "Réserver un appel de 20 minutes",
-    ctaPilot: "À quoi pourrait ressembler un pilote",
+    ctaPilot: "Comment nous pourrions travailler ensemble",
     note: "Pas de tableau de bord pour l’employeur. Vous ne verriez les réponses de personne, pas même des moyennes.",
     phone: {
       label:
@@ -78,7 +78,7 @@ const fr: typeof en = {
     panel: {
       title: "Ce qu’une version pour le personnel changerait",
       items: [
-        "<strong>Des questions pour le travail.</strong> Les questions actuelles parlent d’études et de cours. Pour le personnel, elles devraient être réécrites et testées avec des membres du personnel.",
+        "<strong>Des questions pour le travail.</strong> Les questions actuelles parlent d’études et de cours. Pour le personnel, elles devraient être réécrites et relues avec vous avant que quiconque ne les voie.",
         "<strong>Votre soutien, pas le nôtre.</strong> L’app étudiante oriente vers les services de soutien de l’université. Une version pour le personnel orienterait vers ce que vous proposez déjà, comme la médecine du travail ou un programme d’aide aux employés.",
         "<strong>La même vie privée.</strong> La protection de la vie privée décrite plus bas ne changerait pas pour un employeur.",
       ],
@@ -117,7 +117,7 @@ const fr: typeof en = {
       text: "Une réserve, en toute honnêteté : si une personne sauvegarde son iPhone, Apple inclut les données des apps dans cette sauvegarde. CalmCampus n’en reçoit jamais de copie.",
       cite: { id: 37, label: "Apple Support" },
     },
-    foot: "Le compromis est réel : vous ne pourriez mesurer ni l’utilisation ni les résultats à partir de l’app elle-même. Un pilote apprendrait par d’autres moyens, décrits plus bas.",
+    foot: "Le compromis est réel : vous ne pourriez mesurer ni l’utilisation ni les résultats à partir de l’app elle-même. Si nous travaillions ensemble, nous apprendrions par d’autres moyens, décrits plus bas.",
   },
   demos: {
     label: "Démos",
@@ -201,7 +201,7 @@ const fr: typeof en = {
       ],
     },
     plan: {
-      title: "Ce qu’un pilote devrait permettre de savoir",
+      title: "Questions ouvertes",
       note: "Des questions seulement. Il n’y a pas encore de résultats et rien n’est planifié.",
       items: [
         "<strong>Pertinence.</strong> Le personnel veut-il vraiment un bilan hebdomadaire, et proposé par son employeur ?",
@@ -214,9 +214,9 @@ const fr: typeof en = {
     },
   },
   pilot: {
-    label: "Un premier pilote",
-    title: "À quoi pourrait ressembler un premier projet pilote.",
-    lead: "C’est une proposition à construire ensemble, pas une offre toute faite. Rien n’est planifié et aucune entreprise n’a donné son accord à quoi que ce soit.",
+    label: "Travailler avec les entreprises",
+    title: "Comment nous pourrions travailler ensemble.",
+    lead: "C’est une proposition à construire ensemble, pas une offre toute faite. Rien n’est planifié, aucun test n’est prévu et aucune entreprise n’a donné son accord à quoi que ce soit. Si une entreprise voulait l’essayer, voici les étapes que nous suivrions.",
     steps: [
       {
         title: "Un appel de 20 minutes",
@@ -227,8 +227,8 @@ const fr: typeof en = {
         text: "Se mettre d’accord sur une équipe ou un site, une durée, et les services de soutien vers lesquels l’app doit orienter. Impliquer tôt votre délégué à la protection des données et les représentants du personnel.",
       },
       {
-        title: "Adapter et tester les formulations",
-        text: "Nous réécrivons les questions pour le travail et les testons avec quelques membres du personnel avant que quiconque d’autre ne les voie.",
+        title: "Adapter les formulations et relire chaque texte",
+        text: "Nous réécrivons les questions pour le travail, et votre équipe relit chaque texte avant qu’un membre du personnel ne le voie.",
       },
       {
         title: "Une utilisation volontaire",
@@ -254,7 +254,7 @@ const fr: typeof en = {
         "Une promesse de baisse de l’absentéisme ou de meilleurs résultats. Nous ne pourrions pas l’étayer.",
       ],
     },
-    foot: "Limites pratiques à ce jour : l’app ne fonctionne que sur iPhone et n’est pas encore sur l’App Store. Nous sommes des étudiants, donc un pilote serait de petite taille et avancerait à un rythme que nous pouvons tenir.",
+    foot: "Limites pratiques à ce jour : l’app ne fonctionne que sur iPhone et n’est pas encore sur l’App Store. Nous sommes des étudiants, donc si nous travaillions avec une entreprise, ce serait à petite échelle et à un rythme que nous pouvons tenir.",
   },
   contact: {
     label: "Nous contacter",
