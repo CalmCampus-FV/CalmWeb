@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- CalmTeams brand preview: every variant on its intended background, next to the brand sheet.
+     Not deployed and not linked. Open it from the repo: docs/brand/preview.html -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CalmTeams by CalmCampus: brand preview</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        font: 14px/1.4 system-ui, sans-serif;
+        background: #f9f4ed;
+        color: #201e1d;
+      }
+      h2 {
+        margin: 32px 0 12px;
+        font-size: 16px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: stretch;
+      }
+      .tile {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 24px;
+        border-radius: 12px;
+        align-items: flex-start;
+        justify-content: center;
+      }
+      .tile span {
+        font-size: 12px;
+        opacity: 0.7;
+      }
+      .cream { background: #f5ead8; }
+      .white { background: #ffffff; border: 1px solid #ebddc5; }
+      .ink { background: #201e1d; color: #f5ead8; }
+      .sage { background: #7a8a5e; color: #f5ead8; }
+      .lock { height: 80px; }
+      .stack { height: 200px; }
+      .mark { height: 120px; }
+      .icon { width: 160px; }
+      .px img { image-rendering: pixelated; }
+      .sheet img { max-width: 100%; }
+    </style>
+  </head>
+  <body>
+    <h1>CalmTeams by CalmCampus ("5f Moving forward")</h1>
+    <p>Built by build_calmteams_assets.py into public/assets/brand/. The brand sheet, when present, is calmteams-5f.png in this folder.</p>
+
+    <h2>Brand sheet</h2>
+    <div class="sheet"><img src="calmteams-5f.png" alt="Brand sheet (calmteams-5f.png): not in the repo yet" /></div>
+
+    <h2>Horizontal lockup</h2>
+    <div class="row">
+      <div class="tile cream"><img class="lock" src="../../public/assets/brand/calmteams-horizontal.svg" alt="" /><span>cream</span></div>
+      <div class="tile white"><img class="lock" src="../../public/assets/brand/calmteams-horizontal.svg" alt="" /><span>white</span></div>
+      <div class="tile ink"><img class="lock" src="../../public/assets/brand/calmteams-horizontal-dark.svg" alt="" /><span>near-black (dark)</span></div>
+      <div class="tile sage"><img class="lock" src="../../public/assets/brand/calmteams-horizontal-sage-mono.svg" alt="" /><span>sage (mono)</span></div>
+    </div>
+
+    <h2>Stacked, mark, outline</h2>
+    <div class="row">
+      <div class="tile cream"><img class="stack" src="../../public/assets/brand/calmteams-stacked.svg" alt="" /><span>stacked</span></div>
+      <div class="tile white"><img class="stack" src="../../public/assets/brand/calmteams-stacked.svg" alt="" /><span>stacked, white</span></div>
+      <div class="tile cream"><img class="mark" src="../../public/assets/brand/calmteams-mark.svg" alt="" /><span>mark</span></div>
+      <div class="tile white"><img class="mark" src="../../public/assets/brand/calmteams-mark-outline-black.svg" alt="" /><span>outline black</span></div>
+    </div>
+
+    <h2>Icons</h2>
+    <div class="row">
+      <div class="tile cream"><img class="icon" src="../../public/assets/brand/calmteams-icon.svg" alt="" /><span>icon</span></div>
+      <div class="tile cream"><img class="icon" src="../../public/assets/brand/calmteams-icon-small.svg" alt="" /><span>icon, small</span></div>
+      <div class="tile cream"><img class="icon" src="../../public/assets/brand/calmteams-app-icon-180.png" alt="" /><span>apple-touch-icon 180</span></div>
+      <div class="tile white px">
+        <div>
+          <img src="../../public/assets/brand/calmteams-favicon-32.png" width="128" height="128" alt="" />
+          <img src="../../public/assets/brand/calmteams-favicon-48.png" width="192" height="192" alt="" />
+        </div>
+        <span>favicon 32 and 48, magnified 4 times</span>
+      </div>
+    </div>
+
+    <h2>Share card</h2>
+    <div class="row"><img src="../../public/assets/brand/calmteams-og.png" width="600" height="315" alt="" /></div>
+  </body>
+</html>
