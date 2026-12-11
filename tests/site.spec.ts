@@ -333,7 +333,7 @@ test("every page links to the privacy policy, and the app page points to it", as
     }
     await page.goto(url(lang, "/app/"));
     await expect(page.locator(`#data a[href="${url(lang, "/privacy/")}"]`)).toHaveCount(1);
-    // The policy covers the app and the site, gives the contact address and a date, and says screen time is planned.
+    // The policy covers the app, the sites, the demos and the forms, gives the contact address and a date, and says screen time is planned.
     await page.goto(url(lang, "/privacy/"));
     for (const id of [
       "who",
@@ -341,10 +341,16 @@ test("every page links to the privacy policy, and the app page points to it", as
       "health",
       "screen-time",
       "reminder",
+      "apple",
       "links",
       "delete",
       "backups",
       "website",
+      "demos",
+      "forms",
+      "providers",
+      "basis",
+      "retention",
       "rights",
       "changes",
     ])

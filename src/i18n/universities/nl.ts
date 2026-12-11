@@ -75,7 +75,7 @@ const nl: typeof en = {
       {
         icon: "activity",
         title: "Telefoongegevens blijven op de telefoon",
-        text: "De iPhone-app is ontworpen om gezondheidsgegevens, zoals slaap en stappen, en schermtijd te lezen, met daarnaast hooguit vier korte vragen per week. Alles zou alleen op de telefoon verwerkt worden en niets zou het toestel verlaten. Het lezen van telefoongegevens is gepland, maar zit nog niet in de huidige versie.",
+        text: "De iPhone-app stelt hooguit vier korte vragen per week. Als de student de Gezondheid-app koppelt, leest hij ook slaap en stappen. Alles wordt alleen op de telefoon verwerkt en niets verlaat het toestel. Het lezen van schermtijd is gepland, maar zit nog niet in de app.",
       },
     ],
   },

@@ -70,7 +70,7 @@ const fr: typeof en = {
   data: {
     label: "Données et vie privée",
     title: "Ce que l’app utilise, et ce qu’elle ne touche jamais.",
-    lead: "Tout ce que l’app est conçue pour traiter figure ici, avec l’endroit où ce serait conservé.",
+    lead: "Tout ce que l’app traite, ou est conçue pour traiter, figure ici, avec l’endroit où c’est conservé.",
     columns: { signal: "Donnée", why: "Pourquoi", where: "Où elle se trouve", status: "Statut" },
     rows: [
       {
@@ -88,9 +88,16 @@ const fr: typeof en = {
         ok: false,
       },
       {
-        signal: "Données de santé (sommeil, pas) et temps d’écran",
-        why: "Compléteraient vos réponses pour donner une vue d’ensemble de votre semaine",
-        where: "Seraient traités uniquement sur votre téléphone",
+        signal: "Sommeil et pas (app Santé)",
+        why: "Affichés à côté de votre semaine habituelle, si vous connectez l’app Santé",
+        where: "Lus sur votre téléphone, jamais enregistrés ni envoyés",
+        status: "Facultatif, sur votre téléphone",
+        ok: true,
+      },
+      {
+        signal: "Temps d’écran",
+        why: "Compléterait vos réponses pour donner une vue d’ensemble de votre semaine",
+        where: "Serait traité uniquement sur votre téléphone",
         status: "Prévu",
         ok: "planned",
       },

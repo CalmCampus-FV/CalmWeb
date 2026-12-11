@@ -29,7 +29,7 @@ const fr: typeof en = {
   how: {
     label: "Comment ça marche",
     title: "Un bilan, étape par étape.",
-    lead: "Voici le bilan hebdomadaire, volontairement simple. L’app est aussi conçue pour lire des données du téléphone, uniquement sur celui-ci. La lecture des données du téléphone est prévue, mais pas encore dans la version actuelle.",
+    lead: "Voici le bilan hebdomadaire, volontairement simple. Si vous connectez l’app Santé, l’app montre aussi votre sommeil et vos pas à côté de votre semaine habituelle, lus uniquement sur le téléphone. La lecture du temps d’écran est prévue, mais pas encore dans l’app.",
     phone: {
       label:
         "Un écran de résultat CalmCampus : Une conversation utile. Quelques choses ressortent. En dessous, un bouton Voir les soutiens possibles et la mention Enregistré uniquement sur ce téléphone.",
@@ -137,6 +137,7 @@ const fr: typeof en = {
         "Affiche un court message selon vos réponses, avec une piste pour la suite.",
         "Liste des services aux étudiants et des lignes d’écoute que vous pouvez contacter.",
         "Garde une liste simple de vos semaines passées, sur votre téléphone.",
+        "Si vous connectez l’app Santé, montre votre sommeil et vos pas à côté de votre semaine habituelle, sur votre téléphone.",
         "Fonctionne en anglais, en français et en néerlandais.",
       ],
     },
@@ -145,7 +146,7 @@ const fr: typeof en = {
       items: [
         "Poser un diagnostic, soigner ou faire de la thérapie. Elle ne remplace ni un médecin ni les services aux étudiants.",
         "Vous surveiller. Personne ne voit vos réponses, donc personne ne vous contactera à leur sujet.",
-        "Envoyer les données de votre téléphone où que ce soit. L’app est conçue pour lire les données de santé, comme le sommeil et les pas, et le temps d’écran, et tout resterait sur votre téléphone.",
+        "Envoyer les données de votre téléphone où que ce soit. Le sommeil et les pas de l’app Santé sont lus uniquement sur votre téléphone, et le temps d’écran, qui est prévu, y resterait aussi.",
         "Envoyer vos réponses, que ce soit à nous, à une université ou à un employeur.",
       ],
     },

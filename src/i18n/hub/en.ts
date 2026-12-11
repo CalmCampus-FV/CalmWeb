@@ -40,7 +40,7 @@ export default {
       {
         icon: "phone",
         title: "On-device only",
-        text: "Check-in answers stay on the phone. Phone data such as sleep, steps and screen time would too: reading it is planned.",
+        text: "Check-in answers stay on the phone. If you connect Apple Health, the app reads sleep and steps only on the phone. Screen time would stay there too: reading it is planned.",
       },
       { icon: "lock", title: "No analytics", text: "No trackers and no ad networks." },
       { icon: "check", title: "Wellbeing, not diagnosis", text: "CalmCampus does not diagnose or treat anything." },
