@@ -71,7 +71,7 @@ const nl: typeof en = {
   data: {
     label: "Gegevens en privacy",
     title: "Wat de app gebruikt, en wat hij nooit aanraakt.",
-    lead: "Alles wat de app volgens het ontwerp zou verwerken, staat hier, met de plek waar het bewaard zou worden.",
+    lead: "Alles wat de app verwerkt, of volgens het ontwerp zou verwerken, staat hier, met de plek waar het bewaard wordt.",
     columns: { signal: "Gegeven", why: "Waarom", where: "Waar het staat", status: "Status" },
     rows: [
       {
@@ -89,9 +89,16 @@ const nl: typeof en = {
         ok: false,
       },
       {
-        signal: "Gezondheidsgegevens (slaap, stappen) en schermtijd",
-        why: "Zouden je eigen antwoorden aanvullen tot een algemeen beeld van je week",
-        where: "Zouden alleen op je telefoon verwerkt worden",
+        signal: "Slaap en stappen (Gezondheid-app)",
+        why: "Getoond naast je eigen gewoonlijke week, als je de Gezondheid-app koppelt",
+        where: "Gelezen op je telefoon, nooit bewaard of verstuurd",
+        status: "Optioneel, op je telefoon",
+        ok: true,
+      },
+      {
+        signal: "Schermtijd",
+        why: "Zou je eigen antwoorden aanvullen tot een algemeen beeld van je week",
+        where: "Zou alleen op je telefoon verwerkt worden",
         status: "Gepland",
         ok: "planned",
       },

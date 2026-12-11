@@ -42,7 +42,7 @@ const nl: typeof en = {
       {
         icon: "phone",
         title: "Alleen op het toestel",
-        text: "Antwoorden op de check-in blijven op de telefoon. Telefoongegevens zoals slaap, stappen en schermtijd zouden daar ook blijven: het lezen ervan is gepland.",
+        text: "Antwoorden op de check-in blijven op de telefoon. Als je de Gezondheid-app koppelt, leest de app slaap en stappen alleen op de telefoon. Schermtijd zou daar ook blijven: het lezen ervan is gepland.",
       },
       { icon: "lock", title: "Geen analytics", text: "Geen trackers en geen advertentienetwerken." },
       { icon: "check", title: "Welzijn, geen diagnose", text: "CalmCampus stelt geen diagnose en behandelt niet." },
