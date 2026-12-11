@@ -17,6 +17,36 @@
       "permanent": true
     },
     {
+      "source": "/privacy/",
+      "destination": "https://docs.calmcampus.app/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "https://docs.calmcampus.app/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/privacy/",
+      "destination": "https://docs.calmcampus.app/fr/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/privacy",
+      "destination": "https://docs.calmcampus.app/fr/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/privacy/",
+      "destination": "https://docs.calmcampus.app/nl/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/privacy",
+      "destination": "https://docs.calmcampus.app/nl/privacy/",
+      "permanent": true
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true

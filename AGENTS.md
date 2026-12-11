@@ -1,12 +1,12 @@
 # AGENTS.md
 
-CalmWeb is the website of CalmCampus and nothing else: the marketing site (hub, universities, companies (CalmTeams by CalmCampus), app), the impact report, the privacy policy (the app, the sites, the demos and the forms), and the evidence that backs their claims. Live at calmcampus.app. The rest of CalmCampus has its own repos: the iOS app in `CalmCampus-FV/CalmApp`, university demos in `CalmCampus-FV/CalmUni` (uni.calmcampus.app), company demos in `CalmCampus-FV/CalmBiz` (biz.calmcampus.app), the forms platform in `CalmCampus-FV/CalmForms` (form.calmcampus.app), the generated PDFs, including the evidence dossier, in `CalmCampus-FV/CalmDocs` (docs.calmcampus.app), the research and design archive in `CalmCampus-FV/CalmCampus`. Don't copy their files into this repo; link to them.
+CalmWeb is the website of CalmCampus and nothing else: the marketing site (hub, universities, companies (CalmTeams by CalmCampus), app), the impact report, and the evidence that backs their claims. Live at calmcampus.app. The rest of CalmCampus has its own repos: the iOS app in `CalmCampus-FV/CalmApp`, university demos in `CalmCampus-FV/CalmUni` (uni.calmcampus.app), company demos in `CalmCampus-FV/CalmBiz` (biz.calmcampus.app), the forms platform in `CalmCampus-FV/CalmForms` (form.calmcampus.app), the generated PDFs, including the evidence dossier, and the privacy policy in `CalmCampus-FV/CalmDocs` (docs.calmcampus.app), the research and design archive in `CalmCampus-FV/CalmCampus`. Don't copy their files into this repo; link to them.
 
 ## Layout
 
 Astro, static output (`dist/`), built by Vercel. No client-side framework.
 
-- `src/pages/[...lang]/`: one template per page (`index.astro` hub, `universities`, `companies`, `app`, `report`, `privacy`). Each is built in English at `/` and in every other language that has a strings file, at `/fr/` and `/nl/`.
+- `src/pages/[...lang]/`: one template per page (`index.astro` hub, `universities`, `companies`, `app`, `report`). Each is built in English at `/` and in every other language that has a strings file, at `/fr/` and `/nl/`.
 - `src/i18n/<page>/{en,fr,nl}.ts`: all visible text of a page (`common/` is the header and footer). `en.ts` is the source; the other files must have exactly the same shape (`astro check` enforces it). `src/i18n/index.ts`: languages and helpers (`href`, `localize`, `langPaths`).
 - `src/layouts/Base.astro` (head, header, footer), `src/components/` (`Header`, `Footer`, `Icon`, `Cite`), `src/lib/sources.ts` (reads `research/index.csv`).
 - `src/styles/`: `tokens.css`, `site.css` (shared), `pages/<page>.css`. `public/`: served as is (`assets/` with brand, fonts, `icons.svg`; `robots.txt`). The sitemap is generated.
@@ -35,7 +35,7 @@ Work on a branch off `dev` and open the PR against `dev` (both `dev` and `main` 
 - Cite sources with `<Cite id={N} lang={lang} />` (N = row in `research/index.csv`), never a hand-written link to a paper.
 - Page-specific CSS goes in `src/styles/pages/<page>.css`, every rule scoped to `body.page-<name>`. Only change `site.css` for things shared by several pages.
 - No inline code: no `<script>` blocks other than Astro-processed ones (JSON-LD excepted), no `<style>` blocks in output, no `style=""` or `on*=""`. The CSP (`vercel.json`) blocks them in production; the site check fails on them.
-- Old addresses that were sent out must keep working: `/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/` redirect to uni.calmcampus.app, `/f/` and `/forms/` to form.calmcampus.app, `/report.html` to `/report/`, `/evidence-dossier.pdf` to docs.calmcampus.app. Don't remove those redirects, and don't create pages at those paths.
+- Old addresses that were sent out must keep working: `/quivr/`, `/quivr/?lang=en`, `/demo/`, `/epfl/`, `/unil/` redirect to uni.calmcampus.app, `/f/` and `/forms/` to form.calmcampus.app, `/report.html` to `/report/`, `/evidence-dossier.pdf` and `/privacy/` (also `/fr/privacy/`, `/nl/privacy/`) to docs.calmcampus.app. Don't remove those redirects, and don't create pages at those paths.
 
 ## Brand
 
@@ -46,5 +46,5 @@ The First Sprout stays the CalmCampus logo: the nav on every page, every other p
 - Claims on the site must trace to a source in `research/index.csv`; update the index (and the dossier, in CalmDocs, when it gets a new version) together with the page.
 - Wellness wording, not medical claims ("supports", not "detects burnout"). No "early signs" or "stop burnout". No fabricated numbers, testimonials, pilots, customers or partners. No em dashes.
 - Every page, in every language, carries the disclaimer: we are students, not medical professionals; CalmCampus does not diagnose or treat.
-- Privacy: no third-party trackers, analytics, scripts, fonts or embeds, and no Vercel Analytics or Speed Insights. The product keeps all data on-device, and the site must not contradict that. `/privacy/` is the privacy policy of the app (App Store Connect links to it), calmcampus.app, docs.calmcampus.app, the demos and the forms: when CalmApp, CalmUni, CalmBiz or CalmForms changes what it reads or stores, or a new provider handles data, update that page and its date first.
+- Privacy: no third-party trackers, analytics, scripts, fonts or embeds, and no Vercel Analytics or Speed Insights. The product keeps all data on-device, and the site must not contradict that. The privacy policy of the app, calmcampus.app, docs.calmcampus.app, the demos and the forms is at docs.calmcampus.app/privacy/, in `CalmCampus-FV/CalmDocs` (`PRIVACY_URL` in `src/lib/links.ts`; the footer and the app page link to it). When this site starts to read or store something, or uses a new provider, update that policy and its date first.
 - Names: Florian Braùn (with the ù) and Hélène David.

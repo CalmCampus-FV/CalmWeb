@@ -14,7 +14,7 @@ export default {
   language: "Language",
   footerLabel: "Footer",
   /** Footer links to our profiles; the names stay as they are in every language. */
-  /** The footer link to the privacy policy (/privacy/), also its breadcrumb name. */
+  /** The footer link to the privacy policy (docs.calmcampus.app/privacy/). */
   privacy: "Privacy",
   linkedin: "LinkedIn",
   github: "GitHub",

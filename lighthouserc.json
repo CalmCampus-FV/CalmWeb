@@ -8,19 +8,16 @@
         "http://localhost/companies/",
         "http://localhost/app/",
         "http://localhost/report/",
-        "http://localhost/privacy/",
         "http://localhost/fr/",
         "http://localhost/fr/universities/",
         "http://localhost/fr/companies/",
         "http://localhost/fr/app/",
         "http://localhost/fr/report/",
-        "http://localhost/fr/privacy/",
         "http://localhost/nl/",
         "http://localhost/nl/universities/",
         "http://localhost/nl/companies/",
         "http://localhost/nl/app/",
-        "http://localhost/nl/report/",
-        "http://localhost/nl/privacy/"
+        "http://localhost/nl/report/"
       ],
       "numberOfRuns": 2,
       "settings": {
