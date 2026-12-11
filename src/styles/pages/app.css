@@ -76,6 +76,10 @@
   color: var(--sage-200);
   max-width: 70ch;
 }
+/* The link to the privacy policy sits right under the note. */
+.page-app .app-dark-note.app-policy-link {
+  margin-top: 12px;
+}
 .page-app .app-dark-note a {
   color: var(--cream);
 }

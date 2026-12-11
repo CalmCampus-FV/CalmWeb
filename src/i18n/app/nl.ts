@@ -130,6 +130,7 @@ const nl: typeof en = {
       { cite: 27, label: "Huckvale et al., 2019" },
       ").",
     ],
+    policy: 'Alle details staan in het <a href="/privacy/">privacybeleid</a>.',
   },
   limits: {
     label: "Wat het is en wat niet",

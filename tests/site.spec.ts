@@ -6,7 +6,7 @@ import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
 
 const LANGS = ["en", "fr", "nl"] as const;
-const PAGES = ["/", "/universities/", "/companies/", "/app/", "/report/"];
+const PAGES = ["/", "/universities/", "/companies/", "/app/", "/report/", "/privacy/"];
 const url = (lang: string, path: string) => (lang === "en" ? path : `/${lang}${path}`);
 
 // The headers vercel.json sends with every page (CSP, Permissions-Policy, ...), so the tests see what production serves.
@@ -320,4 +320,38 @@ test("every other page keeps the CalmCampus icons, share image and footer logo",
       );
     }
   }
+});
+
+test("every page links to the privacy policy, and the app page points to it", async ({ page }) => {
+  const label: Record<string, string> = { en: "Privacy", fr: "Confidentialité", nl: "Privacy" };
+  for (const lang of LANGS) {
+    for (const path of PAGES) {
+      await page.goto(url(lang, path));
+      const link = page.locator(`footer a[href="${url(lang, "/privacy/")}"]`);
+      await expect(link, url(lang, path)).toHaveCount(1);
+      await expect(link).toHaveText(label[lang]!);
+    }
+    await page.goto(url(lang, "/app/"));
+    await expect(page.locator(`#data a[href="${url(lang, "/privacy/")}"]`)).toHaveCount(1);
+    // The policy covers the app and the site, gives the contact address and a date, and says screen time is planned.
+    await page.goto(url(lang, "/privacy/"));
+    for (const id of [
+      "who",
+      "app",
+      "health",
+      "screen-time",
+      "reminder",
+      "links",
+      "delete",
+      "backups",
+      "website",
+      "rights",
+      "changes",
+    ])
+      await expect(page.locator(`#${id} h2`), `${lang} #${id}`).toHaveCount(1);
+    await expect(page.locator('main a[href="mailto:contact@calmcampus.app"]').first()).toBeVisible();
+    await expect(page.locator(".privacy-hero .tag").nth(1)).toContainText("2026");
+  }
+  // /privacy (no slash) redirects to /privacy/ on Vercel, like every other page.
+  expect(vercel.trailingSlash).toBe(true);
 });
