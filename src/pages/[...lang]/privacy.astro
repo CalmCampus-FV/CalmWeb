@@ -1,0 +1,92 @@
+---
+// The privacy policy: the CalmCampus iPhone app and this website. All text is in src/i18n/privacy/.
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import "../../styles/pages/privacy.css";
+import strings from "../../i18n/privacy";
+import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
+
+export const getStaticPaths = () => langPaths(strings);
+const { lang } = Astro.props as { lang: Locale };
+const t = strings[lang]!;
+const site = "https://calmcampus.app";
+
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: t.ogTitle,
+  description: t.description,
+  url: site + href(lang, "/privacy/"),
+  inLanguage: lang,
+  isPartOf: { "@id": `${site}/#website` },
+  publisher: { "@id": `${site}/#organization` },
+};
+---
+
+<Base
+  lang={lang}
+  path="/privacy/"
+  languages={languagesOf(strings)}
+  page="privacy"
+  title={t.title}
+  description={t.description}
+  ogTitle={t.ogTitle}
+  ogDescription={t.ogDescription}
+  jsonld={jsonld}
+>
+  <section class="hero privacy-hero">
+    <div class="circle circle-sage c1" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-tags">
+        <span class="tag tag-sage">{t.hero.tags[0]}</span>
+        <span class="tag tag-terra">{t.hero.tags[1]}</span>
+      </div>
+      <h1>{t.hero.title}</h1>
+      <p class="lead">{t.hero.lead}</p>
+      <div class="privacy-summary">
+        <h2>{t.summary.title}</h2>
+        <ul class="bullets">
+          {t.summary.items.map((item) => (
+            <li>
+              <Icon name="check" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand privacy-body">
+    <div class="wrap">
+      {t.sections.map((s) => (
+        <section class="policy-section" id={s.id} aria-labelledby={`${s.id}-title`}>
+          <h2 id={`${s.id}-title`}>{s.title}</h2>
+          {s.blocks.map((b) =>
+            typeof b === "string" ? (
+              <p set:html={localize(b, lang)} />
+            ) : (
+              <ul>
+                {b.map((item) => (
+                  <li set:html={localize(item, lang)} />
+                ))}
+              </ul>
+            ),
+          )}
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="circle c1" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="label">{t.contact.label}</div>
+      <h2>{t.contact.title}</h2>
+      <p class="lead">{t.contact.lead}</p>
+      <a href="mailto:contact@calmcampus.app" class="btn btn-cream">
+        <Icon name="mail" /> contact@calmcampus.app
+      </a>
+    </div>
+  </section>
+</Base>

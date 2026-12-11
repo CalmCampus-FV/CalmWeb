@@ -122,6 +122,8 @@ export default {
       { cite: 27, label: "Huckvale et al., 2019" },
       ").",
     ],
+    /** A link to the full privacy policy, under the note. */
+    policy: 'The <a href="/privacy/">privacy policy</a> has all the details.',
   },
   limits: {
     label: "What it is and is not",

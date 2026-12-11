@@ -15,6 +15,7 @@ const fr: typeof en = {
   getInTouch: "Contact",
   language: "Langue",
   footerLabel: "Pied de page",
+  privacy: "Confidentialité",
   linkedin: "LinkedIn",
   github: "GitHub",
   disclaimer:

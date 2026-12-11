@@ -6,7 +6,7 @@
 ![Languages: EN FR NL](https://img.shields.io/badge/languages-EN%20%C2%B7%20FR%20%C2%B7%20NL-blue.svg)
 ![No trackers](https://img.shields.io/badge/trackers-none-brightgreen.svg)
 
-**The website of CalmCampus**, a privacy-first wellness companion for university students: the marketing site (hub, universities, companies (CalmTeams by CalmCampus), app) and the impact report. Live at [**calmcampus.app**](https://calmcampus.app/).
+**The website of CalmCampus**, a privacy-first wellness companion for university students: the marketing site (hub, universities, companies (CalmTeams by CalmCampus), app), the impact report and the privacy policy. Live at [**calmcampus.app**](https://calmcampus.app/).
 
 <p align="center">
   <img src="public/assets/og-image.png" width="600" alt="CalmCampus: A weekly check-in that stays on your phone">
@@ -16,7 +16,7 @@
 
 | Path | What it is |
 |---|---|
-| [`src/pages/[...lang]/`](src/pages/%5B...lang%5D/) | One template per page: `index.astro` (hub), `universities.astro`, `companies.astro` (CalmTeams by CalmCampus), `app.astro`, `report.astro` (impact report). Each is built in English at the root and in French and Dutch under `/fr/` and `/nl/` |
+| [`src/pages/[...lang]/`](src/pages/%5B...lang%5D/) | One template per page: `index.astro` (hub), `universities.astro`, `companies.astro` (CalmTeams by CalmCampus), `app.astro`, `report.astro` (impact report), `privacy.astro` (privacy policy of the app and the site). Each is built in English at the root and in French and Dutch under `/fr/` and `/nl/` |
 | [`src/i18n/`](src/i18n/) | The text. One folder per page (plus `common/` for the header and footer) with `en.ts`, `fr.ts`, `nl.ts`. `index.ts` has the language helpers |
 | [`src/layouts/`](src/layouts/), [`src/components/`](src/components/) | `Base.astro` (head, header, footer), `Header`, `Footer`, `Icon`, `Cite` (a link to a source in `research/index.csv`) |
 | [`src/styles/`](src/styles/) | `tokens.css` (design tokens, fonts), `site.css` (shared styles), `pages/<page>.css` (one page's own rules) |

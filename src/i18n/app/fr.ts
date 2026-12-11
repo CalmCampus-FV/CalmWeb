@@ -124,6 +124,7 @@ const fr: typeof en = {
       { cite: 27, label: "Huckvale et al., 2019" },
       ").",
     ],
+    policy: 'Tous les détails sont dans la <a href="/privacy/">politique de confidentialité</a>.',
   },
   limits: {
     label: "Ce que c’est, et ce que ce n’est pas",

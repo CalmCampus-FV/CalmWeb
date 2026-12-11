@@ -890,8 +890,8 @@ main:focus {
 .footer-links a:hover {
   color: var(--terracotta-700);
 }
-/* Below 1000px the seven links no longer fit on one line: a grid instead of a ragged wrap. The four
-   site pages, then contact and our profiles: two rows on tablets, two columns on phones. */
+/* Below 1000px the eight links no longer fit on one line: a grid instead of a ragged wrap. The four
+   site pages, then contact, our profiles and the privacy policy: two rows on tablets, two columns on phones. */
 @media (max-width: 999px) {
   .footer-links {
     display: grid;
