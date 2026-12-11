@@ -27,7 +27,7 @@ export default {
   how: {
     label: "How it works",
     title: "One check-in, step by step.",
-    lead: "This is the weekly check-in, and it is small on purpose. The app is also designed to read phone data, only on the phone. Reading phone data is planned and isn't in the current version yet.",
+    lead: "This is the weekly check-in, and it is small on purpose. If you connect Apple Health, the app also shows your sleep and steps next to your own usual week, read only on the phone. Reading screen time is planned and isn't in the app yet.",
     phone: {
       label:
         "A CalmCampus result screen: Worth a conversation. A few things stood out. Below it, a button to see support options and the line Saved on this phone only.",
@@ -136,6 +136,7 @@ export default {
         "Shows a short message based on your answers, with one next step.",
         "Lists student services and helplines you can contact.",
         "Keeps a simple list of your past weeks, on your phone.",
+        "If you connect Apple Health, shows your sleep and steps next to your own usual week, on your phone.",
         "Works in English, French and Dutch.",
       ],
     },
@@ -144,7 +145,7 @@ export default {
       items: [
         "Diagnose, treat or give therapy. It does not replace a doctor or student services.",
         "Watch over you. Nobody sees your answers, so nobody will contact you about them.",
-        "Send phone data anywhere. The app is designed to read health data, such as sleep and steps, and screen time, and all of it would stay on your phone.",
+        "Send phone data anywhere. Sleep and steps from Apple Health are read only on your phone, and screen time, which is planned, would stay there too.",
         "Send your answers to us, a university or an employer.",
       ],
     },

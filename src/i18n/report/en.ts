@@ -69,7 +69,7 @@ export default {
   data: {
     label: "Data and privacy",
     title: "What the app uses, and what it never touches.",
-    lead: "Everything the app is designed to handle is listed here, with where it would live.",
+    lead: "Everything the app handles, or is designed to handle, is listed here, with where it lives.",
     columns: { signal: "Signal", why: "Why", where: "Where it lives", status: "Status" },
     rows: [
       {
@@ -87,7 +87,14 @@ export default {
         ok: false,
       },
       {
-        signal: "Health data (sleep, steps) and screen time",
+        signal: "Sleep and steps (Apple Health)",
+        why: "Shown next to your own usual week, if you connect Apple Health",
+        where: "Read on your phone, never saved or sent",
+        status: "Optional, on your phone",
+        ok: true,
+      },
+      {
+        signal: "Screen time",
         why: "Would add to your own answers for a general picture of your week",
         where: "Would be processed only on your phone",
         status: "Planned",

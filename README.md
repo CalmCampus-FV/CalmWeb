@@ -16,7 +16,7 @@
 
 | Path | What it is |
 |---|---|
-| [`src/pages/[...lang]/`](src/pages/%5B...lang%5D/) | One template per page: `index.astro` (hub), `universities.astro`, `companies.astro` (CalmTeams by CalmCampus), `app.astro`, `report.astro` (impact report), `privacy.astro` (privacy policy of the app and the site). Each is built in English at the root and in French and Dutch under `/fr/` and `/nl/` |
+| [`src/pages/[...lang]/`](src/pages/%5B...lang%5D/) | One template per page: `index.astro` (hub), `universities.astro`, `companies.astro` (CalmTeams by CalmCampus), `app.astro`, `report.astro` (impact report), `privacy.astro` (privacy policy of the app, the sites, the demos and the forms). Each is built in English at the root and in French and Dutch under `/fr/` and `/nl/` |
 | [`src/i18n/`](src/i18n/) | The text. One folder per page (plus `common/` for the header and footer) with `en.ts`, `fr.ts`, `nl.ts`. `index.ts` has the language helpers |
 | [`src/layouts/`](src/layouts/), [`src/components/`](src/components/) | `Base.astro` (head, header, footer), `Header`, `Footer`, `Icon`, `Cite` (a link to a source in `research/index.csv`) |
 | [`src/styles/`](src/styles/) | `tokens.css` (design tokens, fonts), `site.css` (shared styles), `pages/<page>.css` (one page's own rules) |

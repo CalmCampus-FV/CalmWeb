@@ -74,7 +74,7 @@ const fr: typeof en = {
       {
         icon: "activity",
         title: "Les données du téléphone y restent",
-        text: "L’app iPhone est conçue pour lire les données de santé, comme le sommeil et les pas, et le temps d’écran, avec au maximum quatre questions rapides par semaine. Tout serait traité uniquement sur le téléphone, et rien n’en sortirait. La lecture des données du téléphone est prévue, mais pas encore dans la version actuelle.",
+        text: "L’app iPhone pose au maximum quatre questions rapides par semaine. Si l’étudiant connecte l’app Santé, elle lit aussi le sommeil et les pas. Tout est traité uniquement sur le téléphone, et rien n’en sort. La lecture du temps d’écran est prévue, mais pas encore dans l’app.",
       },
     ],
   },
