@@ -123,7 +123,7 @@ export default {
       ").",
     ],
     /** A link to the full privacy policy, under the note. */
-    policy: 'The <a href="/privacy/">privacy policy</a> has all the details.',
+    policy: 'The <a href="https://docs.calmcampus.app/privacy/">privacy policy</a> has all the details.',
   },
   limits: {
     label: "What it is and is not",

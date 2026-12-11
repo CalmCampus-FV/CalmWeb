@@ -46,7 +46,7 @@ export function href(lang: Locale, path: string): string {
 }
 
 /** Page paths that exist in every language. Links to anything else (assets, other sites) stay as they are. */
-const PAGES = /^\/(?:universities\/|companies\/|app\/|report\/|privacy\/)?(?:[#?].*)?$/;
+const PAGES = /^\/(?:universities\/|companies\/|app\/|report\/)?(?:[#?].*)?$/;
 
 /** Prefix the site-page links inside a translated HTML string with its language. */
 export function localize(html: string, lang: Locale): string {
