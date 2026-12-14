@@ -81,6 +81,13 @@ const fr: typeof en = {
         ok: true,
       },
       {
+        signal: "Ce qui a marqué votre semaine",
+        why: "Des repères facultatifs comme des examens ou une maladie, pour expliquer une semaine à côté de vos réponses. Jamais pris en compte dans le résultat",
+        where: "Enregistrés sur votre téléphone, avec cette semaine",
+        status: "Facultatif, sur votre téléphone",
+        ok: true,
+      },
+      {
         signal: "Nom, e-mail ou compte",
         why: "Pas nécessaire",
         where: "Non collecté",

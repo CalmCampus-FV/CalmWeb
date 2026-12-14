@@ -137,7 +137,7 @@ const fr: typeof en = {
         "Pose quatre questions par oui ou par non une fois par semaine, en moins d’une minute.",
         "Affiche un court message selon vos réponses, avec une piste pour la suite.",
         "Liste des services aux étudiants et des lignes d’écoute que vous pouvez contacter.",
-        "Garde une liste simple de vos semaines passées, sur votre téléphone.",
+        "Garde une liste simple de vos semaines passées, sur votre téléphone, avec ce qui a marqué chaque semaine si vous choisissez de l’indiquer.",
         "Si vous connectez l’app Santé, montre votre sommeil, vos pas et quelques autres valeurs à côté de votre semaine habituelle, sur votre téléphone.",
         "Fonctionne en anglais, en français et en néerlandais.",
       ],

@@ -136,7 +136,7 @@ export default {
         "Asks four yes or no questions once a week, in less than a minute.",
         "Shows a short message based on your answers, with one next step.",
         "Lists student services and helplines you can contact.",
-        "Keeps a simple list of your past weeks, on your phone.",
+        "Keeps a simple list of your past weeks, on your phone, with what shaped each week if you choose to mark it.",
         "If you connect Apple Health, shows your sleep, steps and a few other numbers next to your own usual week, on your phone.",
         "Works in English, French and Dutch.",
       ],
