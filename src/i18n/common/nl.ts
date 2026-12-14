@@ -27,6 +27,7 @@ const nl: typeof en = {
   opensInNewTab: "(opent in een nieuw tabblad)",
   /** The link to the evidence dossier on the universities and report pages. The PDF is in English only. */
   dossier: "Lees het onderzoeksdossier (pdf, Engelstalig)",
+  dataOverview: "Lees het overzicht van de gegevens (pdf, Engelstalig)",
   /** Describes the social sharing image (public/assets/og-image.png). */
   ogImageAlt: "CalmCampus: een wekelijkse check-in die op je telefoon blijft",
 };

@@ -240,6 +240,24 @@ test("the universities and report pages link to the evidence dossier on docs.cal
   expect(JSON.stringify(vercel.headers)).not.toContain("noindex");
 });
 
+test("the report and app pages link to the data overview on docs.calmcampus.app", async ({ page }) => {
+  const overview = "https://docs.calmcampus.app/data-overview.pdf";
+  const label: Record<string, string> = {
+    en: "Read the data overview (PDF, English)",
+    fr: "Lire l’aperçu des données (PDF, en anglais)",
+    nl: "Lees het overzicht van de gegevens (pdf, Engelstalig)",
+  };
+  for (const lang of LANGS) {
+    await page.goto(url(lang, "/report/"));
+    const button = page.locator(`#data a[href="${overview}"]`);
+    await expect(button, url(lang, "/report/")).toHaveCount(1);
+    await expect(button).toBeVisible();
+    await expect(button).toHaveText(label[lang]!);
+    await page.goto(url(lang, "/app/"));
+    await expect(page.locator(`a[href="${overview}"]`), url(lang, "/app/")).toHaveCount(1);
+  }
+});
+
 test("structured data is valid on every page", async ({ page }) => {
   for (const lang of LANGS) {
     for (const path of PAGES) {

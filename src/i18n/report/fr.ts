@@ -88,7 +88,7 @@ const fr: typeof en = {
         ok: false,
       },
       {
-        signal: "Sommeil et pas (app Santé)",
+        signal: "App Santé : sommeil, pas et plus",
         why: "Affichés à côté de votre semaine habituelle, si vous connectez l’app Santé",
         where: "Lus sur votre téléphone, jamais enregistrés ni envoyés",
         status: "Facultatif, sur votre téléphone",

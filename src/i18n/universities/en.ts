@@ -69,7 +69,7 @@ export default {
       {
         icon: "activity",
         title: "Phone data stays on the phone",
-        text: "The iPhone app asks at most four quick questions a week. If the student connects Apple Health, it also reads sleep and steps. All of it is processed only on the phone, and nothing leaves the device. Reading screen time is planned and isn't in the app yet.",
+        text: "The iPhone app asks at most four quick questions a week. If the student connects Apple Health, it also reads sleep, steps and a few other wellbeing numbers, such as the moods the student logs. All of it is processed only on the phone, and nothing leaves the device. Reading screen time is planned and isn't in the app yet.",
       },
     ],
   },
