@@ -89,7 +89,7 @@ const nl: typeof en = {
         ok: false,
       },
       {
-        signal: "Slaap en stappen (Gezondheid-app)",
+        signal: "Gezondheid-app: slaap, stappen en meer",
         why: "Getoond naast je eigen gewoonlijke week, als je de Gezondheid-app koppelt",
         where: "Gelezen op je telefoon, nooit bewaard of verstuurd",
         status: "Optioneel, op je telefoon",

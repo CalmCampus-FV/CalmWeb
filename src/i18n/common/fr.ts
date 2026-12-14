@@ -25,6 +25,7 @@ const fr: typeof en = {
   opensInNewTab: "(s’ouvre dans un nouvel onglet)",
   /** The link to the evidence dossier on the universities and report pages. The PDF is in English only. */
   dossier: "Lire le dossier de recherche (PDF, en anglais)",
+  dataOverview: "Lire l’aperçu des données (PDF, en anglais)",
   /** Describes the social sharing image (public/assets/og-image.png). */
   ogImageAlt: "CalmCampus : un bilan hebdomadaire qui reste sur votre téléphone",
 };

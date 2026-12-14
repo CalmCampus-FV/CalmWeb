@@ -74,7 +74,7 @@ const fr: typeof en = {
       {
         icon: "activity",
         title: "Les données du téléphone y restent",
-        text: "L’app iPhone pose au maximum quatre questions rapides par semaine. Si l’étudiant connecte l’app Santé, elle lit aussi le sommeil et les pas. Tout est traité uniquement sur le téléphone, et rien n’en sort. La lecture du temps d’écran est prévue, mais pas encore dans l’app.",
+        text: "L’app iPhone pose au maximum quatre questions rapides par semaine. Si l’étudiant connecte l’app Santé, elle lit aussi le sommeil, les pas et quelques autres valeurs de bien-être, comme les humeurs que l’étudiant note. Tout est traité uniquement sur le téléphone, et rien n’en sort. La lecture du temps d’écran est prévue, mais pas encore dans l’app.",
       },
     ],
   },

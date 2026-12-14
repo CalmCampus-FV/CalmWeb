@@ -30,3 +30,10 @@
   font-size: 15px;
   padding: 13px 20px;
 }
+
+/* The data overview link under the data table: same size as the dossier link in the cards. */
+.page-report #data .data-overview-link {
+  margin-top: 24px;
+  font-size: 15px;
+  padding: 13px 20px;
+}
