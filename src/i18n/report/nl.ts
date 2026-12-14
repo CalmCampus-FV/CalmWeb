@@ -82,6 +82,13 @@ const nl: typeof en = {
         ok: true,
       },
       {
+        signal: "Wat je week bepaalde",
+        why: "Optionele aanduidingen zoals examens of ziek zijn, om een week te verklaren naast je antwoorden. Nooit deel van het resultaat",
+        where: "Bewaard op je telefoon, bij die week",
+        status: "Optioneel, op je telefoon",
+        ok: true,
+      },
+      {
         signal: "Naam, e-mailadres of account",
         why: "Niet nodig",
         where: "Niet verzameld",

@@ -80,6 +80,13 @@ export default {
         ok: true,
       },
       {
+        signal: "What shaped your week",
+        why: "Optional marks such as exams or feeling ill, to explain a week next to your answers. Never part of the result",
+        where: "Saved on your phone, with that week",
+        status: "Optional, on your phone",
+        ok: true,
+      },
+      {
         signal: "Name, email or account",
         why: "Not needed",
         where: "Not collected",

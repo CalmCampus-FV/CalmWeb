@@ -143,7 +143,7 @@ const nl: typeof en = {
         "Stelt één keer per week vier ja-of-neevragen, in minder dan een minuut.",
         "Toont een kort bericht op basis van je antwoorden, met één volgende stap.",
         "Somt studentendiensten en hulplijnen op die je kunt contacteren.",
-        "Houdt een eenvoudig overzicht van je vorige weken bij, op je telefoon.",
+        "Houdt een eenvoudig overzicht van je vorige weken bij, op je telefoon, met wat elke week bepaalde als je dat wilt aanduiden.",
         "Toont, als je de Gezondheid-app koppelt, je slaap, stappen en nog een paar waarden naast je eigen gewoonlijke week, op je telefoon.",
         "Werkt in het Engels, Frans en Nederlands.",
       ],
