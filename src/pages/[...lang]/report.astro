@@ -5,7 +5,7 @@ import "../../styles/pages/report.css";
 import strings from "../../i18n/report";
 import common from "../../i18n/common";
 import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
-import { DOSSIER_URL } from "../../lib/links";
+import { DATA_OVERVIEW_URL, DOSSIER_URL } from "../../lib/links";
 
 export const getStaticPaths = () => langPaths(strings);
 const { lang } = Astro.props as { lang: Locale };
@@ -131,6 +131,9 @@ const cols = t.data.columns;
           </tbody>
         </table>
       </div>
+      <a href={DATA_OVERVIEW_URL} class="btn btn-secondary data-overview-link" hreflang="en" type="application/pdf">
+        {c.dataOverview} <Icon name="arrow" />
+      </a>
     </div>
   </section>
 

@@ -75,7 +75,7 @@ const nl: typeof en = {
       {
         icon: "activity",
         title: "Telefoongegevens blijven op de telefoon",
-        text: "De iPhone-app stelt hooguit vier korte vragen per week. Als de student de Gezondheid-app koppelt, leest hij ook slaap en stappen. Alles wordt alleen op de telefoon verwerkt en niets verlaat het toestel. Het lezen van schermtijd is gepland, maar zit nog niet in de app.",
+        text: "De iPhone-app stelt hooguit vier korte vragen per week. Als de student de Gezondheid-app koppelt, leest hij ook slaap, stappen en nog een paar welzijnswaarden, zoals de gemoedstoestanden die de student noteert. Alles wordt alleen op de telefoon verwerkt en niets verlaat het toestel. Het lezen van schermtijd is gepland, maar zit nog niet in de app.",
       },
     ],
   },

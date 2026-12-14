@@ -87,7 +87,7 @@ export default {
         ok: false,
       },
       {
-        signal: "Sleep and steps (Apple Health)",
+        signal: "Apple Health: sleep, steps and more",
         why: "Shown next to your own usual week, if you connect Apple Health",
         where: "Read on your phone, never saved or sent",
         status: "Optional, on your phone",

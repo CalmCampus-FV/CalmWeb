@@ -31,7 +31,7 @@ const nl: typeof en = {
   how: {
     label: "Hoe het werkt",
     title: "Eén check-in, stap voor stap.",
-    lead: "Dit is de wekelijkse check-in, en die is bewust klein. Als je de Gezondheid-app koppelt, toont de app ook je slaap en stappen naast je eigen gewoonlijke week, alleen op de telefoon gelezen. Het lezen van schermtijd is gepland, maar zit nog niet in de app.",
+    lead: "Dit is de wekelijkse check-in, en die is bewust klein. Als je de Gezondheid-app koppelt, toont de app ook je slaap, hoe regelmatig die is, je stappen, de gemoedstoestanden die je noteert en, met een Apple Watch, nog een paar waarden zoals je hartslag in rust, naast je eigen gewoonlijke week, alleen op de telefoon gelezen. Het lezen van schermtijd is gepland, maar zit nog niet in de app.",
     phone: {
       label:
         "Een resultaatscherm van CalmCampus: Een gesprek waard. Een paar dingen vielen op. Daaronder een knop om te zien waar je terechtkunt en de zin Alleen op deze telefoon bewaard.",
@@ -130,7 +130,8 @@ const nl: typeof en = {
       { cite: 27, label: "Huckvale et al., 2019" },
       ").",
     ],
-    policy: 'Alle details staan in het <a href="https://docs.calmcampus.app/nl/privacy/">privacybeleid</a>.',
+    policy:
+      'Alle details staan in het <a href="https://docs.calmcampus.app/nl/privacy/">privacybeleid</a>, en het <a href="https://docs.calmcampus.app/data-overview.pdf">overzicht van de gegevens</a> (pdf, Engelstalig) legt uit wat de app gebruikt, waar het vandaan komt en waarom.',
   },
   limits: {
     label: "Wat het is en wat niet",
@@ -143,7 +144,7 @@ const nl: typeof en = {
         "Toont een kort bericht op basis van je antwoorden, met één volgende stap.",
         "Somt studentendiensten en hulplijnen op die je kunt contacteren.",
         "Houdt een eenvoudig overzicht van je vorige weken bij, op je telefoon.",
-        "Toont, als je de Gezondheid-app koppelt, je slaap en stappen naast je eigen gewoonlijke week, op je telefoon.",
+        "Toont, als je de Gezondheid-app koppelt, je slaap, stappen en nog een paar waarden naast je eigen gewoonlijke week, op je telefoon.",
         "Werkt in het Engels, Frans en Nederlands.",
       ],
     },
@@ -152,7 +153,7 @@ const nl: typeof en = {
       items: [
         "Een diagnose stellen, behandelen of therapie geven. De app vervangt geen arts of studentendiensten.",
         "Je in de gaten houden. Niemand ziet je antwoorden, dus niemand zal je erover contacteren.",
-        "Telefoongegevens doorsturen. Slaap en stappen uit de Gezondheid-app worden alleen op je telefoon gelezen, en schermtijd, die gepland is, zou daar ook blijven.",
+        "Telefoongegevens doorsturen. Gegevens uit de Gezondheid-app worden alleen op je telefoon gelezen, en schermtijd, die gepland is, zou daar ook blijven.",
         "Je antwoorden naar ons, een universiteit of een werkgever sturen.",
       ],
     },

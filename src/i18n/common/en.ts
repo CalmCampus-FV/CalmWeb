@@ -27,6 +27,8 @@ export default {
   opensInNewTab: "(opens in a new tab)",
   /** The link to the evidence dossier on the universities and report pages. The PDF is in English only. */
   dossier: "Read the evidence dossier (PDF, English)",
+  /** The link to the data overview (what the app uses, from where and why) on the report page. The PDF is in English only. */
+  dataOverview: "Read the data overview (PDF, English)",
   /** Describes the social sharing image (public/assets/og-image.png). */
   ogImageAlt: "CalmCampus: a weekly check-in that stays on your phone",
 };

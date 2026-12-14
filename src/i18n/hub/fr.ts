@@ -41,7 +41,7 @@ const fr: typeof en = {
       {
         icon: "phone",
         title: "Uniquement sur l’appareil",
-        text: "Les réponses aux bilans restent sur le téléphone. Si vous connectez l’app Santé, l’app lit le sommeil et les pas uniquement sur le téléphone. Le temps d’écran y resterait aussi : sa lecture est prévue.",
+        text: "Les réponses aux bilans restent sur le téléphone. Si vous connectez l’app Santé, l’app lit le sommeil, les pas et quelques autres valeurs de bien-être uniquement sur le téléphone. Le temps d’écran y resterait aussi : sa lecture est prévue.",
       },
       { icon: "lock", title: "Pas d’outil d’analyse", text: "Pas de traceurs, pas de régies publicitaires." },
       {
