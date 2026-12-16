@@ -28,7 +28,7 @@
 | [`vercel.json`](vercel.json) | Hosting: build, redirects, security headers (including the CSP) |
 | `astro.config.mjs`, `lighthouserc.json`, `playwright.config.ts` | Build, Lighthouse and browser test settings |
 
-This repo holds the website only. The rest of CalmCampus lives in its own repos: the iOS app in [CalmApp](https://github.com/CalmCampus-FV/CalmApp), the university demos in [CalmUni](https://github.com/CalmCampus-FV/CalmUni) (uni.calmcampus.app), the company demos in [CalmBiz](https://github.com/CalmCampus-FV/CalmBiz) (biz.calmcampus.app), the forms platform in [CalmForms](https://github.com/CalmCampus-FV/CalmForms) (form.calmcampus.app), the generated PDFs, including the evidence dossier, in [CalmDocs](https://github.com/CalmCampus-FV/CalmDocs) (docs.calmcampus.app), and the research and design archive in [CalmApp/archive](https://github.com/CalmCampus-FV/CalmApp/tree/main/archive).
+This repo holds the website only. The rest of CalmCampus lives in its own repos: the iOS app in [CalmCampus](https://github.com/CalmCampus-FV/CalmCampus), the university demos in [CalmUni](https://github.com/CalmCampus-FV/CalmUni) (uni.calmcampus.app), the company demos in [CalmBiz](https://github.com/CalmCampus-FV/CalmBiz) (biz.calmcampus.app), the forms platform in [CalmForms](https://github.com/CalmCampus-FV/CalmForms) (form.calmcampus.app), the generated PDFs, including the evidence dossier, in [CalmDocs](https://github.com/CalmCampus-FV/CalmDocs) (docs.calmcampus.app), and the research and design archive in [CalmCampus/archive](https://github.com/CalmCampus-FV/CalmCampus/tree/main/archive).
 
 ## How the site is built
 
