@@ -274,7 +274,7 @@ const fr: typeof en = {
         title: "Vie privée et représentants du personnel",
         text: "Vous voulez examiner la protection de la vie privée avant toute chose ? Posez-nous toutes vos questions. Le code de l’app est public.",
         link: {
-          href: "https://github.com/CalmCampus-FV/CalmApp",
+          href: "https://github.com/CalmCampus-FV/CalmCampus",
           label: "Lire le code de l’app sur GitHub (en anglais)",
         },
       },
