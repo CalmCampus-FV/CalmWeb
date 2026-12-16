@@ -276,7 +276,7 @@ const nl: typeof en = {
         title: "Privacy en vertegenwoordigers van het personeel",
         text: "Wil je eerst het privacyontwerp bekijken? Vraag ons gerust alles. De code van de app is openbaar.",
         link: {
-          href: "https://github.com/CalmCampus-FV/CalmApp",
+          href: "https://github.com/CalmCampus-FV/CalmCampus",
           label: "Bekijk de code van de app op GitHub (Engelstalig)",
         },
       },

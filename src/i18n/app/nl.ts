@@ -2,7 +2,7 @@
 // Links to site pages are written in English ("/report/") and get the language prefix automatically.
 // Paragraphs that cite research are arrays: text pieces, and { cite, label } where cite is the
 // row id in research/index.csv (the link URL comes from the index) and label is the link text.
-// Wording of the app screens follows the Dutch strings of the iOS app (CalmApp, Strings.swift).
+// Wording of the app screens follows the Dutch strings of the iOS app (CalmCampus repo, Strings.swift).
 import type en from "./en";
 
 const nl: typeof en = {
@@ -143,7 +143,7 @@ const nl: typeof en = {
         "Stelt één keer per week vier ja-of-neevragen, in minder dan een minuut.",
         "Toont een kort bericht op basis van je antwoorden, met één volgende stap.",
         "Somt studentendiensten en hulplijnen op die je kunt contacteren.",
-        "Houdt een eenvoudig overzicht van je vorige weken bij, op je telefoon.",
+        "Houdt een eenvoudig overzicht van je vorige weken bij, op je telefoon, met wat elke week bepaalde als je dat wilt aanduiden.",
         "Toont, als je de Gezondheid-app koppelt, je slaap, stappen en nog een paar waarden naast je eigen gewoonlijke week, op je telefoon.",
         "Werkt in het Engels, Frans en Nederlands.",
       ],

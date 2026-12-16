@@ -273,7 +273,7 @@ export default {
       {
         title: "Privacy and employee representatives",
         text: "Want to look at the privacy design before anything else? Ask us anything. The app's code is public.",
-        link: { href: "https://github.com/CalmCampus-FV/CalmApp", label: "Read the app's code on GitHub" },
+        link: { href: "https://github.com/CalmCampus-FV/CalmCampus", label: "Read the app's code on GitHub" },
       },
     ],
   },

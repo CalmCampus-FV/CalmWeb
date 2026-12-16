@@ -1,6 +1,6 @@
 # AGENTS.md
 
-CalmWeb is the website of CalmCampus and nothing else: the marketing site (hub, universities, companies (CalmTeams by CalmCampus), app), the impact report, and the evidence that backs their claims. Live at calmcampus.app. The rest of CalmCampus has its own repos: the iOS app in `CalmCampus-FV/CalmApp`, university demos in `CalmCampus-FV/CalmUni` (uni.calmcampus.app), company demos in `CalmCampus-FV/CalmBiz` (biz.calmcampus.app), the forms platform in `CalmCampus-FV/CalmForms` (form.calmcampus.app), the generated PDFs, including the evidence dossier, and the privacy policy in `CalmCampus-FV/CalmDocs` (docs.calmcampus.app), the research and design archive in `CalmCampus-FV/CalmCampus`. Don't copy their files into this repo; link to them.
+CalmWeb is the website of CalmCampus and nothing else: the marketing site (hub, universities, companies (CalmTeams by CalmCampus), app), the impact report, and the evidence that backs their claims. Live at calmcampus.app. The rest of CalmCampus has its own repos: the iOS app in `CalmCampus-FV/CalmCampus`, university demos in `CalmCampus-FV/CalmUni` (uni.calmcampus.app), company demos in `CalmCampus-FV/CalmBiz` (biz.calmcampus.app), the forms platform in `CalmCampus-FV/CalmForms` (form.calmcampus.app), the generated PDFs, including the evidence dossier, and the privacy policy in `CalmCampus-FV/CalmDocs` (docs.calmcampus.app), the research and design archive in `CalmCampus-FV/CalmCampus` under `archive/`. Don't copy their files into this repo; link to them.
 
 ## Layout
 
