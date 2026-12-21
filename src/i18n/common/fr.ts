@@ -17,6 +17,7 @@ const fr: typeof en = {
   footerLabel: "Pied de page",
   privacy: "Confidentialité",
   linkedin: "LinkedIn",
+  instagram: "Instagram",
   github: "GitHub",
   disclaimer:
     "Nous sommes des étudiants, pas des professionnels de la santé. CalmCampus ne diagnostique ni ne traite quoi que ce soit. Si vous traversez une période difficile, nous vous conseillons vivement d’en parler à un médecin ou au service d’aide aux étudiants. Si vous avez besoin d’aide tout de suite, contactez les services d’urgence de votre pays.",

@@ -34,11 +34,15 @@ const contact = path === "/404/" ? `${href(lang, "/")}#contact` : "#contact";
       <a href={href(lang, "/app/")}>{t.nav.app}</a>
       <a href={href(lang, "/report/")}>{t.nav.report}</a>
       <a href={contact}>{t.getInTouch}</a>
-      <a href="https://www.linkedin.com/company/calmcampus-fv" target="_blank" rel="noopener">
+      <a href="https://www.linkedin.com/company/calmcampus-fv" target="_blank" rel="noopener noreferrer">
         {t.linkedin}
         <span class="sr"> {t.opensInNewTab}</span>
       </a>
-      <a href="https://github.com/CalmCampus-FV" target="_blank" rel="noopener">
+      <a href="https://www.instagram.com/calmcampusfv" target="_blank" rel="noopener noreferrer">
+        {t.instagram}
+        <span class="sr"> {t.opensInNewTab}</span>
+      </a>
+      <a href="https://github.com/CalmCampus-FV" target="_blank" rel="noopener noreferrer">
         {t.github}
         <span class="sr"> {t.opensInNewTab}</span>
       </a>

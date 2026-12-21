@@ -890,12 +890,12 @@ main:focus {
 .footer-links a:hover {
   color: var(--terracotta-700);
 }
-/* Below 1000px the eight links no longer fit on one line: a grid instead of a ragged wrap. The four
-   site pages, then contact, our profiles and the privacy policy: two rows on tablets, two columns on phones. */
+/* Below 1000px the nine links no longer fit on one line: a grid instead of a ragged wrap. The four
+   site pages, then contact, our profiles and the privacy policy: three rows of three on tablets, two columns on phones. */
 @media (max-width: 999px) {
   .footer-links {
     display: grid;
-    grid-template-columns: repeat(4, max-content);
+    grid-template-columns: repeat(3, max-content);
     column-gap: 32px;
   }
 }
@@ -903,7 +903,7 @@ main:focus {
   .footer-links {
     width: 100%;
     grid-auto-flow: column;
-    grid-template-rows: repeat(4, auto);
+    grid-template-rows: repeat(5, auto);
     /* Each column at least as wide as its longest word. */
     grid-template-columns: repeat(2, minmax(min-content, 1fr));
     gap: 0 16px;
