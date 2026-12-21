@@ -371,6 +371,7 @@ test("the footer has three columns: the logo links home, then the site pages, th
     "https://www.linkedin.com/company/calmcampus-fv",
     "https://www.instagram.com/calmcampusfv",
     "https://github.com/CalmCampus-FV",
+    "https://huggingface.co/CalmCampus",
   ];
   const hrefs = (selector: string) =>
     page.locator(selector).evaluateAll((links) => links.map((a) => a.getAttribute("href")));
@@ -398,14 +399,18 @@ test("the footer has three columns: the logo links home, then the site pages, th
       }
       for (const profile of profiles) await expect(page.locator(`footer a[href="${profile}"]`)).toHaveCount(1);
       await expect(page.locator("footer [data-disclaimer]")).not.toBeEmpty();
-      // Side by side on desktop and tablet; on phones the logo sits above pages and profiles, which stay side by side.
+      // Side by side on desktop and tablet; on phones the logo, the site links and the profiles stack.
       const [logo, pages, social, copy] = await page
         .locator(".footer-inner > *")
         .evaluateAll((kids) => kids.map((k) => k.getBoundingClientRect().toJSON() as DOMRect));
-      if (info.project.name === "phone") expect(logo!.bottom, where).toBeLessThanOrEqual(pages!.top);
-      else expect(logo!.right, where).toBeLessThan(pages!.left);
-      expect(pages!.top, where).toBe(social!.top);
-      expect(pages!.right, where).toBeLessThan(social!.left);
+      if (info.project.name === "phone") {
+        expect(logo!.bottom, where).toBeLessThanOrEqual(pages!.top);
+        expect(pages!.bottom, where).toBeLessThanOrEqual(social!.top);
+      } else {
+        expect(logo!.right, where).toBeLessThan(pages!.left);
+        expect(pages!.top, where).toBe(social!.top);
+        expect(pages!.right, where).toBeLessThan(social!.left);
+      }
       expect(copy!.top, where).toBeGreaterThanOrEqual(Math.max(logo!.bottom, pages!.bottom, social!.bottom));
       // The Organization data names the same profiles.
       const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();

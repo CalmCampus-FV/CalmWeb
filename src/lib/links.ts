@@ -22,9 +22,10 @@ export const SITE_PAGES = [
   ["/report/", "report"],
 ] as const;
 
-// Our profiles, in footer order (third column). Labels are the same keys in src/i18n/common. The Organization JSON-LD lists them too.
+// Our profiles, in footer order (third column). Labels are the same keys in src/i18n/common. The Organization JSON-LD lists the same profiles.
 export const PROFILES = [
   ["https://www.linkedin.com/company/calmcampus-fv", "linkedin"],
   ["https://www.instagram.com/calmcampusfv", "instagram"],
   ["https://github.com/CalmCampus-FV", "github"],
+  ["https://huggingface.co/CalmCampus", "huggingface"],
 ] as const;

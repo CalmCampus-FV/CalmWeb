@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import common from "../i18n/common";
 import { href, type Locale } from "../i18n";
 import { PRIVACY_URL, PROFILES, SITE_PAGES } from "../lib/links";
@@ -43,6 +44,7 @@ const contact = path === "/404/" ? `${href(lang, "/")}#contact` : "#contact";
         <a href={url} target="_blank" rel="noopener noreferrer">
           {t[key]}
           <span class="sr"> {t.opensInNewTab}</span>
+          <Icon name="arrow-up-right" />
         </a>
       ))}
     </nav>
