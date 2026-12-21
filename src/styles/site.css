@@ -861,12 +861,69 @@ main:focus {
 .footer {
   padding: 56px 0 48px;
 }
+/* Three columns without headings: the logo (a home link), the site pages, our profiles; the disclaimer
+   spans all three underneath. Below 800px the logo gets its own row, with pages and profiles side by side under it. */
 .footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 32px 56px;
+  align-items: start;
+}
+/* The six site links in two columns of three. */
+.footer-links.footer-pages {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, auto);
+  column-gap: 48px;
+}
+/* Our profiles as small outlined pills with an arrow for "opens in a new tab", so they read as their own
+   group without a heading: two by two next to the site links, wrapping onto rows on smaller screens. */
+.footer-links.footer-social {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding-top: 2px;
+}
+.footer-links.footer-social a {
+  display: inline-flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px 0 16px;
+  border: 1px solid var(--divider);
+  border-radius: 999px;
+  font-size: 14px;
+  transition: background 0.15s ease;
+}
+.footer-links.footer-social a:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+.footer-social .ico {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.5;
+  color: var(--terracotta-700);
+}
+@media (pointer: coarse) {
+  .footer-links.footer-social a {
+    min-height: 44px;
+  }
+}
+@media (max-width: 799px) {
+  .footer-links.footer-social {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+/* As tall as the first link's touch target, so the logo lines up with the top of both lists. */
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
 }
 .footer img {
   height: 32px;
@@ -878,8 +935,8 @@ main:focus {
 }
 .footer-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .footer-links a {
   color: var(--ink);
@@ -890,31 +947,39 @@ main:focus {
 .footer-links a:hover {
   color: var(--terracotta-700);
 }
-/* Below 1000px the eight links no longer fit on one line: a grid instead of a ragged wrap. The four
-   site pages, then contact, our profiles and the privacy policy: two rows on tablets, two columns on phones. */
-@media (max-width: 999px) {
-  .footer-links {
-    display: grid;
-    grid-template-columns: repeat(4, max-content);
-    column-gap: 32px;
-  }
-}
-@media (max-width: 600px) {
-  .footer-links {
-    width: 100%;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(4, auto);
-    /* Each column at least as wide as its longest word. */
-    grid-template-columns: repeat(2, minmax(min-content, 1fr));
-    gap: 0 16px;
-  }
-}
 .footer-copy {
-  width: 100%;
+  grid-column: 1 / -1;
   font-size: 14px;
   color: var(--neutral-800);
   border-top: 1px solid var(--divider);
   padding-top: 24px;
+}
+@media (max-width: 999px) {
+  .footer-inner {
+    column-gap: 48px;
+  }
+}
+@media (max-width: 799px) {
+  .footer-inner {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 16px 48px;
+  }
+  .footer-logo {
+    grid-column: 1 / -1;
+  }
+  .footer-copy {
+    margin-top: 8px;
+  }
+}
+/* Phones: logo, then the site links, then the profiles in a row that wraps. */
+@media (max-width: 600px) {
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+  .footer-links.footer-pages {
+    column-gap: 24px;
+  }
 }
 
 /* ── Responsive ───────────────────────────────────────────────────────────── */
@@ -1321,6 +1386,15 @@ main:focus {
   display: inline-block;
   padding: 10px 0;
   min-width: 44px;
+}
+/* With a mouse or trackpad the links can sit closer together; touch screens keep the 44px targets above. */
+@media (pointer: fine) {
+  .footer-links a {
+    padding: 6px 0;
+  }
+  .footer-logo {
+    min-height: 34px;
+  }
 }
 @media (pointer: coarse) {
   .btn-sm {

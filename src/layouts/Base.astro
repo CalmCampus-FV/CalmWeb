@@ -9,6 +9,7 @@ import Footer from "../components/Footer.astro";
 import common from "../i18n/common";
 import hub from "../i18n/hub";
 import { href, languagesOf, OG_LOCALE, DEFAULT_LOCALE, type Locale } from "../i18n";
+import { PROFILES } from "../lib/links";
 
 interface Props {
   lang: Locale;
@@ -72,11 +73,7 @@ const entity = noindex
           logo: `${site}/assets/brand/first-sprout-favicon-512.png`,
           description: h.orgDescription,
           address: { "@type": "PostalAddress", addressLocality: "Leuven", addressCountry: "BE" },
-          sameAs: [
-            "https://www.linkedin.com/company/calmcampus-fv",
-            "https://github.com/CalmCampus-FV",
-            "https://huggingface.co/CalmCampus",
-          ],
+          sameAs: PROFILES.map(([url]) => url),
           email: "contact@calmcampus.app",
           foundingDate: "2026",
           founder: h.team.people.map((p) => ({ "@type": "Person", name: p.name, url: p.url, sameAs: [p.url] })),
