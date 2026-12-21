@@ -13,10 +13,11 @@ export default {
   getInTouch: "Get in touch",
   language: "Language",
   footerLabel: "Footer",
-  /** Footer links to our profiles; the names stay as they are in every language. */
   /** The footer link to the privacy policy (docs.calmcampus.app/privacy/). */
   privacy: "Privacy",
+  /** Footer links to our profiles; the names stay as they are in every language. */
   linkedin: "LinkedIn",
+  instagram: "Instagram",
   github: "GitHub",
   /** Shown in the footer of every page. It must keep all four points: students, not medical professionals; no diagnosis or treatment; see a doctor or student support; emergency services. */
   disclaimer:

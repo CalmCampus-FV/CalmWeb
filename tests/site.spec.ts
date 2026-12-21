@@ -361,3 +361,26 @@ test("every page links to the privacy policy on docs.calmcampus.app, and the app
   }
   expect(fs.existsSync(new URL("../src/pages/[...lang]/privacy.astro", import.meta.url))).toBe(false);
 });
+
+test("every page links to our LinkedIn and Instagram in a new tab, and the Organization data lists both", async ({
+  page,
+}) => {
+  const profiles = ["https://www.linkedin.com/company/calmcampus-fv", "https://www.instagram.com/calmcampusfv"];
+  for (const lang of LANGS) {
+    for (const path of PAGES) {
+      await page.goto(url(lang, path));
+      for (const profile of profiles) {
+        const link = page.locator(`footer a[href="${profile}"]`);
+        await expect(link, `${url(lang, path)} ${profile}`).toHaveCount(1);
+        await expect(link).toHaveAttribute("target", "_blank");
+        await expect(link).toHaveAttribute("rel", /\bnoopener\b/);
+        await expect(link).toHaveAttribute("rel", /\bnoreferrer\b/);
+      }
+      const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+      const org = blocks
+        .flatMap((b) => JSON.parse(b)["@graph"] ?? [JSON.parse(b)])
+        .find((d: { "@type": string }) => d["@type"] === "Organization");
+      expect(org?.sameAs, `${url(lang, path)} sameAs`).toEqual(expect.arrayContaining(profiles));
+    }
+  }
+});
