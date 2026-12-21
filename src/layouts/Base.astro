@@ -73,7 +73,7 @@ const entity = noindex
           logo: `${site}/assets/brand/first-sprout-favicon-512.png`,
           description: h.orgDescription,
           address: { "@type": "PostalAddress", addressLocality: "Leuven", addressCountry: "BE" },
-          sameAs: [...PROFILES.map(([url]) => url), "https://huggingface.co/CalmCampus"],
+          sameAs: PROFILES.map(([url]) => url),
           email: "contact@calmcampus.app",
           foundingDate: "2026",
           founder: h.team.people.map((p) => ({ "@type": "Person", name: p.name, url: p.url, sameAs: [p.url] })),

@@ -13,7 +13,7 @@ export default {
   getInTouch: "Get in touch",
   language: "Language",
   footerLabel: "Footer",
-  /** Screen reader name of the footer column with our profiles (LinkedIn, Instagram, GitHub). */
+  /** Screen reader name of the footer column with our profiles (LinkedIn, Instagram, GitHub, Hugging Face). */
   socialLabel: "Our profiles",
   /** The footer link to the privacy policy (docs.calmcampus.app/privacy/). */
   privacy: "Privacy",
@@ -21,6 +21,7 @@ export default {
   linkedin: "LinkedIn",
   instagram: "Instagram",
   github: "GitHub",
+  huggingface: "Hugging Face",
   /** Shown in the footer of every page. It must keep all four points: students, not medical professionals; no diagnosis or treatment; see a doctor or student support; emergency services. */
   disclaimer:
     "We are students, not medical professionals. CalmCampus does not diagnose or treat anything. We strongly suggest speaking to a doctor or student support if you are struggling. If you need help right now, please contact your local emergency services.",
