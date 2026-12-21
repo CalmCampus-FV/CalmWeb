@@ -13,6 +13,8 @@ export default {
   getInTouch: "Get in touch",
   language: "Language",
   footerLabel: "Footer",
+  /** Screen reader name of the footer column with our profiles (LinkedIn, Instagram, GitHub). */
+  socialLabel: "Our profiles",
   /** The footer link to the privacy policy (docs.calmcampus.app/privacy/). */
   privacy: "Privacy",
   /** Footer links to our profiles; the names stay as they are in every language. */
