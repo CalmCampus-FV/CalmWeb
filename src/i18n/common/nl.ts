@@ -15,6 +15,7 @@ const nl: typeof en = {
   getInTouch: "Contact",
   language: "Taal",
   footerLabel: "Voettekst",
+  socialLabel: "Onze profielen",
   privacy: "Privacy",
   linkedin: "LinkedIn",
   instagram: "Instagram",

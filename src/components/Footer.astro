@@ -1,7 +1,7 @@
 ---
 import common from "../i18n/common";
 import { href, type Locale } from "../i18n";
-import { PRIVACY_URL } from "../lib/links";
+import { PRIVACY_URL, PROFILES, SITE_PAGES } from "../lib/links";
 interface Props {
   lang: Locale;
   path: string;
@@ -13,40 +13,38 @@ const { lang, path, work, brand = "calmcampus" } = Astro.props;
 const t = common[lang]!;
 // Every page ends with a #contact section except the 404 page, whose link goes to the home page's.
 const contact = path === "/404/" ? `${href(lang, "/")}#contact` : "#contact";
+// Three columns without headings: the logo (home link), the site pages, our profiles. The disclaimer runs full width under them.
 ---
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    {brand === "calmteams" ? (
-      <img
-        class="footer-calmteams"
-        src="/assets/brand/calmteams-horizontal.svg"
-        alt="CalmTeams by CalmCampus"
-        width="759"
-        height="140"
-      />
-    ) : (
-      <img src="/assets/brand/first-sprout-horizontal-color.svg" alt="CalmCampus" width="222" height="34" />
-    )}
-    <nav class="footer-links" aria-label={t.footerLabel}>
-      <a href={href(lang, "/universities/")}>{t.nav.universities}</a>
-      <a href={href(lang, "/companies/")}>{t.nav.companies}</a>
-      <a href={href(lang, "/app/")}>{t.nav.app}</a>
-      <a href={href(lang, "/report/")}>{t.nav.report}</a>
+    <a href={href(lang, "/")} class="footer-logo" aria-label={t.homeLabel}>
+      {brand === "calmteams" ? (
+        <img
+          class="footer-calmteams"
+          src="/assets/brand/calmteams-horizontal.svg"
+          alt="CalmTeams by CalmCampus"
+          width="759"
+          height="140"
+        />
+      ) : (
+        <img src="/assets/brand/first-sprout-horizontal-color.svg" alt="CalmCampus" width="222" height="34" />
+      )}
+    </a>
+    <nav class="footer-links footer-pages" aria-label={t.footerLabel}>
+      {SITE_PAGES.map(([p, key]) => (
+        <a href={href(lang, p)}>{t.nav[key]}</a>
+      ))}
       <a href={contact}>{t.getInTouch}</a>
-      <a href="https://www.linkedin.com/company/calmcampus-fv" target="_blank" rel="noopener noreferrer">
-        {t.linkedin}
-        <span class="sr"> {t.opensInNewTab}</span>
-      </a>
-      <a href="https://www.instagram.com/calmcampusfv" target="_blank" rel="noopener noreferrer">
-        {t.instagram}
-        <span class="sr"> {t.opensInNewTab}</span>
-      </a>
-      <a href="https://github.com/CalmCampus-FV" target="_blank" rel="noopener noreferrer">
-        {t.github}
-        <span class="sr"> {t.opensInNewTab}</span>
-      </a>
       <a href={PRIVACY_URL[lang]}>{t.privacy}</a>
+    </nav>
+    <nav class="footer-links footer-social" aria-label={t.socialLabel}>
+      {PROFILES.map(([url, key]) => (
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          {t[key]}
+          <span class="sr"> {t.opensInNewTab}</span>
+        </a>
+      ))}
     </nav>
     <p class="footer-copy" data-disclaimer>
       © 2026 CalmCampus. {work ? t.disclaimerWork : t.disclaimer}

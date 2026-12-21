@@ -71,7 +71,8 @@ for (const lang of LANGS) {
             if (e.scrollWidth > e.clientWidth + 1) out.push(`too wide: "${e.textContent!.trim().slice(0, 50)}"`);
           }
           for (const g of document.querySelectorAll<HTMLElement>(
-            "main :is(.cards, .privacy-grid, .evidence, .contact-cards, .preview-list, .cc-demos, .people), .footer-links",
+            // The footer lists are vertical by design, so they are not checked here (see the footer test).
+            "main :is(.cards, .privacy-grid, .evidence, .contact-cards, .preview-list, .cc-demos, .people)",
           )) {
             const kids = [...g.children].filter((k) => getComputedStyle(k).display !== "none");
             const top = (k: Element) => Math.round(k.getBoundingClientRect().top);
@@ -362,25 +363,56 @@ test("every page links to the privacy policy on docs.calmcampus.app, and the app
   expect(fs.existsSync(new URL("../src/pages/[...lang]/privacy.astro", import.meta.url))).toBe(false);
 });
 
-test("every page links to our LinkedIn and Instagram in a new tab, and the Organization data lists both", async ({
+test("the footer has three columns: the logo links home, then the site pages, then our profiles", async ({
   page,
-}) => {
-  const profiles = ["https://www.linkedin.com/company/calmcampus-fv", "https://www.instagram.com/calmcampusfv"];
+}, info) => {
+  const policy = (lang: string) => `https://docs.calmcampus.app${lang === "en" ? "" : `/${lang}`}/privacy/`;
+  const profiles = [
+    "https://www.linkedin.com/company/calmcampus-fv",
+    "https://www.instagram.com/calmcampusfv",
+    "https://github.com/CalmCampus-FV",
+  ];
+  const hrefs = (selector: string) =>
+    page.locator(selector).evaluateAll((links) => links.map((a) => a.getAttribute("href")));
   for (const lang of LANGS) {
     for (const path of PAGES) {
-      await page.goto(url(lang, path));
-      for (const profile of profiles) {
-        const link = page.locator(`footer a[href="${profile}"]`);
-        await expect(link, `${url(lang, path)} ${profile}`).toHaveCount(1);
+      const where = url(lang, path);
+      await page.goto(where);
+      // Logo, pages, profiles and the disclaimer, in that order; no column titles.
+      const columns = await page
+        .locator(".footer-inner > *")
+        .evaluateAll((kids) => kids.map((k) => k.className.split(" ").at(-1)));
+      expect(columns, where).toEqual(["footer-logo", "footer-pages", "footer-social", "footer-copy"]);
+      await expect(page.locator("footer :is(h1, h2, h3, h4, h5, h6)"), where).toHaveCount(0);
+      await expect(page.locator(".footer-logo")).toHaveAttribute("href", url(lang, "/"));
+      expect(await hrefs(".footer-pages a"), where).toEqual([
+        ...["/universities/", "/companies/", "/app/", "/report/"].map((p) => url(lang, p)),
+        "#contact",
+        policy(lang),
+      ]);
+      expect(await hrefs(".footer-social a"), where).toEqual(profiles);
+      for (const link of await page.locator(".footer-social a").all()) {
         await expect(link).toHaveAttribute("target", "_blank");
         await expect(link).toHaveAttribute("rel", /\bnoopener\b/);
         await expect(link).toHaveAttribute("rel", /\bnoreferrer\b/);
       }
+      for (const profile of profiles) await expect(page.locator(`footer a[href="${profile}"]`)).toHaveCount(1);
+      await expect(page.locator("footer [data-disclaimer]")).not.toBeEmpty();
+      // Side by side on desktop and tablet; on phones the logo sits above pages and profiles, which stay side by side.
+      const [logo, pages, social, copy] = await page
+        .locator(".footer-inner > *")
+        .evaluateAll((kids) => kids.map((k) => k.getBoundingClientRect().toJSON() as DOMRect));
+      if (info.project.name === "phone") expect(logo!.bottom, where).toBeLessThanOrEqual(pages!.top);
+      else expect(logo!.right, where).toBeLessThan(pages!.left);
+      expect(pages!.top, where).toBe(social!.top);
+      expect(pages!.right, where).toBeLessThan(social!.left);
+      expect(copy!.top, where).toBeGreaterThanOrEqual(Math.max(logo!.bottom, pages!.bottom, social!.bottom));
+      // The Organization data names the same profiles.
       const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
       const org = blocks
         .flatMap((b) => JSON.parse(b)["@graph"] ?? [JSON.parse(b)])
         .find((d: { "@type": string }) => d["@type"] === "Organization");
-      expect(org?.sameAs, `${url(lang, path)} sameAs`).toEqual(expect.arrayContaining(profiles));
+      expect(org?.sameAs, `${where} sameAs`).toEqual(expect.arrayContaining(profiles));
     }
   }
 });

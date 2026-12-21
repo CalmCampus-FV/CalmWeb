@@ -861,12 +861,20 @@ main:focus {
 .footer {
   padding: 56px 0 48px;
 }
+/* Three columns without headings: the logo (a home link), the site pages, our profiles; the disclaimer
+   spans all three underneath. On phones the logo gets its own row, with pages and profiles side by side under it. */
 .footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 32px 96px;
+  align-items: start;
+}
+/* As tall as the first link's touch target, so the logo lines up with the top of both lists. */
+.footer-logo {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  justify-self: start;
+  min-height: 44px;
 }
 .footer img {
   height: 32px;
@@ -878,8 +886,8 @@ main:focus {
 }
 .footer-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .footer-links a {
   color: var(--ink);
@@ -890,31 +898,29 @@ main:focus {
 .footer-links a:hover {
   color: var(--terracotta-700);
 }
-/* Below 1000px the nine links no longer fit on one line: a grid instead of a ragged wrap. The four
-   site pages, then contact, our profiles and the privacy policy: three rows of three on tablets, two columns on phones. */
-@media (max-width: 999px) {
-  .footer-links {
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-    column-gap: 32px;
-  }
-}
-@media (max-width: 600px) {
-  .footer-links {
-    width: 100%;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(5, auto);
-    /* Each column at least as wide as its longest word. */
-    grid-template-columns: repeat(2, minmax(min-content, 1fr));
-    gap: 0 16px;
-  }
-}
 .footer-copy {
-  width: 100%;
+  grid-column: 1 / -1;
   font-size: 14px;
   color: var(--neutral-800);
   border-top: 1px solid var(--divider);
   padding-top: 24px;
+}
+@media (max-width: 999px) {
+  .footer-inner {
+    column-gap: 48px;
+  }
+}
+@media (max-width: 600px) {
+  .footer-inner {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 16px 48px;
+  }
+  .footer-logo {
+    grid-column: 1 / -1;
+  }
+  .footer-copy {
+    margin-top: 8px;
+  }
 }
 
 /* ── Responsive ───────────────────────────────────────────────────────────── */

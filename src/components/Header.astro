@@ -1,6 +1,7 @@
 ---
 import common from "../i18n/common";
 import { href, LANG_NAMES, type Locale } from "../i18n";
+import { SITE_PAGES } from "../lib/links";
 interface Props {
   lang: Locale;
   path: string;
@@ -8,12 +9,7 @@ interface Props {
 }
 const { lang, path, languages } = Astro.props;
 const t = common[lang]!;
-const links = [
-  ["/universities/", t.nav.universities],
-  ["/companies/", t.nav.companies],
-  ["/app/", t.nav.app],
-  ["/report/", t.nav.report],
-] as const;
+const links = SITE_PAGES.map(([path, key]) => [path, t.nav[key]] as const);
 // Every page ends with a #contact section except the 404 page, whose button goes to the home page's.
 const contact = path === "/404/" ? `${href(lang, "/")}#contact` : "#contact";
 ---
