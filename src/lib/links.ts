@@ -22,6 +22,9 @@ export const SITE_PAGES = [
   ["/report/", "report"],
 ] as const;
 
+// Site pages in the footer's second column only, after the privacy link (not in the header menu). Labels are `<key>` in src/i18n/common.
+export const FOOTER_EXTRA = [["/security/", "security"]] as const;
+
 // Our profiles, in footer order (third column). Labels are the same keys in src/i18n/common. The Organization JSON-LD lists the same profiles.
 export const PROFILES = [
   ["https://www.linkedin.com/company/calmcampus-fv", "linkedin"],

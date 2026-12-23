@@ -17,6 +17,8 @@ export default {
   socialLabel: "Our profiles",
   /** The footer link to the privacy policy (docs.calmcampus.app/privacy/). */
   privacy: "Privacy",
+  /** The footer link to the security overview (/security/). */
+  security: "Security",
   /** Footer links to our profiles; the names stay as they are in every language. */
   linkedin: "LinkedIn",
   instagram: "Instagram",
