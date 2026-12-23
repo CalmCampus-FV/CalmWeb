@@ -6,7 +6,7 @@ mkdir -p papers
 ok=0; skip=0; fail=0
 UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"
 get() { out="papers/$1"; shift
-  if [ -s "$out" ] && head -c 4 "$out" | grep -q "%PDF"; then echo "HAVE   $out"; skip=$((skip+1)); return; fi
+  if [[ -s "$out" ]] && head -c 4 "$out" | grep -q "%PDF"; then echo "HAVE   $out"; skip=$((skip+1)); return; fi
   for u in "$@"; do
     if curl -sSL -m 120 -A "$UA" -H "Accept: application/pdf,*/*" -o "$out" "$u" && head -c 4 "$out" | grep -q "%PDF"; then echo "OK     $out"; ok=$((ok+1)); return; fi
   done
@@ -43,4 +43,4 @@ get "Borghouts_2021_EngagementBarriers.pdf" "https://europepmc.org/backend/ptpmc
 get "AstillWright_2025_MoodMonitoringAdverseEvents.pdf" "https://europepmc.org/backend/ptpmcrender.fcgi?accid=PMC12548826&blobtype=pdf" "https://europepmc.org/articles/PMC12548826?pdf=render"
 get "Munir_2026_HarmsReportingYouthDMHI.pdf" "https://europepmc.org/backend/ptpmcrender.fcgi?accid=PMC13631862&blobtype=pdf" "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1679968/pdf" "https://europepmc.org/articles/PMC13631862?pdf=render"
 echo; echo "New: $ok   Already had: $skip   Failed: $fail"
-[ "$fail" -gt 0 ] && echo "For failures: open the DOI link from index.csv in your browser and save the PDF into papers/ under the local_file name."
+[[ "$fail" -gt 0 ]] && echo "For failures: open the DOI link from index.csv in your browser and save the PDF into papers/ under the local_file name."
