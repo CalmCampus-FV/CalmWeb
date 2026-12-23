@@ -19,6 +19,7 @@ Key facts:
 - [For companies (CalmTeams by CalmCampus)](https://calmcampus.app/companies/): an idea for a workplace version; no workplace version exists yet
 - [The app](https://calmcampus.app/app/): how the weekly check-in works, the four results, privacy and FAQ
 - [Impact report](https://calmcampus.app/report/): principles, what data the first version uses, and the questions that are still open (there are no results yet)
+- [Security](https://calmcampus.app/security/): where app data stays, open-source code and automated checks, and the providers of the websites and forms
 
 ## Research
 

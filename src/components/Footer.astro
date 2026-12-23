@@ -2,7 +2,7 @@
 import Icon from "./Icon.astro";
 import common from "../i18n/common";
 import { href, type Locale } from "../i18n";
-import { PRIVACY_URL, PROFILES, SITE_PAGES } from "../lib/links";
+import { FOOTER_EXTRA, PRIVACY_URL, PROFILES, SITE_PAGES } from "../lib/links";
 interface Props {
   lang: Locale;
   path: string;
@@ -38,6 +38,9 @@ const contact = path === "/404/" ? `${href(lang, "/")}#contact` : "#contact";
       ))}
       <a href={contact}>{t.getInTouch}</a>
       <a href={PRIVACY_URL[lang]}>{t.privacy}</a>
+      {FOOTER_EXTRA.map(([p, key]) => (
+        <a href={href(lang, p)}>{t[key]}</a>
+      ))}
     </nav>
     <nav class="footer-links footer-social" aria-label={t.socialLabel}>
       {PROFILES.map(([url, key]) => (

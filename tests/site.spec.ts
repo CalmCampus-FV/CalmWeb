@@ -6,7 +6,7 @@ import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
 
 const LANGS = ["en", "fr", "nl"] as const;
-const PAGES = ["/", "/universities/", "/companies/", "/app/", "/report/"];
+const PAGES = ["/", "/universities/", "/companies/", "/app/", "/report/", "/security/"];
 const url = (lang: string, path: string) => (lang === "en" ? path : `/${lang}${path}`);
 
 // The headers vercel.json sends with every page (CSP, Permissions-Policy, ...), so the tests see what production serves.
@@ -363,6 +363,17 @@ test("every page links to the privacy policy on docs.calmcampus.app, and the app
   expect(fs.existsSync(new URL("../src/pages/[...lang]/privacy.astro", import.meta.url))).toBe(false);
 });
 
+test("the security page links to the privacy policy in its language", async ({ page }) => {
+  const policy = (lang: string) => `https://docs.calmcampus.app${lang === "en" ? "" : `/${lang}`}/privacy/`;
+  for (const lang of LANGS) {
+    const target = url(lang, "/security/");
+    await page.goto(target);
+    const link = page.locator(`#status a[href="${policy(lang)}"]`);
+    await expect(link, target).toHaveCount(1);
+    await expect(link).toBeVisible();
+  }
+});
+
 test("the footer has three columns: the logo links home, then the site pages, then our profiles", async ({
   page,
 }, info) => {
@@ -390,6 +401,7 @@ test("the footer has three columns: the logo links home, then the site pages, th
         ...["/universities/", "/companies/", "/app/", "/report/"].map((p) => url(lang, p)),
         "#contact",
         policy(lang),
+        url(lang, "/security/"),
       ]);
       expect(await hrefs(".footer-social a"), where).toEqual(profiles);
       for (const link of await page.locator(".footer-social a").all()) {

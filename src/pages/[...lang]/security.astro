@@ -1,0 +1,97 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import "../../styles/pages/security.css";
+import strings from "../../i18n/security";
+import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
+import { PRIVACY_URL } from "../../lib/links";
+
+export const getStaticPaths = () => langPaths(strings);
+const { lang } = Astro.props as { lang: Locale };
+const t = strings[lang]!;
+const site = "https://calmcampus.app";
+
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: t.ogTitle,
+  description: t.description,
+  url: site + href(lang, "/security/"),
+  inLanguage: lang,
+  isPartOf: { "@id": `${site}/#website` },
+};
+// Four short sections, each a title with a few paragraphs (the first one larger), and no cards:
+// a summary for reviewers. The privacy policy on docs.calmcampus.app stays the legal reference.
+const sections = [
+  { id: "app", tone: "section-sand", ...t.app },
+  { id: "code", tone: "", ...t.code },
+  { id: "web", tone: "section-dark", ...t.web },
+];
+---
+
+<Base
+  lang={lang}
+  path="/security/"
+  languages={languagesOf(strings)}
+  page="security"
+  title={t.title}
+  description={t.description}
+  ogTitle={t.ogTitle}
+  ogDescription={t.ogDescription}
+  jsonld={jsonld}
+>
+  <section class="hero report-hero">
+    <div class="circle circle-sage c1" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-tags">
+        <span class="tag tag-sage">{t.hero.tag}</span>
+      </div>
+      <h1>{t.hero.title}</h1>
+      <p class="lead">{t.hero.lead}</p>
+    </div>
+  </section>
+
+  {sections.map((s) => (
+    <section class:list={["section", s.tone]} id={s.id}>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="label">{s.label}</div>
+          <h2>{s.title}</h2>
+          {s.paragraphs.map((text, i) => (
+            <p class:list={{ lead: i === 0 }}>
+              <Fragment set:html={localize(text, lang)} />
+            </p>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section" id="status">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{t.status.label}</div>
+        <h2>{t.status.title}</h2>
+        <p class="lead">{t.status.text}</p>
+        <a href={PRIVACY_URL[lang]} class="btn btn-secondary policy-link">
+          {t.status.policy} <Icon name="arrow" />
+        </a>
+        <p>
+          <Fragment set:html={localize(t.status.questions, lang)} />
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="circle c1" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="label">{t.contact.label}</div>
+      <h2>{t.contact.title}</h2>
+      <p class="lead">{t.contact.lead}</p>
+      <a href="mailto:contact@calmcampus.app" class="btn btn-cream">
+        <Icon name="mail" /> contact@calmcampus.app
+      </a>
+    </div>
+  </section>
+</Base>

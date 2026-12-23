@@ -1,0 +1,26 @@
+/* The security overview only: loaded after site.css, every rule scoped to body.page-security. */
+
+/* Each section is a title and a few short paragraphs with nothing below them, so the intro block
+   needs no bottom margin. The paragraphs after the first (.lead) are body text at the same width. */
+.page-security main .section-head {
+  margin-bottom: 0;
+}
+.page-security .section-head > p:not(.lead) {
+  max-width: 62ch;
+  color: var(--neutral-800);
+}
+.page-security .section-dark .section-head > p:not(.lead) {
+  color: var(--sage-200);
+}
+.page-security .section-head > p + p {
+  margin-top: 16px;
+}
+
+/* The privacy policy button, and the line with the email address under it. */
+.page-security #status .policy-link {
+  margin-top: 24px;
+  justify-self: start;
+}
+.page-security #status .policy-link + p {
+  margin-top: 24px;
+}

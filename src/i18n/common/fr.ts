@@ -17,6 +17,7 @@ const fr: typeof en = {
   footerLabel: "Pied de page",
   socialLabel: "Nos profils",
   privacy: "Confidentialité",
+  security: "Sécurité",
   linkedin: "LinkedIn",
   instagram: "Instagram",
   github: "GitHub",
