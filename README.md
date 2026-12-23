@@ -5,6 +5,10 @@
 ![Stack: Astro, static](https://img.shields.io/badge/stack-Astro%20(static)-blue.svg)
 ![Languages: EN FR NL](https://img.shields.io/badge/languages-EN%20%C2%B7%20FR%20%C2%B7%20NL-blue.svg)
 ![No trackers](https://img.shields.io/badge/trackers-none-brightgreen.svg)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=CalmCampus-FV_CalmWeb&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=CalmCampus-FV_CalmWeb)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=CalmCampus-FV_CalmWeb&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=CalmCampus-FV_CalmWeb)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=CalmCampus-FV_CalmWeb&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=CalmCampus-FV_CalmWeb)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=CalmCampus-FV_CalmWeb&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=CalmCampus-FV_CalmWeb)
 
 **The website of CalmCampus**, a privacy-first wellness companion for university students: the marketing site (hub, universities, companies (CalmTeams by CalmCampus), app) and the impact report. The privacy policy is at [docs.calmcampus.app/privacy/](https://docs.calmcampus.app/privacy/) (CalmDocs). Live at [**calmcampus.app**](https://calmcampus.app/).
 
