@@ -31,26 +31,36 @@ jobs:
         with:
           fetch-depth: 1
 
-      # The plugin marketplace, pinned to a commit. claude-code-action only accepts marketplace URLs
-      # that end in .git (no #ref), so the pinned commit is checked out here and passed as a local path.
-      - name: Checkout Claude plugin marketplace (pinned)
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: anthropics/claude-code
-          ref: c0b4966359f4063b7c3fbf190e8fa3aa31c10c60
-          path: .claude-marketplace
-          fetch-depth: 1
-          persist-credentials: false
-
+      # No plugin: the review instructions are written here, so nothing is fetched at run time.
       - name: Run Claude Code Review
         id: claude-review
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          plugin_marketplaces: '${{ github.workspace }}/.claude-marketplace'
-          plugins: 'code-review@claude-code-plugins'
-          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'
-          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Review this pull request to CalmWeb, the static Astro website of CalmCampus (calmcampus.app).
+            Read AGENTS.md first. Get the diff with `gh pr diff`, and read the files around it as needed.
+
+            Report only real problems the change introduces, most serious first. Look for:
+            - Bugs: broken logic, links or redirects, build or CI breakage, removed redirects for old addresses.
+            - Security and CSP: inline <script> (JSON-LD excepted), <style>, style="" or on*="" attributes,
+              anything the CSP in vercel.json would block, secrets, or unpinned third-party actions.
+            - Privacy: no third-party scripts, trackers, analytics, fonts or embeds, and nothing that
+              contradicts on-device data.
+            - Translations: every change to src/i18n/<page>/en.ts has the same keys in fr.ts and nl.ts with
+              the same meaning; no visible text written directly in a template.
+            - Wording: wellness language, not medical claims ("supports", never "detects burnout",
+              "early signs" or "stop burnout"); no em dashes; every page keeps the disclaimer; claims trace
+              to a source in research/index.csv.
+            - Accessibility: alt text, labels, heading order, focus and keyboard use, contrast.
+
+            Post each problem as an inline comment on the line with
+            mcp__github_inline_comment__create_inline_comment, with a short explanation and a fix.
+            Do not comment on style or on what is fine. If there are no problems, post nothing.
+          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr diff:*),Bash(gh pr view:*)"'
           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
           # or https://code.claude.com/docs/en/cli-reference for available options
 
