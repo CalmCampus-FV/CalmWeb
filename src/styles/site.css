@@ -869,11 +869,11 @@ main:focus {
   gap: 32px 56px;
   align-items: start;
 }
-/* The six site links in two columns of three. */
+/* The seven site links in two columns: four in the first, three in the second. */
 .footer-links.footer-pages {
   display: grid;
   grid-auto-flow: column;
-  grid-template-rows: repeat(3, auto);
+  grid-template-rows: repeat(4, auto);
   column-gap: 48px;
 }
 /* Our profiles as small outlined pills with an arrow for "opens in a new tab", so they read as their own

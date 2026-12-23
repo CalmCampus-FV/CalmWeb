@@ -17,6 +17,7 @@ const nl: typeof en = {
   footerLabel: "Voettekst",
   socialLabel: "Onze profielen",
   privacy: "Privacy",
+  security: "Beveiliging",
   linkedin: "LinkedIn",
   instagram: "Instagram",
   github: "GitHub",
