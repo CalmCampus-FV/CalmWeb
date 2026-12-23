@@ -16,17 +16,17 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Formatting (Prettier)
-        run: npx prettier --check .
+        run: npm exec --no -- prettier --check .
       - name: Type check (pages and every translation have the same strings)
-        run: npx astro check
+        run: npm exec --no -- astro check
       - name: Build
-        run: npx astro build
+        run: npm exec --no -- astro build
       - name: Site check (links, no third parties, no inline code, languages, wording)
         run: python3 scripts/check-site.py
       - name: Browser tests (every page and language at 3 sizes, CSP, accessibility, menu, language switcher)
-        run: npx playwright install --with-deps chromium && npx playwright test
+        run: npm exec --no -- playwright install --with-deps chromium && npm test
       - name: Lighthouse (performance, accessibility, best practices, SEO)
-        run: npx lhci autorun
+        run: npm run lighthouse
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

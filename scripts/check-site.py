@@ -142,8 +142,27 @@ for css in dist.rglob("*.css"):
     for url in re.findall(r"@import\s+(?:url\()?['\"]?(https?:[^)'\";]+)", text):
         bad.append(f"{rel(css)}: external @import {url}")
 
+# External module or fetch in JS: `... from "https://..."` (import and export), bare
+# `import "https://..."`, `import("https://...")` and `fetch("https://...")`. Each alternative is a
+# fixed word followed by one \s*, so matching stays linear even on long minified files.
+EXTERNAL_JS = re.compile(r"""(?:\bfrom|\bimport\(?|\bfetch\()\s*['"`](https?://[^'"`]+)""")
+for sample, want in [
+    ('import x from "https://cdn.example/x.js";', "https://cdn.example/x.js"),
+    ("import{a as b}from'https://cdn.example/a.js'", "https://cdn.example/a.js"),
+    ('import {\n  a,\n  b\n} from "http://cdn.example/m.js"', "http://cdn.example/m.js"),
+    ("export * from `https://cdn.example/e.js`", "https://cdn.example/e.js"),
+    ('import "https://cdn.example/side.js"', "https://cdn.example/side.js"),
+    ('const m = await import( "https://cdn.example/d.js")', "https://cdn.example/d.js"),
+    ("fetch('https://api.example/v1')", "https://api.example/v1"),
+    ('import x from "./x.js"; fetch("/api"); import("./y.js")', None),
+    ('const s = "imported from somewhere"; import y from "/assets/y.js"', None),
+    ("x".join(["import a"] * 20000) + ";", None),
+]:
+    found = EXTERNAL_JS.findall(sample)
+    assert found == ([want] if want else []), f"EXTERNAL_JS self-test failed on {sample[:60]!r}: {found}"
+
 for js in dist.rglob("*.js"):
-    for url in re.findall(r"""(?:import\s[^;]*from\s*|import\(|fetch\()\s*['"`](https?://[^'"`]+)""", js.read_text()):
+    for url in EXTERNAL_JS.findall(js.read_text()):
         bad.append(f"{rel(js)}: external import/fetch {url}")
 
 # CalmTeams brand SVGs: shapes and outlined text only, shown through <img>.
