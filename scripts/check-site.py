@@ -159,7 +159,7 @@ for sample, want in [
     ("x".join(["import a"] * 20000) + ";", None),
 ]:
     found = EXTERNAL_JS.findall(sample)
-    assert found == ([want] if want else []), f"EXTERNAL_JS self-test failed on {sample[:60]!r}: {found}"
+    if found != ([want] if want else []): raise AssertionError(f"EXTERNAL_JS self-test failed on {sample[:60]!r}: {found}")
 
 for js in dist.rglob("*.js"):
     for url in EXTERNAL_JS.findall(js.read_text()):
