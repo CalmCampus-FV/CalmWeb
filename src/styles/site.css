@@ -861,8 +861,8 @@ main:focus {
 .footer {
   padding: 56px 0 48px;
 }
-/* Three columns without headings: the logo (a home link), the site pages, our profiles; the disclaimer
-   spans all three underneath. Below 800px the logo gets its own row, with pages and profiles side by side under it. */
+/* Three columns without headings: the logo (a home link), the site pages, our profiles; the documents row
+   and the disclaimer span all three underneath. Below 800px the logo gets its own row, with pages and profiles side by side under it. */
 .footer-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -938,14 +938,37 @@ main:focus {
   flex-direction: column;
   align-items: flex-start;
 }
-.footer-links a {
+.footer-links a,
+.footer-docs a {
   color: var(--ink);
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
 }
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-docs a:hover {
   color: var(--terracotta-700);
+}
+/* Our documents on docs.calmcampus.app, under the three columns. Two balanced lines of two (CalmCampus,
+   then CalmTeams), so no link is left alone on a line. English is short enough for one line on wide
+   screens; French and Dutch need more room than the footer has, so they keep two lines. Below 700px: one per line. */
+.footer-docs {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  column-gap: 40px;
+  border-top: 1px solid var(--divider);
+  padding-top: 16px;
+}
+@media (min-width: 1080px) {
+  html:lang(en) .footer-docs {
+    grid-template-columns: repeat(4, minmax(0, max-content));
+  }
+}
+@media (max-width: 699px) {
+  .footer-docs {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .footer-copy {
   grid-column: 1 / -1;
@@ -1382,14 +1405,16 @@ main:focus {
 }
 
 /* Comfortable touch targets */
-.footer-links a {
+.footer-links a,
+.footer-docs a {
   display: inline-block;
   padding: 10px 0;
   min-width: 44px;
 }
 /* With a mouse or trackpad the links can sit closer together; touch screens keep the 44px targets above. */
 @media (pointer: fine) {
-  .footer-links a {
+  .footer-links a,
+  .footer-docs a {
     padding: 6px 0;
   }
   .footer-logo {

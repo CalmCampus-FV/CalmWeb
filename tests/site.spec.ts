@@ -9,6 +9,20 @@ const LANGS = ["en", "fr", "nl"] as const;
 const PAGES = ["/", "/universities/", "/companies/", "/app/", "/report/", "/security/"];
 const url = (lang: string, path: string) => (lang === "en" ? path : `/${lang}${path}`);
 
+// Our documents on docs.calmcampus.app. The privacy policies exist in every language; the PDFs are in English only,
+// so their address never gets a language prefix.
+const DOCS = "https://docs.calmcampus.app";
+const docUrls = (lang: string) => {
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  return {
+    dossier: `${DOCS}/evidence-dossier.pdf`,
+    dataOverview: `${DOCS}/data-overview.pdf`,
+    privacy: `${DOCS}${prefix}/privacy/`,
+    teamsPrivacy: `${DOCS}${prefix}/teams/privacy/`,
+    teamsDataOverview: `${DOCS}/teams-data-overview.pdf`,
+  };
+};
+
 // The headers vercel.json sends with every page (CSP, Permissions-Policy, ...), so the tests see what production serves.
 const vercel = JSON.parse(fs.readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
 const HEADERS: Record<string, string> = Object.fromEntries(
@@ -255,7 +269,8 @@ test("the report and app pages link to the data overview on docs.calmcampus.app"
     await expect(button).toBeVisible();
     await expect(button).toHaveText(label[lang]!);
     await page.goto(url(lang, "/app/"));
-    await expect(page.locator(`a[href="${overview}"]`), url(lang, "/app/")).toHaveCount(1);
+    // In the page itself; the footer's documents row links it on every page too.
+    await expect(page.locator(`main a[href="${overview}"]`), url(lang, "/app/")).toHaveCount(1);
   }
 });
 
@@ -374,6 +389,86 @@ test("the security page links to the privacy policy in its language", async ({ p
   }
 });
 
+const FOOTER_DOCS: Record<string, string[]> = {
+  en: [
+    "Evidence dossier (PDF, English)",
+    "Data overview (PDF, English)",
+    "CalmTeams privacy policy",
+    "CalmTeams data overview (PDF, English)",
+  ],
+  fr: [
+    "Dossier de recherche (PDF, en anglais)",
+    "Aperçu des données (PDF, en anglais)",
+    "Politique de confidentialité de CalmTeams",
+    "Aperçu des données de CalmTeams (PDF, en anglais)",
+  ],
+  nl: [
+    "Onderzoeksdossier (pdf, Engelstalig)",
+    "Overzicht van de gegevens (pdf, Engelstalig)",
+    "Privacybeleid van CalmTeams",
+    "Overzicht van de gegevens van CalmTeams (pdf, Engelstalig)",
+  ],
+};
+
+test("the security page lists all five documents, with the right address for each language", async ({ page }) => {
+  const names: Record<string, string[]> = {
+    en: ["Evidence dossier", "Data overview", "Privacy policy", "CalmTeams privacy policy", "CalmTeams data overview"],
+    fr: [
+      "Dossier de recherche",
+      "Aperçu des données",
+      "Politique de confidentialité",
+      "Politique de confidentialité de CalmTeams",
+      "Aperçu des données de CalmTeams",
+    ],
+    nl: [
+      "Onderzoeksdossier",
+      "Overzicht van de gegevens",
+      "Privacybeleid",
+      "Privacybeleid van CalmTeams",
+      "Overzicht van de gegevens van CalmTeams",
+    ],
+  };
+  for (const lang of LANGS) {
+    const target = url(lang, "/security/");
+    await page.goto(target);
+    const docs = docUrls(lang);
+    const links = page.locator("#documents .doc-list a");
+    expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute("href"))), target).toEqual([
+      docs.dossier,
+      docs.dataOverview,
+      docs.privacy,
+      docs.teamsPrivacy,
+      docs.teamsDataOverview,
+    ]);
+    expect(await links.allTextContents(), target).toEqual(names[lang]);
+    for (const i of [0, 1, 4]) {
+      await expect(links.nth(i)).toHaveAttribute("hreflang", "en");
+      await expect(links.nth(i)).toHaveAttribute("type", "application/pdf");
+    }
+    for (const i of [2, 3]) await expect(links.nth(i)).not.toHaveAttribute("type", /pdf/);
+    await expect(page.locator("#documents h2")).toHaveCount(1);
+    await expect(page.locator("#documents h3")).toHaveText(["CalmCampus", "CalmTeams by CalmCampus"]);
+  }
+});
+
+test("the companies page links the CalmTeams privacy policy and data overview in its privacy section", async ({
+  page,
+}) => {
+  for (const lang of LANGS) {
+    const target = url(lang, "/companies/");
+    await page.goto(target);
+    const docs = docUrls(lang);
+    const policy = page.locator(`#privacy a[href="${docs.teamsPrivacy}"]`);
+    await expect(policy, target).toHaveCount(1);
+    await expect(policy).toBeVisible();
+    const overview = page.locator(`#privacy a[href="${docs.teamsDataOverview}"]`);
+    await expect(overview, target).toHaveCount(1);
+    await expect(overview).toBeVisible();
+    await expect(overview).toHaveAttribute("hreflang", "en");
+    await expect(overview).toHaveAttribute("type", "application/pdf");
+  }
+});
+
 test("the footer has three columns: the logo links home, then the site pages, then our profiles", async ({
   page,
 }, info) => {
@@ -390,11 +485,11 @@ test("the footer has three columns: the logo links home, then the site pages, th
     for (const path of PAGES) {
       const where = url(lang, path);
       await page.goto(where);
-      // Logo, pages, profiles and the disclaimer, in that order; no column titles.
+      // Logo, pages, profiles, the documents row and the disclaimer, in that order; no column titles.
       const columns = await page
         .locator(".footer-inner > *")
         .evaluateAll((kids) => kids.map((k) => k.className.split(" ").at(-1)));
-      expect(columns, where).toEqual(["footer-logo", "footer-pages", "footer-social", "footer-copy"]);
+      expect(columns, where).toEqual(["footer-logo", "footer-pages", "footer-social", "footer-docs", "footer-copy"]);
       await expect(page.locator("footer :is(h1, h2, h3, h4, h5, h6)"), where).toHaveCount(0);
       await expect(page.locator(".footer-logo")).toHaveAttribute("href", url(lang, "/"));
       expect(await hrefs(".footer-pages a"), where).toEqual([
@@ -411,8 +506,28 @@ test("the footer has three columns: the logo links home, then the site pages, th
       }
       for (const profile of profiles) await expect(page.locator(`footer a[href="${profile}"]`)).toHaveCount(1);
       await expect(page.locator("footer [data-disclaimer]")).not.toBeEmpty();
+      // The documents row: the four documents not already in the site links, in this order, in English for the PDFs.
+      const docs = docUrls(lang);
+      const docLinks = page.locator(".footer-docs a");
+      expect(await hrefs(".footer-docs a"), where).toEqual([
+        docs.dossier,
+        docs.dataOverview,
+        docs.teamsPrivacy,
+        docs.teamsDataOverview,
+      ]);
+      expect(await docLinks.allTextContents(), where).toEqual(FOOTER_DOCS[lang]);
+      for (const i of [0, 1, 3]) {
+        await expect(docLinks.nth(i)).toHaveAttribute("hreflang", "en");
+        await expect(docLinks.nth(i)).toHaveAttribute("type", "application/pdf");
+      }
+      await expect(page.locator(".footer-docs")).toHaveAttribute(
+        "aria-label",
+        lang === "nl" ? "Documenten" : "Documents",
+      );
+      // The privacy policy stays in the site links only.
+      await expect(page.locator(`footer a[href="${policy(lang)}"]`), where).toHaveCount(1);
       // Side by side on desktop and tablet; on phones the logo, the site links and the profiles stack.
-      const [logo, pages, social, copy] = await page
+      const [logo, pages, social, docsRow, copy] = await page
         .locator(".footer-inner > *")
         .evaluateAll((kids) => kids.map((k) => k.getBoundingClientRect().toJSON() as DOMRect));
       if (info.project.name === "phone") {
@@ -424,6 +539,8 @@ test("the footer has three columns: the logo links home, then the site pages, th
         expect(pages!.right, where).toBeLessThan(social!.left);
       }
       expect(copy!.top, where).toBeGreaterThanOrEqual(Math.max(logo!.bottom, pages!.bottom, social!.bottom));
+      expect(docsRow!.top, where).toBeGreaterThanOrEqual(Math.max(logo!.bottom, pages!.bottom, social!.bottom));
+      expect(docsRow!.bottom, where).toBeLessThanOrEqual(copy!.top);
       // The Organization data names the same profiles.
       const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
       const org = blocks

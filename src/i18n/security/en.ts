@@ -49,6 +49,20 @@ export default {
     questions:
       'Questions about privacy or security: <a href="mailto:contact@calmcampus.app">contact@calmcampus.app</a>.',
   },
+  documents: {
+    label: "Documents",
+    title: "All our documents.",
+    lead: "Our documents are on docs.calmcampus.app. The privacy policies are the legal reference.",
+    /** Group names: the product names, the same in every language. */
+    campus: "CalmCampus",
+    teams: "CalmTeams by CalmCampus",
+    /** Each document: its name (the link) and a short note on its format. The addresses are in src/lib/links.ts. */
+    dossier: { name: "Evidence dossier", note: "PDF, English" },
+    dataOverview: { name: "Data overview", note: "PDF, English" },
+    privacy: { name: "Privacy policy", note: "Web page" },
+    teamsPrivacy: { name: "CalmTeams privacy policy", note: "Web page" },
+    teamsDataOverview: { name: "CalmTeams data overview", note: "PDF, English" },
+  },
   contact: {
     label: "Questions",
     title: "Ask us about privacy or security.",

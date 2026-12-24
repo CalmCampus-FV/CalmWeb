@@ -21,9 +21,14 @@ Key facts:
 - [Impact report](https://calmcampus.app/report/): principles, what data the first version uses, and the questions that are still open (there are no results yet)
 - [Security](https://calmcampus.app/security/): where app data stays, open-source code and automated checks, and the providers of the websites and forms
 
-## Research
+## Documents
 
 - [Evidence dossier (PDF, English)](https://docs.calmcampus.app/evidence-dossier.pdf): what 35 published studies and reports say about the ideas behind CalmCampus, where the evidence is thin, and what is still untested
+- [Data overview (PDF, English)](https://docs.calmcampus.app/data-overview.pdf): what data the CalmCampus iPhone app uses, where each piece comes from, why we use it, and where it is kept
+- [Privacy policy (EN, FR, NL)](https://docs.calmcampus.app/privacy/): how the CalmCampus iPhone app, our websites, our demos and our forms handle your data
+- [CalmTeams privacy policy (EN, FR, NL)](https://docs.calmcampus.app/teams/privacy/): how the CalmTeams iPhone app, for people at work, handles your data, and what your company never sees
+- [CalmTeams data overview (PDF, English)](https://docs.calmcampus.app/teams-data-overview.pdf): what data the CalmTeams iPhone app uses, where each piece comes from, why we use it, where it is kept, and what your company never sees
+- [All documents](https://docs.calmcampus.app/): the documents index
 - [Source code and research](https://github.com/CalmCampus-FV): GitHub organisation
 
 ## Optional

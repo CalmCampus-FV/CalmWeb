@@ -19,6 +19,12 @@ export default {
   privacy: "Privacy",
   /** The footer link to the security overview (/security/). */
   security: "Security",
+  /** The footer row of documents on docs.calmcampus.app (screen reader name, then the four links). The privacy policy is already in the site links. */
+  documentsLabel: "Documents",
+  footerDossier: "Evidence dossier (PDF, English)",
+  footerDataOverview: "Data overview (PDF, English)",
+  footerTeamsPrivacy: "CalmTeams privacy policy",
+  footerTeamsDataOverview: "CalmTeams data overview (PDF, English)",
   /** Footer links to our profiles; the names stay as they are in every language. */
   linkedin: "LinkedIn",
   instagram: "Instagram",

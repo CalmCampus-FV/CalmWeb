@@ -4,7 +4,13 @@ import Icon from "../../components/Icon.astro";
 import "../../styles/pages/security.css";
 import strings from "../../i18n/security";
 import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
-import { PRIVACY_URL } from "../../lib/links";
+import {
+  DATA_OVERVIEW_URL,
+  DOSSIER_URL,
+  PRIVACY_URL,
+  TEAMS_DATA_OVERVIEW_URL,
+  TEAMS_PRIVACY_URL,
+} from "../../lib/links";
 
 export const getStaticPaths = () => langPaths(strings);
 const { lang } = Astro.props as { lang: Locale };
@@ -26,6 +32,26 @@ const sections = [
   { id: "app", tone: "section-sand", ...t.app },
   { id: "code", tone: "", ...t.code },
   { id: "web", tone: "section-dark", ...t.web },
+];
+// The documents on docs.calmcampus.app, in two groups. PDFs are in English only: hreflang="en", and never a
+// language prefix in their address. The privacy policies exist in every language.
+const d = t.documents;
+const docGroups = [
+  {
+    name: d.campus,
+    items: [
+      { url: DOSSIER_URL, pdf: true, ...d.dossier },
+      { url: DATA_OVERVIEW_URL, pdf: true, ...d.dataOverview },
+      { url: PRIVACY_URL[lang], pdf: false, ...d.privacy },
+    ],
+  },
+  {
+    name: d.teams,
+    items: [
+      { url: TEAMS_PRIVACY_URL[lang], pdf: false, ...d.teamsPrivacy },
+      { url: TEAMS_DATA_OVERVIEW_URL, pdf: true, ...d.teamsDataOverview },
+    ],
+  },
 ];
 ---
 
@@ -79,6 +105,37 @@ const sections = [
         <p>
           <Fragment set:html={localize(t.status.questions, lang)} />
         </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand" id="documents">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">{d.label}</div>
+        <h2>{d.title}</h2>
+        <p class="lead">{d.lead}</p>
+        <div class="doc-groups">
+          {docGroups.map((group) => (
+            <div class="doc-group">
+              <h3>{group.name}</h3>
+              <ul class="doc-list">
+                {group.items.map((item) => (
+                  <li>
+                    {item.pdf ? (
+                      <a href={item.url} hreflang="en" type="application/pdf">
+                        {item.name}
+                      </a>
+                    ) : (
+                      <a href={item.url}>{item.name}</a>
+                    )}
+                    <span class="doc-note">{item.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>

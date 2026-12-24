@@ -24,3 +24,52 @@
 .page-security #status .policy-link + p {
   margin-top: 24px;
 }
+
+/* Documents: two groups (CalmCampus, CalmTeams by CalmCampus), each a list of links with a note on the
+   format. A list, not cards, so no grid can leave a lone card. Group names look like the small labels. */
+.page-security .doc-groups {
+  margin-top: 32px;
+  display: grid;
+  gap: 32px;
+}
+.page-security .doc-group h3 {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage-700);
+  margin-bottom: 4px;
+}
+.page-security .doc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.page-security .doc-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  border-bottom: 1px solid var(--divider);
+}
+.page-security .doc-list a {
+  display: inline-block;
+  padding: 10px 0;
+  font-weight: 600;
+}
+.page-security .doc-note {
+  font-size: 15px;
+  color: var(--neutral-800);
+}
+/* With a mouse or trackpad the rows can sit closer; touch screens keep 44px targets. */
+@media (pointer: fine) {
+  .page-security .doc-list a {
+    padding: 8px 0;
+  }
+}
+@media (pointer: coarse) {
+  .page-security .doc-list a {
+    min-height: 44px;
+  }
+}

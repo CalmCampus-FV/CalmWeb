@@ -14,6 +14,16 @@ export const PRIVACY_URL = {
   nl: "https://docs.calmcampus.app/nl/privacy/",
 } as const;
 
+// The CalmTeams privacy policy (EN, FR, NL), served by the CalmDocs repo.
+export const TEAMS_PRIVACY_URL = {
+  en: "https://docs.calmcampus.app/teams/privacy/",
+  fr: "https://docs.calmcampus.app/fr/teams/privacy/",
+  nl: "https://docs.calmcampus.app/nl/teams/privacy/",
+} as const;
+
+// The CalmTeams data overview (PDF, English only): what the CalmTeams app uses, from where, why, and what a company never sees.
+export const TEAMS_DATA_OVERVIEW_URL = "https://docs.calmcampus.app/teams-data-overview.pdf";
+
 // The site's own pages, in menu order: the header menu and the footer's second column. Labels are `nav.<key>` in src/i18n/common.
 export const SITE_PAGES = [
   ["/universities/", "universities"],
