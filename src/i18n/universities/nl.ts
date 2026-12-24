@@ -175,13 +175,6 @@ const nl: typeof en = {
             label: "Harrer et al., <em>Int. J. Methods in Psychiatric Research</em>, 2019",
           },
           {
-            stat: "0,82 naar 0,57",
-            word: true,
-            text: "Een op gps gebaseerd depressiemodel leek nauwkeurig bij 57 studenten (AUC 0,82) en deed het maar iets beter dan toeval in een steekproef van 5.262 (AUC 0,57). Daarom zou CalmCampus niet alleen op telefoongegevens vertrouwen. Het zou ze combineren met de eigen antwoorden van de student en dat algemene beeld aan de student zelf tonen, zonder diagnose.",
-            source: 18,
-            label: "Müller et al., <em>Scientific Reports</em>, 2021",
-          },
-          {
             stat: "3,3%",
             word: true,
             text: "Bij 93 apps voor mentale gezondheid was na 30 dagen een mediaan van 3,3% van de gebruikers nog actief. Studenten betrokken houden is onze grootste uitdaging, en dat willen we graag meten.",
@@ -189,6 +182,7 @@ const nl: typeof en = {
             label: "Baumel et al., <em>J. Medical Internet Research</em>, 2019",
           },
         ],
+        note: "CalmCampus zou niet alleen op telefoongegevens vertrouwen. Het zou ze combineren met de eigen antwoorden van de student en dat algemene beeld aan de student zelf tonen, zonder diagnose.",
       },
     ],
     claims: {

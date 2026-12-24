@@ -6,7 +6,7 @@ Key facts:
 
 - The check-in is four yes or no questions once a week (sleep, planning, getting started, avoiding people or plans). Every question can be skipped.
 - Answers are stored on the phone only. No account, no analytics, no trackers. Nothing about an individual reaches a university or an employer.
-- The iPhone app is designed to also read health data (sleep, steps) and screen time, processed only on the phone. Reading phone data is planned and not in the current version yet.
+- Apple Health is optional: if connected, the iPhone app reads wellbeing data (sleep, activity, heart, time in daylight, mindful minutes and State of Mind) on the phone only and never sends it anywhere. Reading screen time is planned and not in the current version yet.
 - The result is a short message and, if the student wants, a pointer to support that already exists. It is not a score or a diagnosis.
 - The site is available in English, French (/fr/) and Dutch (/nl/).
 - Team: Florian Braùn, co-founder, product and engineering, studies Applied Computer Science (AI & Data Engineering). Hélène David, co-founder, business, studies International Business Management (Marketing).
