@@ -98,3 +98,12 @@
     gap: 40px;
   }
 }
+
+/* A short note under a group of research cards (the group "Where the evidence is thin"): close to its cards,
+   with the usual space before the next group. */
+.page-universities .evidence:has(+ .evidence-note) {
+  margin-bottom: 20px;
+}
+.page-universities .evidence-note {
+  margin-bottom: 48px;
+}
