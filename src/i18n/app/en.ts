@@ -228,7 +228,7 @@ export default {
       {
         q: "I work at a company. Is the app for me?",
         a: [
-          'The app is written for students, and there is no workplace version yet. See <a href="/companies/">CalmTeams by CalmCampus</a> for what we are exploring with employers.',
+          'This app is written for students. For people at work, there is CalmTeams by CalmCampus, a student prototype. See <a href="/companies/">CalmTeams by CalmCampus</a> for what we are exploring with employers.',
         ],
       },
       {
