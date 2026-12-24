@@ -2,7 +2,16 @@
 import Icon from "./Icon.astro";
 import common from "../i18n/common";
 import { href, type Locale } from "../i18n";
-import { FOOTER_EXTRA, PRIVACY_URL, PROFILES, SITE_PAGES } from "../lib/links";
+import {
+  DATA_OVERVIEW_URL,
+  DOSSIER_URL,
+  FOOTER_EXTRA,
+  PRIVACY_URL,
+  PROFILES,
+  SITE_PAGES,
+  TEAMS_DATA_OVERVIEW_URL,
+  TEAMS_PRIVACY_URL,
+} from "../lib/links";
 interface Props {
   lang: Locale;
   path: string;
@@ -14,7 +23,15 @@ const { lang, path, work, brand = "calmcampus" } = Astro.props;
 const t = common[lang]!;
 // Every page ends with a #contact section except the 404 page, whose link goes to the home page's.
 const contact = path === "/404/" ? `${href(lang, "/")}#contact` : "#contact";
-// Three columns without headings: the logo (home link), the site pages, our profiles. The disclaimer runs full width under them.
+// Three columns without headings: the logo (home link), the site pages, our profiles. Under them, full width: a row of
+// our documents on docs.calmcampus.app (the privacy policy is already in the site links), then the disclaimer.
+// PDFs are in English only: hreflang="en", and never a language prefix in their address.
+const docs = [
+  { url: DOSSIER_URL, label: t.footerDossier, pdf: true },
+  { url: DATA_OVERVIEW_URL, label: t.footerDataOverview, pdf: true },
+  { url: TEAMS_PRIVACY_URL[lang], label: t.footerTeamsPrivacy, pdf: false },
+  { url: TEAMS_DATA_OVERVIEW_URL, label: t.footerTeamsDataOverview, pdf: true },
+];
 ---
 
 <footer class="footer">
@@ -50,6 +67,17 @@ const contact = path === "/404/" ? `${href(lang, "/")}#contact` : "#contact";
           <Icon name="arrow-up-right" />
         </a>
       ))}
+    </nav>
+    <nav class="footer-docs" aria-label={t.documentsLabel}>
+      {docs.map((d) =>
+        d.pdf ? (
+          <a href={d.url} hreflang="en" type="application/pdf">
+            {d.label}
+          </a>
+        ) : (
+          <a href={d.url}>{d.label}</a>
+        ),
+      )}
     </nav>
     <p class="footer-copy" data-disclaimer>
       © 2026 CalmCampus. {work ? t.disclaimerWork : t.disclaimer}

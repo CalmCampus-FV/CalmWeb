@@ -118,6 +118,10 @@ const fr: typeof en = {
       cite: { id: 37, label: "Apple Support" },
     },
     foot: "Le compromis est réel : vous ne pourriez mesurer ni l’utilisation ni les résultats à partir de l’app elle-même. Si nous travaillions ensemble, nous apprendrions par d’autres moyens, décrits plus bas.",
+    docs: {
+      policy: "Lire la politique de confidentialité de CalmTeams",
+      overview: "Lire l’aperçu des données de CalmTeams (PDF, en anglais)",
+    },
   },
   demos: {
     label: "Démos",

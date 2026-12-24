@@ -48,6 +48,18 @@ const fr: typeof en = {
     questions:
       'Questions sur la confidentialité ou la sécurité : <a href="mailto:contact@calmcampus.app">contact@calmcampus.app</a>.',
   },
+  documents: {
+    label: "Documents",
+    title: "Tous nos documents.",
+    lead: "Nos documents se trouvent sur docs.calmcampus.app. Les politiques de confidentialité font foi.",
+    campus: "CalmCampus",
+    teams: "CalmTeams by CalmCampus",
+    dossier: { name: "Dossier de recherche", note: "PDF, en anglais" },
+    dataOverview: { name: "Aperçu des données", note: "PDF, en anglais" },
+    privacy: { name: "Politique de confidentialité", note: "Page web" },
+    teamsPrivacy: { name: "Politique de confidentialité de CalmTeams", note: "Page web" },
+    teamsDataOverview: { name: "Aperçu des données de CalmTeams", note: "PDF, en anglais" },
+  },
   contact: {
     label: "Questions",
     title: "Posez-nous vos questions sur la confidentialité ou la sécurité.",

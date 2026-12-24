@@ -208,3 +208,21 @@
     padding: 4px 0;
   }
 }
+
+/* Links to the CalmTeams privacy policy and data overview under the privacy section, in the dark section's link
+   style. Full width, and each link moves to the next line as a whole rather than breaking inside its label. */
+.page-companies .cc-dark-foot.cc-docs {
+  margin-top: 24px;
+  max-width: none;
+}
+.page-companies .cc-docs a {
+  display: inline-block;
+}
+.page-companies .cc-docs span {
+  margin: 0 8px;
+}
+@media (pointer: coarse) {
+  .page-companies .cc-docs a {
+    padding: 10px 0;
+  }
+}

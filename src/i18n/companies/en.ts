@@ -118,6 +118,8 @@ export default {
       cite: { id: 37, label: "Apple Support" },
     },
     foot: "The trade-off is real: you could not measure use or results from the app itself. If we worked together, we would learn in other ways, described below.",
+    /** Links under the section to the CalmTeams privacy policy and data overview (addresses in src/lib/links.ts). */
+    docs: { policy: "Read the CalmTeams privacy policy", overview: "Read the CalmTeams data overview (PDF, English)" },
   },
   demos: {
     label: "Demos",

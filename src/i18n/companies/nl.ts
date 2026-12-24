@@ -120,6 +120,10 @@ const nl: typeof en = {
       cite: { id: 37, label: "Apple Support" },
     },
     foot: "Die afweging is echt: je zou gebruik of resultaten niet via de app zelf kunnen meten. Als we zouden samenwerken, zouden we op andere manieren lessen trekken, zoals hieronder beschreven.",
+    docs: {
+      policy: "Lees het privacybeleid van CalmTeams",
+      overview: "Lees het overzicht van de gegevens van CalmTeams (pdf, Engelstalig)",
+    },
   },
   demos: {
     label: "Demo’s",
