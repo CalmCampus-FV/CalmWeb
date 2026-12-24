@@ -235,7 +235,7 @@ const nl: typeof en = {
       {
         q: "Ik werk in een bedrijf. Is de app iets voor mij?",
         a: [
-          'De app is geschreven voor studenten, en er is nog geen versie voor de werkvloer. Op <a href="/companies/">CalmTeams by CalmCampus</a> lees je wat we samen met werkgevers verkennen.',
+          'Deze app is geschreven voor studenten. Voor wie werkt, is er CalmTeams by CalmCampus, een studentenprototype. Op <a href="/companies/">CalmTeams by CalmCampus</a> lees je wat we samen met werkgevers verkennen.',
         ],
       },
       {

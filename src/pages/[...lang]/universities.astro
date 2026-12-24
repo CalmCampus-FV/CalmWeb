@@ -186,6 +186,7 @@ const jsonld = {
               </article>
             ))}
           </div>
+          {"note" in group && group.note && <p class="plan-note evidence-note">{group.note}</p>}
         </Fragment>
       ))}
 

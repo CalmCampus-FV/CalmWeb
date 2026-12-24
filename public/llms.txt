@@ -6,7 +6,7 @@ Key facts:
 
 - The check-in is four yes or no questions once a week (sleep, planning, getting started, avoiding people or plans). Every question can be skipped.
 - Answers are stored on the phone only. No account, no analytics, no trackers. Nothing about an individual reaches a university or an employer.
-- The iPhone app is designed to also read health data (sleep, steps) and screen time, processed only on the phone. Reading phone data is planned and not in the current version yet.
+- Apple Health is optional: if connected, the iPhone app reads wellbeing data (sleep, activity, heart, time in daylight, mindful minutes and State of Mind) on the phone only and never sends it anywhere. Reading screen time is planned and not in the current version yet.
 - The result is a short message and, if the student wants, a pointer to support that already exists. It is not a score or a diagnosis.
 - The site is available in English, French (/fr/) and Dutch (/nl/).
 - Team: Florian Braùn, co-founder, product and engineering, studies Applied Computer Science (AI & Data Engineering). Hélène David, co-founder, business, studies International Business Management (Marketing).
@@ -16,14 +16,19 @@ Key facts:
 
 - [Home](https://calmcampus.app/): what CalmCampus is and where to start
 - [For universities](https://calmcampus.app/universities/): for student services and researchers, the research behind it and how we could work with a university
-- [For companies (CalmTeams by CalmCampus)](https://calmcampus.app/companies/): an idea for a workplace version; no workplace version exists yet
+- [For companies (CalmTeams by CalmCampus)](https://calmcampus.app/companies/): CalmTeams, the version of CalmCampus for people at work, a student prototype that is not on the App Store yet
 - [The app](https://calmcampus.app/app/): how the weekly check-in works, the four results, privacy and FAQ
 - [Impact report](https://calmcampus.app/report/): principles, what data the first version uses, and the questions that are still open (there are no results yet)
 - [Security](https://calmcampus.app/security/): where app data stays, open-source code and automated checks, and the providers of the websites and forms
 
-## Research
+## Documents
 
 - [Evidence dossier (PDF, English)](https://docs.calmcampus.app/evidence-dossier.pdf): what 35 published studies and reports say about the ideas behind CalmCampus, where the evidence is thin, and what is still untested
+- [Data overview (PDF, English)](https://docs.calmcampus.app/data-overview.pdf): what data the CalmCampus iPhone app uses, where each piece comes from, why we use it, and where it is kept
+- [Privacy policy (EN, FR, NL)](https://docs.calmcampus.app/privacy/): how the CalmCampus iPhone app, our websites, our demos and our forms handle your data
+- [CalmTeams privacy policy (EN, FR, NL)](https://docs.calmcampus.app/teams/privacy/): how the CalmTeams iPhone app, for people at work, handles your data, and what your company never sees
+- [CalmTeams data overview (PDF, English)](https://docs.calmcampus.app/teams-data-overview.pdf): what data the CalmTeams iPhone app uses, where each piece comes from, why we use it, where it is kept, and what your company never sees
+- [All documents](https://docs.calmcampus.app/): the documents index
 - [Source code and research](https://github.com/CalmCampus-FV): GitHub organisation
 
 ## Optional

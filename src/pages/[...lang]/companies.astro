@@ -6,7 +6,7 @@ import Cite from "../../components/Cite.astro";
 import strings from "../../i18n/companies";
 import common from "../../i18n/common";
 import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
-import { BOOKING_URL } from "../../lib/links";
+import { BOOKING_URL, TEAMS_DATA_OVERVIEW_URL, TEAMS_PRIVACY_URL } from "../../lib/links";
 
 export const getStaticPaths = () => langPaths(strings);
 const { lang } = Astro.props as { lang: Locale };
@@ -178,6 +178,13 @@ const jsonld = {
         {t.privacy.backup.text} <Cite id={t.privacy.backup.cite.id} label={t.privacy.backup.cite.label} lang={lang} />
       </p>
       <p class="cc-dark-foot">{t.privacy.foot}</p>
+      <p class="cc-dark-foot pilot-foot-dark cc-docs">
+        <a href={TEAMS_PRIVACY_URL[lang]}>{t.privacy.docs.policy}</a>
+        <span aria-hidden="true">·</span>
+        <a href={TEAMS_DATA_OVERVIEW_URL} hreflang="en" type="application/pdf">
+          {t.privacy.docs.overview}
+        </a>
+      </p>
     </div>
   </section>
 

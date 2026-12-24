@@ -8,13 +8,13 @@ const who = { id: 40, label: "World Health Organization, <em>Guidelines on menta
 const fr: typeof en = {
   title: "CalmTeams by CalmCampus : un bilan hebdomadaire privé pour le personnel",
   description:
-    "Pour les RH et le bien-être : un bilan hebdomadaire privé pourrait-il aider le personnel ? Les réponses restent sur le téléphone, l’employeur ne voit rien. Pas encore de version pour le travail.",
+    "Pour les RH et le bien-être : CalmTeams est la version de CalmCampus pour les personnes qui travaillent, un prototype étudiant. Les réponses restent sur le téléphone, l’employeur ne voit rien.",
   ogDescription:
-    "Un bilan hebdomadaire privé pourrait-il aider votre personnel ? La recherche, la protection de la vie privée et comment nous pourrions travailler avec un employeur. Il n’existe pas encore de version pour le travail.",
+    "Un bilan hebdomadaire privé pourrait-il aider votre personnel ? La recherche, la protection de la vie privée et comment nous pourrions travailler avec un employeur. CalmTeams est un prototype étudiant.",
   hero: {
-    tag: "Premiers échanges, pas encore de version pour le travail",
+    tag: "Prototype étudiant, pas encore sur l’App Store",
     title: "Un court bilan hebdomadaire pourrait-il aider votre personnel ?",
-    lead: "CalmCampus est un bilan de bien-être hebdomadaire qui prend moins d’une minute, et chaque réponse reste sur le téléphone. Nous l’avons conçu pour les étudiants. Avec des responsables RH, du personnel et du bien-être, nous aimerions savoir si une version pour le personnel vaut la peine d’être développée.",
+    lead: "CalmCampus est un bilan de bien-être hebdomadaire qui prend moins d’une minute, et chaque réponse reste sur le téléphone. Nous l’avons conçu pour les étudiants. CalmTeams by CalmCampus est notre version pour les personnes qui travaillent : le même type de bilan, avec des questions écrites pour le travail. C’est un prototype étudiant, pas encore sur l’App Store. Avec des responsables RH, du personnel et du bien-être, nous aimerions voir s’il pourrait trouver sa place à côté du soutien qu’ils proposent déjà.",
     ctaCall: "Réserver un appel de 20 minutes",
     ctaPilot: "Comment nous pourrions travailler ensemble",
     note: "Pas de tableau de bord pour l’employeur. Vous ne verriez les réponses de personne, pas même des moyennes.",
@@ -60,7 +60,7 @@ const fr: typeof en = {
   how: {
     label: "Comment ça marche",
     title: "Quatre questions, une fois par semaine.",
-    lead: "Voici ce que fait l’app étudiante aujourd’hui. Une version pour le personnel fonctionnerait de la même manière, avec des questions écrites pour le travail.",
+    lead: "Voici ce que fait l’app étudiante aujourd’hui. CalmTeams fonctionne de la même manière, avec des questions écrites pour le travail.",
     steps: [
       {
         title: "Un bilan court",
@@ -76,14 +76,14 @@ const fr: typeof en = {
       },
     ],
     panel: {
-      title: "Ce qu’une version pour le personnel changerait",
+      title: "Ce que CalmTeams change",
       items: [
-        "<strong>Des questions pour le travail.</strong> Les questions actuelles parlent d’études et de cours. Pour le personnel, elles devraient être réécrites et relues avec vous avant que quiconque ne les voie.",
-        "<strong>Votre soutien, pas le nôtre.</strong> L’app étudiante oriente vers les services de soutien de l’université. Une version pour le personnel orienterait vers ce que vous proposez déjà, comme la médecine du travail ou un programme d’aide aux employés.",
+        "<strong>Des questions pour le travail.</strong> Les questions de l’app étudiante parlent d’études et de cours. Celles de CalmTeams parlent du travail et des collègues. Si nous travaillions avec vous, votre équipe relirait chaque texte avant qu’un membre du personnel ne le voie.",
+        "<strong>Votre soutien, pas le nôtre.</strong> L’app étudiante oriente vers les services de soutien de l’université. Dans CalmTeams, un code d’entreprise ajoute le soutien qu’une entreprise propose déjà, comme la médecine du travail ou un programme d’aide aux employés, à côté des lignes d’écoute nationales. Sans code, l’app affiche les lignes d’écoute nationales.",
         "<strong>La même vie privée.</strong> La protection de la vie privée décrite plus bas ne changerait pas pour un employeur.",
       ],
     },
-    foot: "L’app est conçue pour iPhone, en anglais, en français et en néerlandais. Elle n’est pas encore sur l’App Store. La démo dans le navigateur montre aux employeurs à quoi pourrait ressembler un bilan pour le personnel, et elle peut différer de l’app.",
+    foot: "CalmTeams est conçue pour iPhone, en anglais, en français et en néerlandais. Elle n’est pas encore sur l’App Store. La démo dans le navigateur montre aux employeurs à quoi pourrait ressembler un bilan pour le personnel, et elle peut différer de l’app.",
     demo: "Essayer la démo pour le personnel dans le navigateur",
     demoUrl: "https://biz.calmcampus.app/demo/?lang=fr",
   },
@@ -118,6 +118,10 @@ const fr: typeof en = {
       cite: { id: 37, label: "Apple Support" },
     },
     foot: "Le compromis est réel : vous ne pourriez mesurer ni l’utilisation ni les résultats à partir de l’app elle-même. Si nous travaillions ensemble, nous apprendrions par d’autres moyens, décrits plus bas.",
+    docs: {
+      policy: "Lire la politique de confidentialité de CalmTeams",
+      overview: "Lire l’aperçu des données de CalmTeams (PDF, en anglais)",
+    },
   },
   demos: {
     label: "Démos",
@@ -195,7 +199,7 @@ const fr: typeof en = {
       title: "Ce que nous ne prétendons pas",
       items: [
         "CalmCampus est un outil de bien-être, pas un dispositif médical. Il ne diagnostique ni ne traite quoi que ce soit.",
-        "Il n’existe pas de version pour le monde du travail, et aucune entreprise n’utilise CalmCampus. Aucune étude n’a encore évalué l’app étudiante non plus.",
+        "CalmTeams est un prototype étudiant pour les personnes qui travaillent, et aucune entreprise n’utilise CalmCampus ni CalmTeams. Aucune étude n’a encore évalué l’une ou l’autre app.",
         "Nous ne prétendons pas que l’app réduit l’absentéisme, le stress ou le burn-out, ni qu’elle peut les repérer. Elle est conçue pour lire des données du téléphone, uniquement sur celui-ci, de sorte que l’employeur ne les verrait jamais, et pour poser quelques questions, rien de plus.",
         "Elle ne remplace ni la médecine du travail, ni un programme d’aide aux employés, ni un médecin, ni de meilleures conditions de travail.",
       ],
@@ -244,7 +248,7 @@ const fr: typeof en = {
       items: [
         "Un bilan qui oriente le personnel vers le soutien que vous proposez déjà.",
         "Un retour honnête des membres du personnel qui ont choisi de répondre au questionnaire.",
-        "Votre mot à dire sur l’opportunité de développer une version pour le personnel, et sur la manière de le faire.",
+        "Votre mot à dire sur la façon dont CalmTeams évolue pour votre personnel.",
       ],
     },
     notGet: {

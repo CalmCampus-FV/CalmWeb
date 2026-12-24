@@ -48,6 +48,18 @@ const nl: typeof en = {
     questions:
       'Vragen over privacy of beveiliging: <a href="mailto:contact@calmcampus.app">contact@calmcampus.app</a>.',
   },
+  documents: {
+    label: "Documenten",
+    title: "Al onze documenten.",
+    lead: "Onze documenten staan op docs.calmcampus.app. Het privacybeleid en het privacybeleid van CalmTeams zijn de juridische referentie.",
+    campus: "CalmCampus",
+    teams: "CalmTeams by CalmCampus",
+    dossier: { name: "Onderzoeksdossier", note: "pdf, Engelstalig" },
+    dataOverview: { name: "Overzicht van de gegevens", note: "pdf, Engelstalig" },
+    privacy: { name: "Privacybeleid", note: "Webpagina" },
+    teamsPrivacy: { name: "Privacybeleid van CalmTeams", note: "Webpagina" },
+    teamsDataOverview: { name: "Overzicht van de gegevens van CalmTeams", note: "pdf, Engelstalig" },
+  },
   contact: {
     label: "Vragen",
     title: "Stel ons je vragen over privacy of beveiliging.",

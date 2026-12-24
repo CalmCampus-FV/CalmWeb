@@ -169,13 +169,6 @@ export default {
             label: "Harrer et al., <em>Int. J. Methods in Psychiatric Research</em>, 2019",
           },
           {
-            stat: "0.82 to 0.57",
-            word: true,
-            text: "A GPS-based depression model looked accurate in 57 students (AUC 0.82) and was only slightly better than chance in a sample of 5,262 (AUC 0.57). That is why CalmCampus would not rely on phone data alone. It would combine it with the student's own answers and show that general picture back to them, without any diagnosis.",
-            source: 18,
-            label: "Müller et al., <em>Scientific Reports</em>, 2021",
-          },
-          {
             stat: "3.3%",
             word: true,
             text: "Across 93 mental health apps, a median of 3.3% of users were still active after 30 days. Keeping students engaged is our biggest challenge, and we would like to measure it.",
@@ -183,6 +176,7 @@ export default {
             label: "Baumel et al., <em>J. Medical Internet Research</em>, 2019",
           },
         ],
+        note: "CalmCampus would not rely on phone data alone. It would combine it with the student's own answers and show that general picture back to them, without any diagnosis.",
       },
     ],
     claims: {
