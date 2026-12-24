@@ -23,7 +23,7 @@ export default {
     },
     companies: {
       title: "For companies",
-      text: "For employers who care about staff wellbeing. We would like to talk about whether a workplace version could help.",
+      text: "For employers who care about staff wellbeing. CalmTeams by CalmCampus is our version for people at work, a student prototype.",
       cta: "For companies",
     },
     app: {

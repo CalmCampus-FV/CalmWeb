@@ -25,7 +25,7 @@ const nl: typeof en = {
     },
     companies: {
       title: "Voor bedrijven",
-      text: "Voor werkgevers die het welzijn van hun medewerkers belangrijk vinden. We praten graag met je over de vraag of een versie voor de werkvloer zou kunnen helpen.",
+      text: "Voor werkgevers die het welzijn van hun medewerkers belangrijk vinden. CalmTeams by CalmCampus is onze versie voor wie werkt, een studentenprototype.",
       cta: "Voor bedrijven",
     },
     app: {

@@ -10,13 +10,13 @@ const who = { id: 40, label: "World Health Organization, <em>Guidelines on menta
 const nl: typeof en = {
   title: "CalmTeams by CalmCampus: wekelijkse check-in voor medewerkers",
   description:
-    "Voor HR en welzijn: kan een private wekelijkse check-in medewerkers helpen? Antwoorden blijven op de telefoon, de werkgever ziet niets. Nog geen versie voor de werkvloer.",
+    "Voor HR en welzijn: CalmTeams is de versie van CalmCampus voor wie werkt, een studentenprototype. Antwoorden blijven op de telefoon, de werkgever ziet niets.",
   ogDescription:
-    "Kan een private wekelijkse check-in je medewerkers helpen? Het onderzoek, het privacyontwerp en hoe we met een werkgever zouden kunnen samenwerken. Er bestaat nog geen versie voor de werkvloer.",
+    "Kan een private wekelijkse check-in je medewerkers helpen? Het onderzoek, het privacyontwerp en hoe we met een werkgever zouden kunnen samenwerken. CalmTeams is een studentenprototype.",
   hero: {
-    tag: "Eerste gesprekken, nog geen versie voor de werkvloer",
+    tag: "Studentenprototype, nog niet in de App Store",
     title: "Kan een korte wekelijkse check-in je medewerkers helpen?",
-    lead: "CalmCampus is een wekelijkse welzijnscheck-in die minder dan een minuut duurt, en elk antwoord blijft op de telefoon. We hebben hem gebouwd voor studenten. Samen met HR-, people- en welzijnsverantwoordelijken willen we uitzoeken of een versie voor medewerkers de moeite waard is.",
+    lead: "CalmCampus is een wekelijkse welzijnscheck-in die minder dan een minuut duurt, en elk antwoord blijft op de telefoon. We hebben hem gebouwd voor studenten. CalmTeams by CalmCampus is onze versie voor wie werkt: dezelfde soort check-in, met vragen over het werk. Het is een studentenprototype en staat nog niet in de App Store. Samen met HR-, people- en welzijnsverantwoordelijken praten we graag over de vraag of hij past naast de ondersteuning die zij al aanbieden.",
     ctaCall: "Plan een gesprek van 20 minuten",
     ctaPilot: "Hoe we zouden kunnen samenwerken",
     note: "Geen dashboard voor de werkgever. Je zou niemands antwoorden zien, zelfs geen gemiddelden.",
@@ -62,7 +62,7 @@ const nl: typeof en = {
   how: {
     label: "Hoe het werkt",
     title: "Vier vragen, één keer per week.",
-    lead: "Dit is wat de studentenapp vandaag doet. Een versie voor medewerkers zou op dezelfde manier werken, met vragen die over het werk gaan.",
+    lead: "Dit is wat de studentenapp vandaag doet. CalmTeams werkt op dezelfde manier, met vragen over het werk.",
     steps: [
       {
         title: "Een korte check-in",
@@ -78,14 +78,14 @@ const nl: typeof en = {
       },
     ],
     panel: {
-      title: "Wat een versie voor medewerkers zou veranderen",
+      title: "Wat CalmTeams verandert",
       items: [
-        "<strong>Vragen over het werk.</strong> De huidige vragen gaan over studie en lessen. Vragen voor medewerkers zouden herschreven moeten worden en samen met jou nagelezen, voordat iemand ze ziet.",
-        "<strong>Jouw ondersteuning, niet de onze.</strong> De studentenapp verwijst naar de studentendiensten van de universiteit. Een versie voor medewerkers zou verwijzen naar wat jij al aanbiedt, zoals de arbeidsarts of een hulpprogramma voor medewerkers.",
+        "<strong>Vragen over het werk.</strong> De vragen van de studentenapp gaan over studie en lessen. Die van CalmTeams gaan over werk en collega’s. Als we met jou zouden samenwerken, leest jouw team elke tekst na voordat een medewerker ze ziet.",
+        "<strong>Jouw ondersteuning, niet de onze.</strong> De studentenapp verwijst naar de studentendiensten van de universiteit. In CalmTeams voegt een bedrijfscode de ondersteuning toe die een bedrijf al aanbiedt, zoals de arbeidsarts of een hulpprogramma voor medewerkers, naast de nationale hulplijnen. Zonder code toont de app de nationale hulplijnen.",
         "<strong>Dezelfde privacy.</strong> Het privacyontwerp hieronder zou voor een werkgever niet veranderen.",
       ],
     },
-    foot: "De app is voor iPhone, in het Engels, Frans en Nederlands. Hij staat nog niet in de App Store. De browserdemo toont werkgevers hoe een check-in voor medewerkers eruit zou kunnen zien, en kan afwijken van de app.",
+    foot: "CalmTeams is voor iPhone, in het Engels, Frans en Nederlands. Hij staat nog niet in de App Store. De browserdemo toont werkgevers hoe een check-in voor medewerkers eruit zou kunnen zien, en kan afwijken van de app.",
     demo: "Probeer de demo voor medewerkers in je browser",
     demoUrl: "https://biz.calmcampus.app/demo/?lang=nl",
   },
@@ -201,7 +201,7 @@ const nl: typeof en = {
       title: "Wat we niet beweren",
       items: [
         "CalmCampus is een welzijnstool, geen medisch hulpmiddel. Het stelt geen diagnose en behandelt niet.",
-        "Er is geen versie voor de werkvloer, en geen enkel bedrijf gebruikt CalmCampus. Ook de studentenapp is nog door geen enkele studie getest.",
+        "CalmTeams is een studentenprototype voor wie werkt, en geen enkel bedrijf gebruikt CalmCampus of CalmTeams. Geen van beide apps is al door een studie getest.",
         "We beweren niet dat de app verzuim, stress of burn-out vermindert, of dat hij een van die dingen kan herkennen. Hij is ontworpen om telefoongegevens te lezen, alleen op de telefoon zelf, zodat de werkgever ze nooit zou zien, en een paar vragen te stellen, meer niet.",
         "Hij vervangt geen arbeidsarts, hulpprogramma voor medewerkers, dokter of betere werkomstandigheden.",
       ],
@@ -250,7 +250,7 @@ const nl: typeof en = {
       items: [
         "Een check-in die medewerkers verwijst naar de ondersteuning die je al aanbiedt.",
         "Eerlijke feedback van de medewerkers die ervoor kozen de vragenlijst in te vullen.",
-        "Inspraak in de vraag of er een versie voor medewerkers komt, en hoe.",
+        "Inspraak in hoe CalmTeams zich verder ontwikkelt voor jouw medewerkers.",
       ],
     },
     notGet: {

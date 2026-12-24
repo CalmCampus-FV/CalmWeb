@@ -8,13 +8,13 @@ const who = { id: 40, label: "World Health Organization, <em>Guidelines on menta
 export default {
   title: "CalmTeams by CalmCampus: a private weekly check-in for staff",
   description:
-    "For HR and wellbeing leads: could a private weekly check-in help staff? Answers stay on the phone, the employer sees nothing. No workplace version exists yet.",
+    "For HR and wellbeing leads: CalmTeams is the CalmCampus version for people at work, a student prototype. Answers stay on the phone, the employer sees nothing.",
   ogDescription:
-    "Could a private weekly check-in help your staff? The research, the privacy design and how we could work with an employer. No workplace version exists yet.",
+    "Could a private weekly check-in help your staff? The research, the privacy design and how we could work with an employer. CalmTeams is a student prototype.",
   hero: {
-    tag: "Early conversations, no workplace version yet",
+    tag: "Student prototype, not on the App Store yet",
     title: "Could a short weekly check-in help your staff?",
-    lead: "CalmCampus is a weekly wellbeing check-in that takes less than a minute, and every answer stays on the phone. We built it for students. We would like to find out with HR, people and wellbeing leads whether a version for staff is worth building.",
+    lead: "CalmCampus is a weekly wellbeing check-in that takes less than a minute, and every answer stays on the phone. We built it for students. CalmTeams by CalmCampus is our version for people at work: the same kind of check-in, with questions written for work. It is a student prototype and not on the App Store yet. We would like to talk with HR, people and wellbeing leads about whether it could fit next to the support they already offer.",
     ctaCall: "Book a 20-minute call",
     ctaPilot: "How we could work together",
     note: "No employer dashboard. You would not see anyone's answers, not even averages.",
@@ -60,7 +60,7 @@ export default {
   how: {
     label: "How it works",
     title: "Four questions, once a week.",
-    lead: "This is what the student app does today. A version for staff would work the same way, with questions written for work.",
+    lead: "This is what the student app does today. CalmTeams works the same way, with questions written for work.",
     steps: [
       {
         title: "A short check-in",
@@ -76,14 +76,14 @@ export default {
       },
     ],
     panel: {
-      title: "What a staff version would change",
+      title: "What CalmTeams changes",
       items: [
-        "<strong>Questions for work.</strong> Today's questions mention studies and classes. Questions for staff would need to be rewritten, and checked with you before anyone sees them.",
-        "<strong>Your support, not ours.</strong> The student app points to university support services. A staff version would point to what you already offer, such as occupational health or an assistance programme.",
+        "<strong>Questions for work.</strong> The student app's questions mention studies and classes. CalmTeams asks about work and colleagues instead. If we worked with you, your team would check every text before any staff member sees it.",
+        "<strong>Your support, not ours.</strong> The student app points to university support services. In CalmTeams, a company code adds the support a company already offers, such as occupational health or an assistance programme, next to the national helplines. Without a code, it shows the national helplines.",
         "<strong>Same privacy.</strong> The privacy design below would not change for an employer.",
       ],
     },
-    foot: "The app is for iPhone, in English, French and Dutch. It is not on the App Store yet. The browser demo shows employers how a check-in for staff could look, and it may differ from the app.",
+    foot: "CalmTeams is for iPhone, in English, French and Dutch. It is not on the App Store yet. The browser demo shows employers how a check-in for staff could look, and it may differ from the app.",
     demo: "Try the staff check-in demo in your browser",
     demoUrl: "https://biz.calmcampus.app/demo/",
   },
@@ -197,7 +197,7 @@ export default {
       title: "What we do not claim",
       items: [
         "CalmCampus is a wellness tool, not a medical device. It does not diagnose or treat anything.",
-        "There is no workplace version, and no company uses CalmCampus. No study has tested the student app yet either.",
+        "CalmTeams is a student prototype for people at work, and no company uses CalmCampus or CalmTeams. No study has tested either app yet.",
         "We do not claim it reduces absence, stress or burnout, or that it can spot any of them. It is designed to read phone data, only on the phone, so the employer would never see it, and ask a few questions, nothing more.",
         "It does not replace occupational health, an assistance programme, a doctor or better working conditions.",
       ],
@@ -246,7 +246,7 @@ export default {
       items: [
         "A check-in that points staff to the support you already offer.",
         "Honest feedback from the staff who chose to answer the questionnaire.",
-        "A say in whether a staff version gets built, and how.",
+        "A say in how CalmTeams develops for your staff.",
       ],
     },
     notGet: {

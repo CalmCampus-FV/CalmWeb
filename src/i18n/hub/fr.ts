@@ -24,7 +24,7 @@ const fr: typeof en = {
     },
     companies: {
       title: "Pour les entreprises",
-      text: "Pour les employeurs attentifs au bien-être de leur personnel. Nous aimerions voir avec vous si une version pour le monde du travail pourrait être utile.",
+      text: "Pour les employeurs attentifs au bien-être de leur personnel. CalmTeams by CalmCampus est notre version pour les personnes qui travaillent, un prototype étudiant.",
       cta: "Pour les entreprises",
     },
     app: {

@@ -229,7 +229,7 @@ const fr: typeof en = {
       {
         q: "Je travaille dans une entreprise. L’app est-elle pour moi ?",
         a: [
-          'L’app est écrite pour les étudiants, et il n’existe pas encore de version pour le monde du travail. Consultez la page <a href="/companies/">CalmTeams by CalmCampus</a> pour voir ce que nous explorons avec les employeurs.',
+          'Cette app est écrite pour les étudiants. Pour les personnes qui travaillent, il y a CalmTeams by CalmCampus, un prototype étudiant. Consultez la page <a href="/companies/">CalmTeams by CalmCampus</a> pour voir ce que nous explorons avec les employeurs.',
         ],
       },
       {
