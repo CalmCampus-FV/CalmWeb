@@ -290,6 +290,10 @@ test("structured data is valid on every page", async ({ page }) => {
   }
 });
 
+test("vercel.json sends HSTS for two years, subdomains included", () => {
+  expect(HEADERS["strict-transport-security"]).toBe("max-age=63072000; includeSubDomains");
+});
+
 test("old addresses are not pages (they redirect in vercel.json)", async ({ request }) => {
   for (const path of ["/report.html", "/quivr/", "/f/"]) {
     expect((await request.get(path)).status(), path).toBe(404);
