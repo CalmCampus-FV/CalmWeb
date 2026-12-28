@@ -35,7 +35,7 @@ const nl: typeof en = {
     label: "Websites en formulieren",
     title: "Los van de app.",
     paragraphs: [
-      "Onze websites (calmcampus.app en docs.calmcampus.app) en onze demo’s in de browser zijn statisch en gebruiken geen cookies, analytics of trackers. Ze worden gehost door Vercel.",
+      "Onze websites (calmcampus.app en docs.calmcampus.app) en onze demo’s in de browser zijn statisch en gebruiken geen cookies, analytics of trackers. Ze worden gehost door Vercel. calmcampus.app toont ook de Review Collector van Trustpilot, een kleine widget met een link om ons te beoordelen. Die wordt van Trustpilot geladen wanneer je een pagina opent, dus Trustpilot ontvangt standaardgegevens van het verzoek, zoals je IP-adres en je browsertype. De widget plaatst geen cookies bij het laden.",
       "Onze formulieren op form.calmcampus.app zijn anders: een formulier stuurt je antwoorden naar een server. Verzoeken lopen via Cloudflare, en de antwoorden worden bewaard in een Supabase-database in Frankfurt, Duitsland. Elk formulier legt vóór de eerste vraag uit wat het bewaart en hoe lang.",
       "Vercel, Cloudflare en Supabase worden alleen gebruikt voor onze websites, onze documenten, onze demo’s en onze formulieren. De iPhone-app gebruikt ze niet: je antwoorden op de check-in, wat je over je week aanduidt, je instellingen en de optionele gegevens uit Apple Gezondheid die de app leest, blijven op je iPhone en worden nooit naar Supabase, Vercel of Cloudflare gestuurd.",
     ],

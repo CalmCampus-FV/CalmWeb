@@ -36,14 +36,14 @@ This repo holds the website only. The rest of CalmCampus lives in its own repos:
 
 ## How the site is built
 
-[Astro](https://astro.build), building a fully static site: every page becomes a plain HTML file in `dist/`, with one small script (the mobile menu) and no JavaScript framework sent to visitors. Everything is self-hosted, fonts included.
+[Astro](https://astro.build), building a fully static site: every page becomes a plain HTML file in `dist/`, with one small script (the mobile menu) and no JavaScript framework sent to visitors. Everything is self-hosted, fonts included, except the Trustpilot "Review us" widget.
 
 - **Shared parts are components.** The header, footer and `<head>` are written once in `src/layouts/Base.astro` and `src/components/`.
 - **Text lives apart from markup.** Each page's template reads its text from `src/i18n/<page>/<lang>.ts`. `en.ts` is the source; TypeScript (`astro check`) fails if a translation misses or adds a string. A page appears in a language as soon as its file for that language exists, and the header shows a language switcher.
 - **Citations come from the research index.** `<Cite id={1} lang={lang} />` links to row 1 of `research/index.csv`; the build fails if the row does not exist.
 - **Page-specific styles** go in `src/styles/pages/<page>.css`, every rule scoped to `body.page-<name>`.
 - **Two brands, one site.** The First Sprout is the CalmCampus logo everywhere. The companies page (`/companies/`, all languages) carries the CalmTeams by CalmCampus mark in its hero, footer, favicons and share image, through `brand="calmteams"`, `ogImage` and `ogImageAlt` on `Base.astro`; the nav keeps the CalmCampus logo. The files are `public/assets/brand/calmteams-*`, built by `docs/brand/build_calmteams_assets.py` from the site's fonts; `docs/brand/` also holds the brand sheet and a preview page, and is not deployed.
-- **No inline code.** The Content-Security-Policy in `vercel.json` only allows files from calmcampus.app. Astro is set to keep every stylesheet and script in its own file, and the site check fails on any inline `<script>` (JSON-LD data excepted), `<style>` or `style=""`.
+- **No inline code.** The Content-Security-Policy in `vercel.json` only allows files from calmcampus.app, plus the script and frame of the Trustpilot widget (widget.trustpilot.com). Astro is set to keep every stylesheet and script in its own file, and the site check fails on any inline `<script>` (JSON-LD data excepted), `<style>` or `style=""`.
 
 ## Run it locally
 
@@ -84,7 +84,7 @@ CI runs on every PR and on pushes to `dev` and `main`:
 1. **Prettier** checks the formatting of `src/`, `tests/` and the config files.
 2. **`astro check`** fails if a translation has missing or extra strings, or on a type error.
 3. **The build** fails if a page cites a source that is not in `research/index.csv`.
-4. **`scripts/check-site.py`** checks the built pages: missing links or icons; anything loaded from another host; inline code the CSP would block; `lang` matching the folder and language alternates that exist; the disclaimer in each language; banned wording ("early signs", "stop burnout", "detect(s)" and their French and Dutch equivalents) and em dashes.
+4. **`scripts/check-site.py`** checks the built pages: missing links or icons; anything loaded from another host (except the Trustpilot widget script); inline code the CSP would block; `lang` matching the folder and language alternates that exist; the disclaimer in each language; banned wording ("early signs", "stop burnout", "detect(s)" and their French and Dutch equivalents) and em dashes.
 5. **Browser tests** (`tests/site.spec.ts`, Playwright in Chromium) open every page in every language at 1280, 1000 and 390 pixels wide, with the production CSP. They fail on any console error, failed request or CSP violation; on sideways scrolling; on accessibility violations (axe, WCAG 2.2 A and AA); if the header wraps; or if the menu or the language switcher stops working.
 6. **Lighthouse** scores all 15 pages (every language) and fails when the median of 2 runs is below 90 for performance or below 100 for accessibility, best practices or SEO.
 
@@ -96,7 +96,7 @@ The Playwright and Lighthouse reports are attached to each CI run. Dependabot op
 
 - **Every claim has a source.** Numbers on the site trace to a row in `research/index.csv`.
 - **Wellness wording, not medical claims.** The product "supports", it does not "detect burnout".
-- **No trackers.** No analytics, third-party scripts, fonts or embeds, matching the app's on-device promise. Where a form stores data on a server, it says so.
+- **No trackers.** No analytics, third-party scripts, fonts or embeds, matching the app's on-device promise. The one exception is Trustpilot's Review Collector widget (`src/components/TrustpilotWidget.astro`), in the footer and on the app page. Where a form stores data on a server, it says so.
 
 ## Contributing
 

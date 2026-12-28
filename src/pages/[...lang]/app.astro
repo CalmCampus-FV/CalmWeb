@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import "../../styles/pages/app.css";
 import Icon from "../../components/Icon.astro";
+import TrustpilotWidget from "../../components/TrustpilotWidget.astro";
 import Cite from "../../components/Cite.astro";
 import strings from "../../i18n/app";
 import { href, langPaths, languagesOf, localize, type Locale } from "../../i18n";
@@ -298,6 +299,9 @@ const jsonld = {
             </p>
           </details>
         ))}
+        <div class="app-trustpilot">
+          <TrustpilotWidget lang={lang} />
+        </div>
       </div>
     </div>
   </section>
