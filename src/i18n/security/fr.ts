@@ -35,7 +35,7 @@ const fr: typeof en = {
     label: "Sites et formulaires",
     title: "Séparés de l’app.",
     paragraphs: [
-      "Nos sites (calmcampus.app et docs.calmcampus.app) et nos démos dans le navigateur sont statiques et n’utilisent ni cookies, ni statistiques d’usage, ni traceurs. Ils sont hébergés par Vercel.",
+      "Nos sites (calmcampus.app et docs.calmcampus.app) et nos démos dans le navigateur sont statiques et n’utilisent ni cookies, ni statistiques d’usage, ni traceurs. Ils sont hébergés par Vercel. calmcampus.app affiche aussi le Review Collector de Trustpilot, un petit widget avec un lien pour nous évaluer. Il se charge depuis Trustpilot quand vous ouvrez une page : Trustpilot reçoit donc des données de requête standard, comme votre adresse IP et le type de votre navigateur. Le widget ne dépose aucun cookie lors de son chargement.",
       "Nos formulaires sur form.calmcampus.app sont différents : un formulaire envoie vos réponses à un serveur. Les requêtes passent par Cloudflare, et les réponses sont enregistrées dans une base de données Supabase à Francfort, en Allemagne. Chaque formulaire explique ce qu’il conserve, et pendant combien de temps, avant la première question.",
       "Vercel, Cloudflare et Supabase servent uniquement à nos sites, à nos documents, à nos démos et à nos formulaires. L’app iPhone ne les utilise pas : vos réponses au bilan, ce que vous indiquez sur votre semaine, vos réglages et les données facultatives d’Apple Santé que l’app lit restent sur votre iPhone et ne sont jamais envoyés à Supabase, Vercel ou Cloudflare.",
     ],

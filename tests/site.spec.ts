@@ -1,7 +1,7 @@
 // Every page in every language, at desktop, tablet and phone size:
 // loads without errors under the production CSP, nothing sticks out sideways, no accessibility
 // violations (axe, WCAG 2.2 A and AA), and the header, menu and language switcher work.
-import { test, expect, type Page } from "@playwright/test";
+import { test as base, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
 
@@ -31,11 +31,44 @@ const HEADERS: Record<string, string> = Object.fromEntries(
     .headers.map((h: { key: string; value: string }) => [h.key.toLowerCase(), h.value]),
 );
 
+// Trustpilot's widget, without its servers: the tests must not depend on them. The stand-in does what the real script
+// does (swap the link for an iframe from widget.trustpilot.com), so the CSP is still tested for both the script and the frame.
+const TRUSTPILOT = "https://widget.trustpilot.com";
+const TRUSTPILOT_SCRIPT = `${TRUSTPILOT}/bootstrap/v5/tp.widget.bootstrap.min.js`;
+const TRUSTPILOT_STUB = `
+  const start = () => document.querySelectorAll(".trustpilot-widget").forEach((box) => {
+    const frame = document.createElement("iframe");
+    frame.title = "Trustpilot";
+    frame.src = "${TRUSTPILOT}/trustboxes/stub/index.html";
+    frame.style.cssText = "border:0;width:" + box.dataset.styleWidth + ";height:" + box.dataset.styleHeight;
+    box.replaceChildren(frame);
+  });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();`;
+const test = base.extend({
+  page: async ({ page }, use) => {
+    await page.route(`${TRUSTPILOT}/**`, (route) => {
+      const address = route.request().url();
+      if (address === TRUSTPILOT_SCRIPT)
+        return route.fulfill({ contentType: "text/javascript", body: TRUSTPILOT_STUB });
+      if (address.startsWith(`${TRUSTPILOT}/trustboxes/`))
+        return route.fulfill({
+          contentType: "text/html",
+          body: '<!doctype html><html lang="en"><title>Trustpilot</title><p>Trustpilot</p></html>',
+        });
+      return route.abort(); // anything else is unexpected, and open() reports it
+    });
+    await use(page);
+  },
+});
+
 /** Serve every HTML document with the production headers and collect anything that goes wrong. */
 async function open(page: Page, path: string) {
   const problems: string[] = [];
   await page.route("**/*", async (route) => {
-    if (route.request().resourceType() !== "document") return route.continue();
+    const request = route.request();
+    // fallback(): Trustpilot requests go on to the stand-in above.
+    if (request.resourceType() !== "document" || request.url().startsWith(TRUSTPILOT)) return route.fallback();
     const response = await route.fetch();
     await route.fulfill({ response, headers: { ...response.headers(), ...HEADERS } });
   });
@@ -489,11 +522,18 @@ test("the footer has three columns: the logo links home, then the site pages, th
     for (const path of PAGES) {
       const where = url(lang, path);
       await page.goto(where);
-      // Logo, pages, profiles, the documents row and the disclaimer, in that order; no column titles.
+      // Logo, pages, profiles, the documents row, the Trustpilot widget and the disclaimer, in that order; no column titles.
       const columns = await page
         .locator(".footer-inner > *")
         .evaluateAll((kids) => kids.map((k) => k.className.split(" ").at(-1)));
-      expect(columns, where).toEqual(["footer-logo", "footer-pages", "footer-social", "footer-docs", "footer-copy"]);
+      expect(columns, where).toEqual([
+        "footer-logo",
+        "footer-pages",
+        "footer-social",
+        "footer-docs",
+        "footer-trustpilot",
+        "footer-copy",
+      ]);
       await expect(page.locator("footer :is(h1, h2, h3, h4, h5, h6)"), where).toHaveCount(0);
       await expect(page.locator(".footer-logo")).toHaveAttribute("href", url(lang, "/"));
       expect(await hrefs(".footer-pages a"), where).toEqual([
@@ -531,7 +571,7 @@ test("the footer has three columns: the logo links home, then the site pages, th
       // The privacy policy stays in the site links only.
       await expect(page.locator(`footer a[href="${policy(lang)}"]`), where).toHaveCount(1);
       // Side by side on desktop and tablet; on phones the logo, the site links and the profiles stack.
-      const [logo, pages, social, docsRow, copy] = await page
+      const [logo, pages, social, docsRow, trustpilot, copy] = await page
         .locator(".footer-inner > *")
         .evaluateAll((kids) => kids.map((k) => k.getBoundingClientRect().toJSON() as DOMRect));
       if (info.project.name === "phone") {
@@ -544,13 +584,62 @@ test("the footer has three columns: the logo links home, then the site pages, th
       }
       expect(copy!.top, where).toBeGreaterThanOrEqual(Math.max(logo!.bottom, pages!.bottom, social!.bottom));
       expect(docsRow!.top, where).toBeGreaterThanOrEqual(Math.max(logo!.bottom, pages!.bottom, social!.bottom));
-      expect(docsRow!.bottom, where).toBeLessThanOrEqual(copy!.top);
+      expect(docsRow!.bottom, where).toBeLessThanOrEqual(trustpilot!.top);
+      expect(trustpilot!.bottom, where).toBeLessThanOrEqual(copy!.top);
       // The Organization data names the same profiles.
       const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
       const org = blocks
         .flatMap((b) => JSON.parse(b)["@graph"] ?? [JSON.parse(b)])
         .find((d: { "@type": string }) => d["@type"] === "Organization");
       expect(org?.sameAs, `${where} sameAs`).toEqual(expect.arrayContaining(profiles));
+    }
+  }
+});
+
+test("the Trustpilot widget is in every footer and on the app page, and loads under the CSP", async ({ page }) => {
+  const locale: Record<string, string> = { en: "en-US", fr: "fr-FR", nl: "nl-NL" };
+  for (const lang of LANGS) {
+    for (const path of ["/", "/app/"]) {
+      const target = url(lang, path);
+      const problems = await open(page, target);
+      const boxes = page.locator(".trustpilot-widget");
+      await expect(boxes, target).toHaveCount(path === "/app/" ? 2 : 1);
+      await expect(page.locator("footer .trustpilot-widget"), target).toHaveCount(1);
+      await expect(page.locator("main .app-trustpilot .trustpilot-widget"), target).toHaveCount(
+        path === "/app/" ? 1 : 0,
+      );
+      for (const box of await boxes.all()) {
+        await expect(box).toHaveAttribute("data-locale", locale[lang]!);
+        await expect(box).toHaveAttribute("data-template-id", "56278e9abfbbba0bdcd568bc");
+        await expect(box).toHaveAttribute("data-businessunit-id", "6b32b582881e5da30f3b8809");
+        // The frame really loaded: a frame the CSP blocks has no such text.
+        await expect(box.frameLocator("iframe").getByText("Trustpilot")).toBeVisible();
+      }
+      expect(problems, target).toEqual([]);
+      page.removeAllListeners(); // open() adds its own on every call
+    }
+  }
+});
+
+test("without Trustpilot's script (blocked or offline), a plain link stays in its place", async ({ page }) => {
+  const label: Record<string, string> = {
+    en: "Review us on Trustpilot",
+    fr: "Évaluez-nous sur Trustpilot",
+    nl: "Beoordeel ons op Trustpilot",
+  };
+  await page.route(`${TRUSTPILOT}/**`, (route) => route.abort());
+  for (const lang of LANGS) {
+    for (const path of PAGES) {
+      const target = url(lang, path);
+      await page.goto(target);
+      const links = page.locator(".trustpilot-widget > a");
+      await expect(links, target).toHaveCount(path === "/app/" ? 2 : 1);
+      for (const link of await links.all()) {
+        await expect(link).toBeVisible();
+        await expect(link).toHaveText(label[lang]!);
+        await expect(link).toHaveAttribute("href", "https://www.trustpilot.com/review/calmcampus.app");
+        await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      }
     }
   }
 });

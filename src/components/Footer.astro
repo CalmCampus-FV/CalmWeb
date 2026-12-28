@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import TrustpilotWidget from "./TrustpilotWidget.astro";
 import common from "../i18n/common";
 import { href, type Locale } from "../i18n";
 import {
@@ -79,6 +80,9 @@ const docs = [
         ),
       )}
     </nav>
+    <div class="footer-trustpilot">
+      <TrustpilotWidget lang={lang} />
+    </div>
     <p class="footer-copy" data-disclaimer>
       © 2026 CalmCampus. {work ? t.disclaimerWork : t.disclaimer}
     </p>

@@ -1,0 +1,28 @@
+---
+// Trustpilot's Review Collector ("Review us on Trustpilot"): in the footer of every page and on the app page.
+// The script in Base.astro swaps the link for an iframe from widget.trustpilot.com; without the script the link stays.
+// It is the only third-party code on the site: vercel.json (CSP) and scripts/check-site.py allow this one host and file.
+import common from "../i18n/common";
+import type { Locale } from "../i18n";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = common[lang]!;
+const LOCALES: Record<Locale, string> = { en: "en-US", nl: "nl-NL", fr: "fr-FR" };
+const locale = LOCALES[lang];
+---
+
+<div
+  class="trustpilot-widget"
+  data-locale={locale}
+  data-template-id="56278e9abfbbba0bdcd568bc"
+  data-businessunit-id="6b32b582881e5da30f3b8809"
+  data-style-height="52px"
+  data-style-width="100%"
+>
+  <a href="https://www.trustpilot.com/review/calmcampus.app" target="_blank" rel="noopener noreferrer">
+    {t.trustpilotLink}
+  </a>
+</div>

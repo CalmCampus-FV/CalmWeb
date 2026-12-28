@@ -37,6 +37,8 @@ export default {
   disclaimerWork:
     "We are students, not medical professionals. CalmCampus does not diagnose or treat anything. We strongly suggest speaking to a doctor, HR or occupational health if you are struggling. If you need help right now, please contact your local emergency services.",
   opensInNewTab: "(opens in a new tab)",
+  /** The plain link shown when Trustpilot's widget does not load; same wording as the widget. */
+  trustpilotLink: "Review us on Trustpilot",
   /** The link to the evidence dossier on the universities and report pages. The PDF is in English only. */
   dossier: "Read the evidence dossier (PDF, English)",
   /** The link to the data overview (what the app uses, from where and why) on the report page. The PDF is in English only. */
