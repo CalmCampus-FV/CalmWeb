@@ -35,7 +35,7 @@ export default {
     label: "Websites and forms",
     title: "Separate from the app.",
     paragraphs: [
-      "Our websites (calmcampus.app and docs.calmcampus.app) and our browser demos are static and use no cookies, analytics or trackers. They are hosted by Vercel.",
+      "Our websites (calmcampus.app and docs.calmcampus.app) and our browser demos are static and use no cookies, analytics or trackers. They are hosted by Vercel. calmcampus.app also shows the Trustpilot Review Collector, a small widget with a link to review us. It loads from Trustpilot when you open a page, so Trustpilot receives standard request data, such as your IP address and browser type. The widget sets no cookies when it loads.",
       "Our forms at form.calmcampus.app are different: a form sends your answers to a server. Requests go through Cloudflare, and the answers are stored in a Supabase database in Frankfurt, Germany. Every form explains what it stores, and for how long, before the first question.",
       "Vercel, Cloudflare and Supabase are used only for our websites, our documents, our demos and our forms. The iPhone app does not use them: your check-in answers, what you mark about your week, your settings and the optional Apple Health data the app reads stay on your iPhone and are never sent to Supabase, Vercel or Cloudflare.",
     ],
