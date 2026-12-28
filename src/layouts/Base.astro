@@ -169,6 +169,8 @@ const breadcrumb =
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
     {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
     <link rel="preload" href="/assets/fonts/caprasimo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {/* Trustpilot's widget script, for TrustpilotWidget.astro. The only script from another host. */}
+    <script is:inline src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
   </head>
   <body class={page ? `page-${page}` : undefined}>
     <a class="skip-link" href="#main">

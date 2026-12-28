@@ -132,6 +132,9 @@
   max-width: 820px;
   border-top: 1px solid var(--divider);
 }
+.page-app .app-trustpilot {
+  margin-top: 40px;
+}
 .page-app .app-faq details {
   border-bottom: 1px solid var(--divider);
 }

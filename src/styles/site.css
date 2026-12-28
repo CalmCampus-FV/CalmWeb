@@ -970,6 +970,34 @@ main:focus {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* Trustpilot's "Review us" box (footer and app page). Trustpilot centres its content in the iframe, so the box is
+   only as wide as that content, to line up with the text on the left (under 220px Trustpilot switches to a smaller, stacked version).
+   The height is reserved before it loads. */
+.trustpilot-widget {
+  display: flex;
+  align-items: center;
+  width: 222px;
+  max-width: 100%;
+  min-height: 52px;
+}
+/* The English text is shorter, so it sits 19px in from the edge of the frame: move the frame back by that much. */
+html:lang(en) .trustpilot-widget iframe {
+  transform: translateX(-19px);
+}
+.trustpilot-widget a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.trustpilot-widget a:hover {
+  color: var(--terracotta-700);
+}
+.footer-trustpilot {
+  grid-column: 1 / -1;
+}
 .footer-copy {
   grid-column: 1 / -1;
   font-size: 14px;

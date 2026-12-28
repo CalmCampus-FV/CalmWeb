@@ -4,7 +4,8 @@
 1. Every local href/src points at a file that exists in dist/
    (/assets/icons.svg#id must name a symbol in the sprite).
 2. Nothing loads from another host: no external scripts, styles, fonts, frames or images in
-   any page or stylesheet. Plain links (<a href>) are fine.
+   any page or stylesheet. Plain links (<a href>) are fine. One exception: Trustpilot's widget script
+   (ALLOWED_SCRIPT), as a <script src> with exactly that address.
 3. No inline code: no <script> without src (JSON-LD data blocks excepted), no <style>, no
    style="" or on*="" attributes. The CSP in vercel.json allows none of them.
 4. Languages: <html lang> matches the folder (/fr/..., /nl/..., English at the root), and every
@@ -32,6 +33,8 @@ DISCLAIMER = {
     "fr": "Nous sommes des étudiants, pas des professionnels de la santé",
     "nl": "Wij zijn studenten, geen zorgprofessionals",
 }
+# The only file a page may load from another host: Trustpilot's Review Collector (src/components/TrustpilotWidget.astro).
+ALLOWED_SCRIPT = "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
 # Medical-claim wording we never use, in any language, plus the em dash.
 BANNED = {
     "en": [r"early signs?", r"stop(?:ping)? burnout", r"\bdetects?\b"],
@@ -95,6 +98,8 @@ for page in pages:
         if re.search(r'rel="?(?:canonical|alternate)', tag):
             continue  # names a page address; loads nothing
         for url in re.findall(r'(?:src|href|srcset|data)="?(https?://[^"\s>]+)', tag):
+            if tag.startswith("<script") and url == ALLOWED_SCRIPT:
+                continue
             bad.append(f"{rel(page)}: external resource {url}")
     for tag in re.findall(r"<script\b[^>]*>", text):
         if "src=" not in tag and not re.search(r'type="?application/ld\+json', tag):
