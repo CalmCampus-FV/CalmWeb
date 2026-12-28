@@ -622,6 +622,11 @@ test("the Trustpilot widget is in every footer and on the app page, and loads un
 });
 
 test("without Trustpilot's script (blocked or offline), a plain link stays in its place", async ({ page }) => {
+  const label: Record<string, string> = {
+    en: "Review us on Trustpilot",
+    fr: "Évaluez-nous sur Trustpilot",
+    nl: "Beoordeel ons op Trustpilot",
+  };
   await page.route(`${TRUSTPILOT}/**`, (route) => route.abort());
   for (const lang of LANGS) {
     for (const path of PAGES) {
@@ -631,6 +636,7 @@ test("without Trustpilot's script (blocked or offline), a plain link stays in it
       await expect(links, target).toHaveCount(path === "/app/" ? 2 : 1);
       for (const link of await links.all()) {
         await expect(link).toBeVisible();
+        await expect(link).toHaveText(label[lang]!);
         await expect(link).toHaveAttribute("href", "https://www.trustpilot.com/review/calmcampus.app");
         await expect(link).toHaveAttribute("rel", "noopener noreferrer");
       }
