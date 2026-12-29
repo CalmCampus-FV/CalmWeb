@@ -857,7 +857,7 @@ main:focus {
   gap: 12px;
 }
 
-/* The link to Florian's own book (home and app pages): a quiet card, centred in the section. */
+/* The link to the founders' own book (home and app pages): a quiet card, centred in the section. */
 .founder-book {
   max-width: 40rem;
   margin: 40px auto 0;
