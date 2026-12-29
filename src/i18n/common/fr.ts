@@ -36,6 +36,12 @@ const fr: typeof en = {
   /** The link to the evidence dossier on the universities and report pages. The PDF is in English only. */
   dossier: "Lire le dossier de recherche (PDF, en anglais)",
   dataOverview: "Lire l’aperçu des données (PDF, en anglais)",
+  /** The link to Florian's own book (FounderBook.astro, home and app pages). The title is in English everywhere, so it is in the component. */
+  founderBook: {
+    label: "De la part du fondateur",
+    text: "Florian Braùn, l'un de nos fondateurs, a écrit un livre pour les étudiants sur le stress, le sommeil, les examens et le fait de demander de l'aide. C'est son projet personnel, distinct de l'application. Le livre est en anglais.",
+    link: "Voir le livre sur Amazon",
+  },
   /** Describes the social sharing image (public/assets/og-image.png). */
   ogImageAlt: "CalmCampus : un bilan hebdomadaire qui reste sur votre téléphone",
 };

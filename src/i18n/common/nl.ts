@@ -38,6 +38,12 @@ const nl: typeof en = {
   /** The link to the evidence dossier on the universities and report pages. The PDF is in English only. */
   dossier: "Lees het onderzoeksdossier (pdf, Engelstalig)",
   dataOverview: "Lees het overzicht van de gegevens (pdf, Engelstalig)",
+  /** The link to Florian's own book (FounderBook.astro, home and app pages). The title is in English everywhere, so it is in the component. */
+  founderBook: {
+    label: "Van de oprichter",
+    text: "Florian Braùn, een van onze oprichters, schreef een boek voor studenten over stress, slaap, examens en hulp vragen. Het is zijn eigen project, los van de app. Het boek is in het Engels.",
+    link: "Bekijk het boek op Amazon",
+  },
   /** Describes the social sharing image (public/assets/og-image.png). */
   ogImageAlt: "CalmCampus: een wekelijkse check-in die op je telefoon blijft",
 };

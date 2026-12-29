@@ -43,6 +43,12 @@ export default {
   dossier: "Read the evidence dossier (PDF, English)",
   /** The link to the data overview (what the app uses, from where and why) on the report page. The PDF is in English only. */
   dataOverview: "Read the data overview (PDF, English)",
+  /** The link to Florian's own book (FounderBook.astro, home and app pages). The title is in English everywhere, so it is in the component. */
+  founderBook: {
+    label: "From the founder",
+    text: "Florian Braùn, one of our founders, wrote a book for students about stress, sleep, exams and asking for help. It is his own project, separate from the app.",
+    link: "See the book on Amazon",
+  },
   /** Describes the social sharing image (public/assets/og-image.png). */
   ogImageAlt: "CalmCampus: a weekly check-in that stays on your phone",
 };

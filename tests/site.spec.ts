@@ -643,3 +643,33 @@ test("without Trustpilot's script (blocked or offline), a plain link stays in it
     }
   }
 });
+
+test("the founder's book is on the home and app pages, and not on the university and company pages", async ({
+  page,
+}) => {
+  const book = "https://www.amazon.com/dp/B0HY9997DR";
+  for (const lang of LANGS) {
+    for (const path of ["/", "/app/"]) {
+      const target = url(lang, path);
+      await page.goto(target);
+      await expect(page.locator(".founder-book"), target).toHaveCount(1);
+      await expect(page.locator(".founder-book cite")).toHaveText(
+        "Notice It Early: A Student's Guide to Stress, Sleep, Exams and Asking for Help",
+      );
+      const link = page.locator(".founder-book a");
+      await expect(link, target).toHaveCount(1);
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("href", book);
+      await expect(link).toHaveAttribute("hreflang", "en");
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /\bnoopener\b/);
+      expect((await link.boundingBox())!.height, `${target} tap target`).toBeGreaterThanOrEqual(44);
+    }
+    for (const path of ["/universities/", "/companies/"]) {
+      const target = url(lang, path);
+      await page.goto(target);
+      await expect(page.locator(".founder-book"), target).toHaveCount(0);
+      await expect(page.locator(`a[href="${book}"]`), target).toHaveCount(0);
+    }
+  }
+});

@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
+import FounderBook from "../../components/FounderBook.astro";
 import strings from "../../i18n/hub";
 import common from "../../i18n/common";
 import "../../styles/pages/hub.css";
@@ -129,6 +130,7 @@ const c = common[lang]!;
           </article>
         ))}
       </div>
+      <FounderBook lang={lang} />
     </div>
   </section>
 
