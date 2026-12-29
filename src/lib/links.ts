@@ -42,3 +42,6 @@ export const PROFILES = [
   ["https://github.com/CalmCampus-FV", "github"],
   ["https://huggingface.co/CalmCampus", "huggingface"],
 ] as const;
+
+// The founders' own book for students (English), linked from the home and app pages only (FounderBook.astro).
+export const FOUNDER_BOOK_URL = "https://www.amazon.com/dp/B0HY9997DR";

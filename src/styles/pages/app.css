@@ -232,3 +232,15 @@
     max-width: none;
   }
 }
+/* The book link sits in its own slim row after the FAQ, whose bottom padding is the space above it. */
+.page-app .app-founder-book {
+  padding-bottom: 104px;
+}
+.page-app .app-founder-book .founder-book {
+  margin-top: 0;
+}
+@media (max-width: 920px) {
+  .page-app .app-founder-book {
+    padding-bottom: 72px;
+  }
+}
