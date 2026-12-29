@@ -857,6 +857,56 @@ main:focus {
   gap: 12px;
 }
 
+/* The link to the founders' own book (home and app pages): a quiet card, centred in the section. */
+.founder-book {
+  max-width: 40rem;
+  margin: 40px auto 0;
+  padding: 28px 32px 20px;
+  background: var(--sand);
+  border-radius: 28px;
+  font-size: 16px;
+  color: var(--neutral-800);
+}
+.section-sand .founder-book {
+  background: var(--cream);
+}
+.founder-book .label {
+  margin-bottom: 10px;
+}
+.founder-book-title {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.founder-book-title cite {
+  font-style: italic;
+}
+.founder-book a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 4px;
+  font-weight: 600;
+  color: var(--terracotta-700);
+}
+.founder-book a:hover {
+  color: var(--terracotta-800);
+}
+.founder-book .ico {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 600px) {
+  .founder-book {
+    padding: 24px 24px 16px;
+  }
+}
+
 /* Footer */
 .footer {
   padding: 56px 0 48px;

@@ -1,0 +1,30 @@
+---
+// A quiet link to the founders' own book (Florian Braùn and Hélène David), on the home page and the app page only.
+// It is separate from the app, so keep the title away from anything the app does. The title is English in every language.
+import Icon from "./Icon.astro";
+import common from "../i18n/common";
+import type { Locale } from "../i18n";
+import { FOUNDER_BOOK_URL } from "../lib/links";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const c = common[lang]!;
+const t = c.founderBook;
+---
+
+<aside class="founder-book" aria-labelledby="founder-book-label">
+  <p class="label" id="founder-book-label">
+    {t.label}
+  </p>
+  <p class="founder-book-title">
+    <cite lang="en">Notice It Early: A Student's Guide to Stress, Sleep, Exams and Asking for Help</cite>
+  </p>
+  <p>{t.text}</p>
+  <a href={FOUNDER_BOOK_URL} hreflang="en" target="_blank" rel="noopener noreferrer">
+    {t.link}
+    <span class="sr"> {c.opensInNewTab}</span>
+    <Icon name="arrow-up-right" />
+  </a>
+</aside>

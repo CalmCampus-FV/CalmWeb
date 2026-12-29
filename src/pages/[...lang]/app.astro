@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import "../../styles/pages/app.css";
 import Icon from "../../components/Icon.astro";
+import FounderBook from "../../components/FounderBook.astro";
 import TrustpilotWidget from "../../components/TrustpilotWidget.astro";
 import Cite from "../../components/Cite.astro";
 import strings from "../../i18n/app";
@@ -305,6 +306,10 @@ const jsonld = {
       </div>
     </div>
   </section>
+
+  <div class="wrap app-founder-book">
+    <FounderBook lang={lang} />
+  </div>
 
   <section class="section contact" id="contact">
     <div class="circle c1" aria-hidden="true"></div>
